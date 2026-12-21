@@ -1,0 +1,21 @@
+#![targets("x86_64-linux")]
+ghost { from native.List use get_or };
+
+#[total]
+pub fn run(xs: &[u8], key: u8) -> usize
+    requires { specs.ordered 0 xs.now ≡ true }
+    ensures { result ≡ specs.run (λ i. get_or xs.now i 0) (length xs.now) key }
+{
+    let mut lo = 0;
+    let mut hi = xs.len();
+    while lo < hi {
+        let mid = lo + (hi - lo) / 2;
+        if xs[mid] < key { lo = mid + 1; } else { hi = mid; }
+    }
+    if lo < xs.len() && xs[lo] == key { lo } else { xs.len() }
+}
+
+#[unconfined]
+fn main() {
+    // LAB_CALLS
+}

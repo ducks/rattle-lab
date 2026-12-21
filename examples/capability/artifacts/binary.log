@@ -1,0 +1,6 @@
+capability source observations 48
+compiler f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+INFO: Analyzed 6 targets (179 packages loaded, 8329 targets configured).
+INFO: Elapsed time: 586.218s, Critical Path: 401.16s
+INFO: Build completed successfully, 104 total actions
+capability binary matched 48 sha256 caaa459f7247572c6636b1cc0ea90d5c640d4c1f9680d88453b42f422d253948

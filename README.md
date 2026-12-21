@@ -1,0 +1,88 @@
+# rattle-lab
+
+A downstream research project for testing what a software migration can
+prove. Start with binary search over arbitrary sorted inputs. Finish with
+a checked, single-weight repair of an actual Ollo practice network.
+
+**Evidence scope.** AnTT checked the six mathematical models and
+antt-core replayed their terms. Rattle also accepted all six whole-program targets with proofs enabled.
+Their binaries matched all 1,432 source observations. The function contracts
+are checked. The unconfined printing harness is tested, and the connection
+to the source oracles is empirical. This
+unaudited preview is for trusted experiments only.
+
+## Reproduce on x86-64 Linux
+
+With Nix flakes enabled, from a fresh checkout:
+
+```sh
+nix develop
+make setup
+make check
+python3 scripts/lab.py prove search
+python3 scripts/lab.py prove patch
+```
+
+Alternatively run nix flake check --cores 3. For installations with
+experimental features disabled, use
+`nix --extra-experimental-features 'nix-command flakes' develop`.
+The first invocation downloads the pinned dependencies and may build
+the two AnTT checkers. No sibling checkout, Claux account or paid model
+call is required. Use make help for individual gates.
+
+## How the projects fit together
+
+The flake consumes https://github.com/ducks/rewrite-in-rattle at
+300d0bc6ae16853f44b4f51731daf72f05d1d17f and its locked nixpkgs.
+The toolkit owns Tier 1, the migration CLI, ARF conventions, practices
+and proof-manifest schema. This project owns only the advanced experiments.
+Ollo supplied an offline practice fixture and a worker visibility guard.
+See ollo/README.md for the exact revision and extraction procedure.
+
+Inside the shell, inspect the methodology or start a fresh working copy:
+
+```sh
+rewrite-in-rattle --json tree
+rewrite-in-rattle context rit-prove --with rit-repair
+python3 scripts/workspace.py search /tmp/search-experiment
+```
+
+Use a new destination. Open its AGENTS.md or CLAUDE.md with a coding agent.
+The script invokes the actual CLI, then overlays the lab evidence, ARF
+slice and proposed port. It leaves the original example untouched.
+For a plain kit without the overlay, use rewrite-in-rattle init directly.
+The repository's .arf/roadmap.arf records implementation order. With the
+optional ARF v2 CLI, run arf check --ready in this project.
+
+## What to inspect
+
+* examples/README.md gives the verification matrix and learning path.
+* docs/feasibility.md records decisions before the ports.
+* docs/research.md explains the experiments and their limitations.
+* docs/toolchain.md covers trusted assumptions and compiler replay.
+* Each examples/NAME/artifacts directory contains the contract, assessment
+  of provability, trust assumptions, ledger, transcript and verification report.
+
+Use make test for the source oracles, make proofs for the checked terms
+and negative controls, and make audit for snapshot, manifest and workspace
+checks. make plan invokes Bazel analysis and needs network access.
+make compare requires the separate compiler described in docs/toolchain.md.
+With it, make reject-patch restores the damaged bias in an isolated copy
+and checks for an open return obligation. The ordinary make check gate
+replays models and inspects recorded implementation evidence only.
+
+## Maintaining evidence
+
+Review changes against the frozen contract before editing a model. Run
+make format and make lint for Python. Check the failing witness after a
+mutation. To intentionally refresh transcripts after review, run
+`python3 -B scripts/record.py`, inspect the results, update the reports
+and ledgers manually, then run `python3 scripts/snapshot.py > evidence.sha256`
+and make check. The snapshot detects drift in recorded files. It cannot
+authenticate a malicious or mistaken replacement. No run promotes a status.
+
+make release-check verifies a local research archive and its contents.
+make release leaves it under target/ without publishing. VERSION and
+CHANGELOG.md record the snapshot. Keep the previous archive and checksum
+for rollback. make clean removes the generated package. CI uses trusted
+main pushes or manual dispatch. MIT licensed, see LICENSE.

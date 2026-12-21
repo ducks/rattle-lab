@@ -1,0 +1,19 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn run(g: u8, a: u8, r: u8, q: u8, f: u8) -> u8
+    requires { g < 2 }
+    requires { a < 2 }
+    requires { r < 2 }
+    requires { f < 2 }
+    ensures { result ≡ specs.run g a r q f }
+{
+    let remaining = if r == 1 { 0 } else { g };
+    if f == 1 { remaining }
+    else if remaining == 1 && a == 1 && q == 0 { 1 } else { 0 }
+}
+
+#[unconfined]
+fn main() {
+    // LAB_CALLS
+}

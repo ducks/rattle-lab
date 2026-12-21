@@ -1,0 +1,2 @@
+wrong : run (λ _. 4) 2 4 ≡ 1
+wrong = refl

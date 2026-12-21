@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Replace hidden bias -3 by -1, budget one, same topology."
+why = "Expose observable behavior and proof gaps for 10 patch"
+how = "Freeze both arrays. Check edit distance, all affected and unaffected outputs against an independent piecewise contract."
+backup = "Keep source and model independent when the executable gate is blocked"
+[context]
+scope = ["10 patch"]
+non_goals = ["Deployment and security certification"]
+inputs = "Source observations for 10 patch"
+outputs = "Checked proof terms, rejection witness, Rattle candidate and evidence ledger"
+acceptance = ["Replay passes, wrong claim rejected, executable coverage stated separately"]
+tests = ["python3 scripts/lab.py prove patch"]
+evidence = ["docs/feasibility.md"]
+risks = ["Association with a deployed binary and general network repair."]
+open_questions = []

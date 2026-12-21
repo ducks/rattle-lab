@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "properties": [
+    {
+      "source_behavior": "P1. Same architecture as 09. For y ≤ x preserve the prior output of 2. For y > x require 5−6(y−x), distinct from the old answer. At (0,1) the broken result was 2, desired −1. Respect byte bounds on encoded values.",
+      "source_evidence": "original.py, check.py, artifacts/contracts.md",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "artifacts/trusted-base.md"
+      ],
+      "limitations": [
+        "The association is with parsed parameters under a fixed sign convention. No attestation of a deployed network, file signature, arbitrary architecture or learning procedure."
+      ],
+      "id": "10.model",
+      "scope": "model",
+      "formal_specification": "Property.antt and scripts/claims.py: budget, unchanged, repaired, bounded, beforeExact, afterExact",
+      "implementation": "specs/Lib.antt run",
+      "proof": "Property.antt and generated case equalities",
+      "checker_command": "python3 scripts/lab.py prove patch",
+      "checker_result": "passed",
+      "checker_log": "artifacts/checker.log",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "artifacts/checker.log — All 289 points including 12 visible rows. 153 unchanged and 136 repaired.",
+      "adequacy": "passed",
+      "adequacy_evidence": "artifacts/verification.md and Reject.antt"
+    },
+    {
+      "source_behavior": "P1. Same architecture as 09. For y ≤ x preserve the prior output of 2. For y > x require 5−6(y−x), distinct from the old answer. At (0,1) the broken result was 2, desired −1. Respect byte bounds on encoded values.",
+      "source_evidence": "original.py, check.py, artifacts/contracts.md",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "artifacts/trusted-base.md"
+      ],
+      "limitations": [
+        "Proof covers run under its stated premises. Printed outputs and source equivalence are tested. No separate MIR recheck or production security assurance."
+      ],
+      "id": "10.impl",
+      "scope": "implementation",
+      "formal_specification": "src/main.rt run contract against specs/Lib.antt",
+      "implementation": "src/main.rt run",
+      "proof": "proofs/Lib.antt default_tactic and generated Rattle goals",
+      "checker_command": "python3 scripts/lab.py compare",
+      "checker_result": "passed",
+      "checker_log": "artifacts/binary.log",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "artifacts/binary.log, 289 observations",
+      "adequacy": "passed",
+      "adequacy_evidence": "artifacts/contracts.md, check.py and artifacts/verification.md"
+    }
+  ]
+}

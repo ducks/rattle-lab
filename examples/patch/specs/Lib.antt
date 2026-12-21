@@ -1,0 +1,27 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌≤◌, ◌<◌
+from native.Bool use eqb
+from std.Bool use cond
+from std.Path use refl, ◌≡◌
+
+-- One unit, signs [-,+,-,-,+], fields in Ollo order.
+pub record Weights : Type 0 where
+  x : ℕ
+  y : ℕ
+  bias : ℕ
+  scale : ℕ
+  offset : ℕ
+
+abbrev pub weights : ℕ → ℕ → ℕ → ℕ → ℕ → Weights
+weights a b c d e = record { x = a; y = b; bias = c; scale = d; offset = e }
+
+abbrev pub before : Weights
+before = weights 2 2 3 3 2
+abbrev pub after : Weights
+after = weights 2 2 1 3 2
+
+-- Precondition for this encoding: equal x/y magnitudes and offset 2.
+abbrev pub eval : Weights → ℕ → ℕ → ℕ
+eval w u v = w.scale * (w.y * v - (w.x * u + w.bias)) + (2 - w.offset)
+
+abbrev pub run : ℕ → ℕ → ℕ
+run u v = eval after u v

@@ -1,0 +1,6 @@
+pub behavior : (u v : ℕ) → run u v ≡ cond (ltb v (u + 2)) 0 (6 * (v - u) - 9)
+behavior u v = grind
+
+pub range : (u v : ℕ) → u ≤ 16 → v ≤ 16 →
+  (2 * u + 3 ≤ 35) × (2 * v ≤ 32) × (run u v ≤ 87)
+range u v x y = (omega, omega, omega)

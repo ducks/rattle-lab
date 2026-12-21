@@ -1,0 +1,6 @@
+ledger source observations 375
+compiler f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+INFO: Analyzed 6 targets (179 packages loaded, 8329 targets configured).
+INFO: Elapsed time: 586.218s, Critical Path: 401.16s
+INFO: Build completed successfully, 104 total actions
+ledger binary matched 375 sha256 79f7db99d9d18d827283cdb538bd6ef346e6d4900652e31b0b562a9b862736d7

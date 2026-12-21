@@ -1,0 +1,16 @@
+pub sound : (f : ℕ → ℕ) (n k : ℕ) → (run f n k ≤ n) × (run f n k < n → f (run f n k) ≡ k)
+sound f n k = grind
+
+pub first : (f : ℕ → ℕ) (n k i : ℕ) → sorted f n → i < n → f i ≡ k → run f n k ≤ i
+first f n k i s a b =
+  grind (partition n f n k 0 n i s, partition n f n k 0 n (lower n f k 0 n) s,
+    s (lower n f k 0 n) i)
+
+-- Nondecreasing inputs always satisfy the executable-facing Boolean premise.
+pub completeOrder : (p : ℕ) (xs : List ℕ) →
+  sorted (λ i. get_or xs i 0) (length xs) →
+  (0 < length xs → p ≤ get_or xs 0 0) → ordered p xs ≡ true
+completeOrder p [] s h = refl
+completeOrder p (x ∷ xs) s h = grind (completeOrder x xs
+  (λ i j a b. s (suc i) (suc j) omega omega)
+  (λ b. s 0 1 omega omega))

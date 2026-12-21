@@ -1,0 +1,19 @@
+pub conserve : (a b m : ℕ) → run a b m 0 + run a b m 1 ≡ a + b
+conserve a b m = grind
+
+pub bounded : (a b m : ℕ) → a ≤ limit → b ≤ limit →
+  (run a b m 0 ≤ limit) × (run a b m 1 ≤ limit)
+bounded a b m x y = grind
+
+pub accepted : (a b m : ℕ) → m ≤ a → b + m ≤ limit →
+  (run a b m 0 + m ≡ a) × (run a b m 1 ≡ b + m) × (run a b m 2 ≡ 1)
+accepted a b m x y = grind
+
+abbrev unchanged : ℕ → ℕ → ℕ → Type 0
+unchanged a b m = (run a b m 0 ≡ a) × (run a b m 1 ≡ b) × (run a b m 2 ≡ 0)
+
+pub overdraw : (a b m : ℕ) → a < m → unchanged a b m
+overdraw a b m h = grind
+
+pub overflow : (a b m : ℕ) → limit < b + m → unchanged a b m
+overflow a b m h = grind

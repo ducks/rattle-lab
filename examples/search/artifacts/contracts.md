@@ -1,0 +1,2 @@
+S1. Nondecreasing byte slice, including empty and duplicates. Return the first equal index, length iff absent. No writes. Sortedness is a caller obligation. Python bisect_left must agree with an independent linear scan.
+S2. Prove partition and bounds on every interval by induction, derive first match and absence. A zero-length interval must stop. Count fuel from length. Reject a false claim for duplicates. Check overflow and termination separately on the Rattle loop.

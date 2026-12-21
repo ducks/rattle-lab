@@ -1,0 +1,6 @@
+ring source observations 240
+compiler f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+INFO: Analyzed 6 targets (179 packages loaded, 8329 targets configured).
+INFO: Elapsed time: 586.218s, Critical Path: 401.16s
+INFO: Build completed successfully, 104 total actions
+ring binary matched 240 sha256 31a2ff94fe7aaaf1dc47df9120157ff69e1bc2c498f57dfe37ee4dd93270d29a

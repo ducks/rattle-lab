@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.Bool use eqb
+from std.Bool use cond, ◌&&◌
+from std.Path use refl, ◌≡◌
+
+abbrev pub run : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+run g a r q f =
+  cond (eqb f 0)
+    (cond (eqb g 1 && eqb a 1 && eqb r 0 && eqb q 0) 1 0)
+    (cond (eqb r 0) g 0)

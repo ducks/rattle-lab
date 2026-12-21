@@ -1,0 +1,39 @@
+.DEFAULT_GOAL := help
+.PHONY: help setup format lint test proofs audit check plan compare build clean release-check release reject-patch
+export PYTHONDONTWRITEBYTECODE := 1
+export RUFF_NO_CACHE := true
+help: ## Show the local entry points
+	@grep -E '^[a-z-]+:.*##' Makefile
+setup: ## Check the development shell
+	command -v antt antt-core rustc bazelisk
+	test -d "$$RATTLE_ROOT/antt/lib"
+	rewrite-in-rattle validate
+format: ## Format lab-owned Python
+	ruff format --isolated scripts examples
+lint: ## Check Python without editing
+	ruff format --isolated --check scripts examples
+	ruff check --isolated scripts examples
+test: ## Replay independent source observations
+	python3 scripts/lab.py test
+	python3 -m unittest discover -s scripts
+proofs: ## Check model proofs and require failure of negative controls
+	python3 scripts/lab.py prove
+audit: ## Validate ledgers, input snapshots and CLI workspace creation
+	sha256sum -c evidence.sha256 --quiet
+	python3 scripts/audit.py
+check: setup lint test audit proofs ## Offline verification in the pinned shell
+plan: ## Analyze Bazel configuration only
+	python3 scripts/lab.py plan
+compare: ## Require the separately bootstrapped compiler
+	python3 scripts/lab.py compare
+reject-patch: ## Restore the damaged bias and require a failed Rattle return proof
+	python3 scripts/reject_patch.py
+build: ## Assemble a local source and evidence archive
+	python3 scripts/package.py
+clean: ## Remove the lab's own package
+	test ! -L target
+	rm -f target/rattle-lab.tar.gz target/rattle-lab.tar.gz.sha256
+release-check: check build ## Replay checks and verify the package
+	cd target && sha256sum -c rattle-lab.tar.gz.sha256
+release: release-check ## Prepare locally without publication
+	@echo 'Local research archive in target/'

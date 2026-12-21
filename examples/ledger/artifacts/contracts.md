@@ -1,0 +1,2 @@
+L1. Two distinct u32 account balances and unsigned amount. Fields 0 and 1 report final debit and credit balances. Field 2 is success. Zero is a successful no-op. Reject insufficient balance or overflow without changing either balance. Total is mathematical, potentially 33 bits.
+L2. Prove conservation, nonnegative type, bounds, exact accepted movement and unchanged rejected outcomes. Reject a wrapping overflow claim. No claim about concurrent settlement or durable writes.

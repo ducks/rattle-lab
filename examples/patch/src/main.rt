@@ -1,0 +1,17 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn run(u: u8, v: u8) -> u8
+    requires { u ≤ 16 }
+    requires { v ≤ 16 }
+    ensures { result ≡ specs.run u v }
+{
+    let drive = 2 * v;
+    let threshold = 2 * u + 1;
+    if drive > threshold { 3 * (drive - threshold) } else { 0 }
+}
+
+#[unconfined]
+fn main() {
+    // LAB_CALLS
+}

@@ -1,0 +1,16 @@
+pub grant : (g a r q : ℕ) → run g a r q 0 ≡ 1 →
+  (g ≡ 1) × (a ≡ 1) × (r ≡ 0) × (q ≡ 0)
+grant g a r q h = grind
+
+pub absent : (a r q : ℕ) → run 0 a r q 0 ≡ 0
+absent a r q = grind
+
+pub unknown : (g a r q : ℕ) → 0 < q → run g a r q 0 ≡ 0
+unknown g a r q h = grind
+
+pub readOnly : (g a q : ℕ) → run g a 0 q 1 ≡ g
+readOnly g a q = refl
+
+pub revoke : (g a q next other : ℕ) →
+  (run g a 1 q 0 ≡ 0) × (run g a 1 q 1 ≡ 0) × (run (run g a 1 q 1) next 0 other 0 ≡ 0)
+revoke g a q next other = grind

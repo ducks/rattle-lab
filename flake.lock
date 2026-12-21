@@ -1,0 +1,46 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1787736819,
+        "narHash": "sha256-cV5xEJJK3BvhU8rEd4mC9UsmDi5qscv/kzGPhBRC5WA=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "9fbb54b33e91ee4ca368e35a78e0613c720600b3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "toolkit": "toolkit"
+      }
+    },
+    "toolkit": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1797791587,
+        "narHash": "sha256-8VRfJYXGnQ1gLhGVW2rekcgKZ6laLdo56XE3sJwJfDs=",
+        "owner": "ducks",
+        "repo": "rewrite-in-rattle",
+        "rev": "300d0bc6ae16853f44b4f51731daf72f05d1d17f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ducks",
+        "repo": "rewrite-in-rattle",
+        "rev": "300d0bc6ae16853f44b4f51731daf72f05d1d17f",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

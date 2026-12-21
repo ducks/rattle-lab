@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌≤◌
+from native.Bool use ltb
+from std.Bool use cond
+from std.Path use refl, ◌≡◌
+
+-- Encodes [-a, a, -bias, -scale, 2]. Equal and opposite input weights
+-- make the input shift cancel exactly.
+abbrev pub cost : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+cost a bias scale u v = scale * (a * v - (a * u + bias))
+
+abbrev pub run : ℕ → ℕ → ℕ
+run u v = cost 2 3 3 u v

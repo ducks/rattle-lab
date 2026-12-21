@@ -1,0 +1,14 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.search.crate.given use run-given
+from Rattle.search.specs use cut
+from Prim.Native.Nat use ◌-◌, ◌≤◌
+from native.List use length
+
+abbrev pub run {𝓁} : run-given {𝓁, _}
+run = record {
+  loop-lo = λ now. (now.lo ≤ cut now.xs.now now.key) ×
+    (cut now.xs.now now.key ≤ now.hi) × (now.hi ≤ length now.xs.now);
+  loop-lo-measure = λ now. now.hi - now.lo;
+}

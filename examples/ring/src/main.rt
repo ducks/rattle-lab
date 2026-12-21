@@ -1,0 +1,35 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn run(h: u16, n: u16, a: u16, b: u16, op: u16, v: u16, f: u16) -> u16
+    requires { h < 2 }
+    requires { n ≤ 2 }
+    requires { a < 256 }
+    requires { b < 256 }
+    requires { v < 256 }
+    requires { op < 2 }
+    requires { f < 5 }
+    ensures { result ≡ specs.run h n a b op v f }
+{
+    let mut head = h;
+    let mut size = n;
+    let mut left = a;
+    let mut right = b;
+    let mut status = 256;
+    if op == 1 && n < 2 {
+        if (h + n) % 2 == 0 { left = v; } else { right = v; }
+        size = n + 1;
+        status = 0;
+    } else if op == 0 && n > 0 {
+        status = if h == 0 { a } else { b };
+        head = 1 - h;
+        size = n - 1;
+    }
+    if f == 0 { head } else if f == 1 { size } else if f == 2 { left }
+    else if f == 3 { right } else { status }
+}
+
+#[unconfined]
+fn main() {
+    // LAB_CALLS
+}

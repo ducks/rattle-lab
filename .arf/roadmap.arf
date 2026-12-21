@@ -1,0 +1,40 @@
+schema_version = 2
+status = "ready"
+what = "Study six reference migrations as a consumer of rewrite-in-rattle"
+why = "Separate mathematical guarantees from observed and compiled behavior"
+
+[[steps]]
+order = 1
+spec = "search"
+summary = "Nondecreasing u8 slice. Return matching index or length precisely on absence."
+depends_on = []
+
+[[steps]]
+order = 2
+spec = "ring"
+summary = "Two physical slots, head, count. Append at tail, pop front, reject full/empty with no writes."
+depends_on = ["search"]
+
+[[steps]]
+order = 3
+spec = "network"
+summary = "Ollo practice w1-e1-000, x,y in [-8,8]."
+depends_on = ["ring"]
+
+[[steps]]
+order = 4
+spec = "ledger"
+summary = "Two distinct u32 accounts. Transfer only available funds that fit at destination."
+depends_on = ["network"]
+
+[[steps]]
+order = 5
+spec = "capability"
+summary = "Ollo tool_schemas_with_worker projects claux.worker visibility."
+depends_on = ["ledger"]
+
+[[steps]]
+order = 6
+spec = "patch"
+summary = "Replace hidden bias -3 by -1, budget one, same topology."
+depends_on = ["capability"]

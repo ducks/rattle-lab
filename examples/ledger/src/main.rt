@@ -1,0 +1,16 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn run(a: u32, b: u32, m: u32, field: u32) -> u32
+    requires { field < 3 }
+    ensures { result ≡ specs.run a b m field }
+{
+    if m > a || m > 4294967295 - b {
+        if field == 0 { a } else if field == 1 { b } else { 0 }
+    } else if field == 0 { a - m } else if field == 1 { b + m } else { 1 }
+}
+
+#[unconfined]
+fn main() {
+    // LAB_CALLS
+}

@@ -1,0 +1,2 @@
+C1. Mirror Ollo worker tool visibility only. Apply a separate optional grant revocation before a read-only request. Bits are granted, available, revoke. Request zero means worker, all other IDs denied. Field zero reports allowance and field one the remaining grant.
+C2. Prove deny without a grant or availability, deny unknown IDs, unchanged state for the query and deny following revoke until external regrant. Reject stale authorization. This lab extension does not claim Ollo provides this revocation API.

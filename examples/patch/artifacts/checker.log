@@ -1,0 +1,12 @@
+unchanged 153 repaired 136
+patch source observations 289
+patch concrete model equalities 289
+src/Lib.antt: 303 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `lab`: 1 module(s), 303 declaration(s) admitted, 0 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 610 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 303 declaration(s) admitted, 0 not, in 4.14 s
+"/tmp/nix-shell.7mFPA7/tmp9bqqp38n/cache": 11 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/tmp/nix-shell.7mFPA7/tmp9bqqp38n/cache/records"
+checked: 2202 items
+native extensions enabled: nat; items that took an answer from native code: 629
+passed
+src/Lib.antt:924:9: TypeMismatch: in `wrong`: expected type `eval before 8 9 ≡ 3`, but this has type `eval before 8 9 ≡ eval before 8 9`
+src/Lib.antt:34:14: TypeMismatch: in `afterExact`: computed as far as they go, the two types differ only where one has `2` (expected) and the other has `3` (found)

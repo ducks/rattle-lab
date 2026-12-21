@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Ollo practice w1-e1-000, x,y in [-8,8]."
+why = "Expose observable behavior and proof gaps for 09 network"
+how = "Shift coordinates by 8. Model cost 2 minus output as a natural. Check activation, arithmetic range and all outputs."
+backup = "Keep source and model independent when the executable gate is blocked"
+[context]
+scope = ["09 network"]
+non_goals = ["Deployment and security certification"]
+inputs = "Source observations for 09 network"
+outputs = "Checked proof terms, rejection witness, Rattle candidate and evidence ledger"
+acceptance = ["Replay passes, wrong claim rejected, executable coverage stated separately"]
+tests = ["python3 scripts/lab.py prove network"]
+evidence = ["docs/feasibility.md"]
+risks = ["Representation conversion and generated code."]
+open_questions = []

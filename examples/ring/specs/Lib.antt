@@ -1,0 +1,16 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌%◌
+from native.Bool use eqb, ltb
+from std.Bool use cond
+from std.Path use refl, ◌≡◌
+
+abbrev pub state : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+state h n a b r f = cond (eqb f 0) h (cond (eqb f 1) n (cond (eqb f 2) a (cond (eqb f 3) b r)))
+
+abbrev pub run : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+run h n a b op v f =
+  cond (eqb op 1)
+    (cond (ltb n 2)
+      (cond (eqb ((h + n) % 2) 0) (state h (n + 1) v b 0 f) (state h (n + 1) a v 0 f))
+      (state h n a b 256 f))
+    (cond (eqb n 0) (state h n a b 256 f)
+      (state ((h + 1) % 2) (n - 1) a b (cond (eqb h 0) a b) f))

@@ -1,0 +1,10 @@
+ring source observations 240
+ring concrete model equalities 240
+src/Lib.antt: 254 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `lab`: 1 module(s), 254 declaration(s) admitted, 0 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 522 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 254 declaration(s) admitted, 0 not, in 3.65 s
+"/tmp/nix-shell.7mFPA7/tmpjrbrfvtd/cache": 11 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/tmp/nix-shell.7mFPA7/tmpjrbrfvtd/cache/records"
+checked: 2062 items
+native extensions enabled: nat; items that took an answer from native code: 532
+passed
+src/Lib.antt:765:9: TypeMismatch: in `wrong`: expected type `run 1 1 5 6 0 0 0 ≡ 1`, but this has type `run 1 1 5 6 0 0 0 ≡ run 1 1 5 6 0 0 0`

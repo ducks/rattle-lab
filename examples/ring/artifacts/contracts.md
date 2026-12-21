@@ -1,0 +1,2 @@
+R1. Valid head 0 or 1, count 0..2, byte cells a and b, op 0 pop or 1 push. Observe the new head, count, both physical cells and status by field 0..4. Successful push returns 0. Pop returns the oldest byte. Invalid operations return 256 and preserve every field. Retain stale bytes after pop.
+R2. Prove all 12 state/operation shapes symbolically, including wrap and preservation, and derive FIFO by reading slots starting at head. Memory safety of the candidate remains a separate linked-program obligation. A pop that fails to wrap must be rejected.

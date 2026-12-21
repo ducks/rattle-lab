@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "properties": [
+    {
+      "source_behavior": "S1. Nondecreasing byte slice, including empty and duplicates. Return the first equal index, length iff absent. No writes. Sortedness is a caller obligation. Python bisect_left must agree with an independent linear scan.",
+      "source_evidence": "original.py, check.py, artifacts/contracts.md",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "artifacts/trusted-base.md"
+      ],
+      "limitations": [
+        "The general proof models total index functions. Concrete model comparisons exclude the 18 longer inputs."
+      ],
+      "id": "05.model",
+      "scope": "model",
+      "formal_specification": "specs/Lib.antt bounds, partition, monotone, cutLaw and Property.antt sound, first, completeOrder",
+      "implementation": "specs/Lib.antt run",
+      "proof": "specs/Lib.antt, Property.antt and generated equalities",
+      "checker_command": "python3 scripts/lab.py prove search",
+      "checker_result": "passed",
+      "checker_log": "artifacts/checker.log",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "artifacts/checker.log — 191 source tests. 173 closed equalities for lengths up to 16. Longer arrays of 31, 128 and 1025 elements only enter source and candidate suites.",
+      "adequacy": "passed",
+      "adequacy_evidence": "artifacts/verification.md and Reject.antt"
+    },
+    {
+      "source_behavior": "S1. Nondecreasing byte slice, including empty and duplicates. Return the first equal index, length iff absent. No writes. Sortedness is a caller obligation. Python bisect_left must agree with an independent linear scan.",
+      "source_evidence": "original.py, check.py, artifacts/contracts.md",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "artifacts/trusted-base.md"
+      ],
+      "limitations": [
+        "Proof covers run under its stated premises. Printed outputs and source equivalence are tested. No separate MIR recheck or production security assurance."
+      ],
+      "id": "05.impl",
+      "scope": "implementation",
+      "formal_specification": "src/main.rt run contract against specs/Lib.antt",
+      "implementation": "src/main.rt run",
+      "proof": "proofs/Lib.antt default_tactic and generated Rattle goals plus proofs/Invariants.antt",
+      "checker_command": "python3 scripts/lab.py compare",
+      "checker_result": "passed",
+      "checker_log": "artifacts/binary.log",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "artifacts/binary.log, 191 observations",
+      "adequacy": "passed",
+      "adequacy_evidence": "artifacts/contracts.md, check.py and artifacts/verification.md"
+    }
+  ]
+}

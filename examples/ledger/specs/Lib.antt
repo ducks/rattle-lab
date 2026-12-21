@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌, ◌<◌
+from native.Bool use eqb, leb
+from std.Bool use cond, ◌&&◌
+from std.Path use refl, ◌≡◌
+
+abbrev pub limit : ℕ
+limit = 4294967295
+
+abbrev pub run : ℕ → ℕ → ℕ → ℕ → ℕ
+run a b m f = cond (leb m a && leb (b + m) limit)
+  (cond (eqb f 0) (a - m) (cond (eqb f 1) (b + m) 1))
+  (cond (eqb f 0) a (cond (eqb f 1) b 0))

@@ -1,0 +1,20 @@
+abbrev delta : ℕ → ℕ → ℕ
+delta a b = cond (eqb a b) 0 1
+
+abbrev edits : Weights → Weights → ℕ
+edits a b = delta a.x b.x + delta a.y b.y + delta a.bias b.bias +
+  delta a.scale b.scale + delta a.offset b.offset
+
+pub budget : edits before after ≡ 1
+budget = refl
+
+pub unchanged : (u v : ℕ) → v ≤ u → (run u v ≡ 0) × (run u v ≡ eval before u v)
+unchanged u v h = (omega, omega)
+
+pub repaired : (u v : ℕ) → u < v →
+  (run u v ≡ 6 * (v - u) - 3) × (eval before u v < run u v)
+repaired u v h = (omega, omega)
+
+pub bounded : (u v : ℕ) → u ≤ 16 → v ≤ 16 →
+  (2 * u + 1 ≤ 33) × (2 * v ≤ 32) × (run u v ≤ 93)
+bounded u v a b = (omega, omega, omega)

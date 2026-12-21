@@ -1,0 +1,2 @@
+P1. Same architecture as 09. For y ≤ x preserve the prior output of 2. For y > x require 5−6(y−x), distinct from the old answer. At (0,1) the broken result was 2, desired −1. Respect byte bounds on encoded values.
+P2. Freeze Ollo w1-e1-000 arrays and require exactly one coefficient edit within [-3,3]. Reject an unchanged bias presented as repaired and an unrelated parameter substitution. Prove association with the encoded tuple. The JSON parser, sign convention and binary association are separate trust boundaries.

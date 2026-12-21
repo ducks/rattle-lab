@@ -1,0 +1,25 @@
+-- Each row equates entire observable states, with arbitrary payloads and field.
+pub empty0 : (a b v f : ℕ) → run 0 0 a b 0 v f ≡ state 0 0 a b 256 f
+empty0 a b v f = refl
+pub empty1 : (a b v f : ℕ) → run 1 0 a b 0 v f ≡ state 1 0 a b 256 f
+empty1 a b v f = refl
+pub full0 : (a b v f : ℕ) → run 0 2 a b 1 v f ≡ state 0 2 a b 256 f
+full0 a b v f = refl
+pub full1 : (a b v f : ℕ) → run 1 2 a b 1 v f ≡ state 1 2 a b 256 f
+full1 a b v f = refl
+pub start0 : (a b v f : ℕ) → run 0 0 a b 1 v f ≡ state 0 1 v b 0 f
+start0 a b v f = refl
+pub start1 : (a b v f : ℕ) → run 1 0 a b 1 v f ≡ state 1 1 a v 0 f
+start1 a b v f = refl
+pub append0 : (a b v f : ℕ) → run 0 1 a b 1 v f ≡ state 0 2 a v 0 f
+append0 a b v f = refl
+pub append1 : (a b v f : ℕ) → run 1 1 a b 1 v f ≡ state 1 2 v b 0 f
+append1 a b v f = refl
+pub drain0 : (a b v f : ℕ) → run 0 1 a b 0 v f ≡ state 1 0 a b a f
+drain0 a b v f = refl
+pub drain1 : (a b v f : ℕ) → run 1 1 a b 0 v f ≡ state 0 0 a b b f
+drain1 a b v f = refl
+pub shift0 : (a b v f : ℕ) → run 0 2 a b 0 v f ≡ state 1 1 a b a f
+shift0 a b v f = refl
+pub shift1 : (a b v f : ℕ) → run 1 2 a b 0 v f ≡ state 0 1 a b b f
+shift1 a b v f = refl

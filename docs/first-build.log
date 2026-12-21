@@ -1,0 +1,24 @@
+error: `run` has goals that proofs/ doesn't answer
+goal loop-lo-init, line 11
+goal overflow_sub-mid, line 12
+goal overflow_add-mid, line 12
+goal in_bounds-xs, line 13
+goal overflow_add-lo, line 13
+goal loop-lo-preserved, line 11
+goal loop-lo-smaller, line 11
+goal in_bounds-xs-2, line 15
+goal returns, line 15
+error: `main` has goals that its tactic doesn't prove
+goal println!run-40-requires, line 59
+goal println!run-41-requires, line 60
+goal println!run-42-requires, line 61
+goal println!run-43-requires, line 62
+goal println!run-44-requires, line 63
+goal println!run-45-requires, line 64
+goal println!run-46-requires, line 65
+goal println!run-47-requires, line 66
+goal println!run-48-requires, line 67
+goal println!run-49-requires, line 68
+goal println!run-50-requires, line 69
+goal println!run-51-requires, line 70
+INFO: Build succeeded for only 5 of 6 top-level targets

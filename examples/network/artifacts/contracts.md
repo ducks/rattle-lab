@@ -1,0 +1,2 @@
+N1. Ollo w1-e1-000 damaged weights [-2,2,-3,-3,2]. Two signed coordinates in [-8,8]. Shift by eight to u,v. Report cost 2 minus the signed prediction, a lossless encoding on this domain. Before repair the output stays 2 for y−x ≤ 1. Above that threshold it is 11−6(y−x).
+N2. Prove the full piecewise cost and intermediate bounds before using byte arithmetic. Truncated subtraction realizes ReLU. Reject an activation at the threshold. Keep signed decoding in the trusted adapter.
