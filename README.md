@@ -106,3 +106,12 @@ without knowing which network is correct. With three initial rows and
 at most two additional labels it identified all 50 ambiguous evaluation
 targets before its only guess. Run make queries-smoke, make queries and
 make query-branches to explore the limits of that result.
+
+## Does the query strategy cover every candidate?
+
+AnTT and core replay checked three-query behavioral recovery for all
+2,844 candidate assignments across 97 ambiguous pools. The same first
+two answers can hide distinct behaviors in one evaluation pool. The
+proof covers the generated trees and bounded grid. Candidate enumeration
+and the Python selector remain trusted. Read docs/sufficiency.md and
+repair/Public.antt. Run make sufficiency-smoke or make sufficiency.

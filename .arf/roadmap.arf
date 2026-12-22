@@ -56,3 +56,9 @@ order = 9
 spec = "queries"
 summary = "Select informative inputs from candidate disagreement without target access."
 depends_on = ["ambiguity"]
+
+[[steps]]
+order = 10
+spec = "sufficiency"
+summary = "Certify three-query behavioral recovery for every enumerated candidate."
+depends_on = ["queries"]

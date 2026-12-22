@@ -83,3 +83,8 @@ selection, hindsight scoring and translation into terms remain trusted.
 This experiment assumes a correct labeling service and a complete finite
 candidate set. It evaluates a deterministic algorithm on reused cases.
 It supplies no executable proof or estimate of generalization.
+
+The subsequent tree proof in docs/sufficiency.md checks three-query
+recovery directly in AnTT for every enumerated assignment and includes
+a checked two-query collision. The Python branch counts above retain
+their original evidence scope.

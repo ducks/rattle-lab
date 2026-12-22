@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Check behavioral sufficiency of bounded adaptive query trees."
+why = "The observed target alone cannot certify performance on other consistent targets."
+how = "Generate three-level AnTT decision trees from candidate predictions and prove each induced recovery agrees on all 289 points."
+backup = "Abort reporting if candidate coverage, negative controls or proof replay fail."
+[context]
+scope = ["97 ambiguous pools and 2844 candidate assignments"]
+non_goals = ["Python verification", "Optimality", "Exact weight recovery"]
+inputs = "Ollo seed 410, first three visible observations, bounded edit space"
+outputs = "Replayable tree generator, AnTT semantics and digest"
+acceptance = ["Check all assignments including indistinguishable weights", "Reject an actual two-query failure", "Replay every positive project in antt-core"]
+tests = ["make sufficiency", "make sufficiency-smoke"]
+evidence = ["docs/sufficiency.md"]
+risks = ["Enumeration and model encoding remain trusted"]
+open_questions = []
