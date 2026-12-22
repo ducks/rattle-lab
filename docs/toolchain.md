@@ -73,3 +73,19 @@ Allow disk space for Bazel outputs. The harness runs three jobs with a
 fresh output base. When some targets fail, only successful target-completion
 events permit execution. Any failed build or comparison fails the overall
 command. Keep detailed transcripts and the input snapshot together.
+
+## Shared local package
+
+With a sibling toolkit containing the optional compiler package, import
+the trusted compiler there as documented in its docs/toolchain.md, then
+run from this lab.
+
+```sh
+export BOOTSTRAPPED_ROOT="$(nix build ../rewrite-in-rattle#compiler --no-link --print-out-paths)"
+nix develop -c make compare
+```
+
+The lab keeps its existing published toolkit pin. It checks the Nix
+package's revision suffix and imported executable digest separately.
+Use a trusted package producer. These checks cannot authenticate the
+surrounding source tree. The package replay matched all 1,432 observations.

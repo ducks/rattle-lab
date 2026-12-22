@@ -14,7 +14,14 @@ def check_binaries(suites, plan, *, reject_returns=False):
         os.environ.get("BOOTSTRAPPED_ROOT", os.environ["RATTLE_ROOT"])
     ).resolve()
     pin = (Path(os.environ["TOOLKIT"]) / "guides/revision").read_text().strip()
-    if "BOOTSTRAPPED_ROOT" in os.environ:
+    if upstream.parent == Path("/nix/store") and "BOOTSTRAPPED_ROOT" in os.environ:
+        if (
+            not upstream.name.endswith("-rattle-" + pin)
+            or digest(upstream / "rattle/build/rattle")
+            != "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0"
+        ):
+            raise ValueError("unexpected Nix compiler or revision")
+    elif "BOOTSTRAPPED_ROOT" in os.environ:
         head = subprocess.check_output(
             ["git", "-C", upstream, "rev-parse", "HEAD"], text=True
         ).strip()

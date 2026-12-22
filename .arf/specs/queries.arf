@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Measure minimax query selection on the frozen ambiguous subset."
+why = "A teacher choosing a counterexample can see the target."
+how = "Compare first disagreement and smallest worst partition with three guesses. Also allow two labels and one guess without rejections."
+backup = "Abort scoring on proof failure."
+[context]
+scope = ["Ollo seed 410 three-row ambiguity"]
+non_goals = ["Learning outside the candidate set", "Executable certification"]
+inputs = "Candidate tuples and grid, then only queried labels and permitted rejection bits"
+outputs = "Aggregate scores, query quality and replay digest"
+acceptance = ["Check labels and model verdicts", "Keep selectors independent of target", "Compare identical cases"]
+tests = ["make queries", "make queries-smoke"]
+evidence = ["docs/queries.md"]
+risks = ["Repeated evaluation on a known benchmark"]
+open_questions = []

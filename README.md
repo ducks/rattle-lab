@@ -86,3 +86,23 @@ make release leaves it under target/ without publishing. VERSION and
 CHANGELOG.md record the snapshot. Keep the previous archive and checksum
 for rollback. make clean removes the generated package. CI uses trusted
 main pushes or manual dispatch. MIT licensed, see LICENSE.
+
+## Offline neural repair
+
+[The paired feedback experiment](docs/feedback.md) compares visible tests
+with an extra AnTT-checked counterexample. A deterministic search agent
+solved the same 94 of 120 evaluation cases in both arms. Run make feedback
+for the public example or make experiment with a sibling Ollo checkout for
+the full 240 networks. These are bounded model checks. The six linked
+migrations above have separate executable evidence.
+
+[Ambiguous repairs](docs/ambiguity.md) expose only three visible rows.
+On 50 ambiguous evaluation networks, rejection alone solved 26 and a
+targeted counterexample solved 49. Plain and checked counterexamples
+produced identical trajectories. Run make ambiguity-smoke or make ambiguity.
+
+[Candidate-driven queries](docs/queries.md) let the agent choose inputs
+without knowing which network is correct. With three initial rows and
+at most two additional labels it identified all 50 ambiguous evaluation
+targets before its only guess. Run make queries-smoke, make queries and
+make query-branches to explore the limits of that result.
