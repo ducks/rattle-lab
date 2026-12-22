@@ -1,0 +1,28 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌≤◌
+from std.Path use ap, refl, ◌≡◌
+
+-- Inputs shifted by 8, output by 462, bias k by 3.
+abbrev unit : ℕ → ℕ → ℕ → ℕ
+unit k u v = 464 - 3 * ((2 * v + k) - (2 * u + 3))
+
+abbrev infer : (ℕ → ℕ → ℕ) → ℕ
+infer f = (461 - f 0 2) / 3
+
+abbrev repair : (ℕ → ℕ → ℕ) → ℕ → ℕ → ℕ
+repair f = unit (infer f)
+
+recover : (k : ℕ) → k ≤ 6 → infer (unit k) ≡ k
+recover k h = omega
+
+policy : (k : ℕ) → k ≤ 6 → repair (unit k) ≡ unit k
+policy k h = ap unit (recover k h)
+
+-- Behavioral contract from the public patch task, independent of target weights.
+abbrev contract : ℕ → ℕ → ℕ
+contract u v = 464 - ((6 * (v - u)) - 3)
+
+legal : (1 ≤ infer contract) × (infer contract ≤ 6)
+legal = (omega, omega)
+
+realizes : (u v : ℕ) → repair contract u v ≡ contract u v
+realizes u v = omega

@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Synthesize bounded ReLU repairs directly from observations without listing candidate networks."
+why = "Measure what inverse constraints save over a precomputed finite candidate space."
+how = "Fix at most one earlier edit and solve the last coordinate by intersecting exact preimages. Refine with the first mismatch. Check all guesses and the ordered strategy in AnTT."
+backup = "Report missing solutions and halt on inconsistent proof evidence."
+[context]
+scope = ["All 240 seed-410 networks", "Integer weights and one or two edits"]
+non_goals = ["Optimal query depth", "Unbounded completeness", "Compiled-code verification"]
+inputs = "Damaged weights, edit budget and three initial observations. Independent grid evaluator."
+outputs = "Synthesis metrics, proof digest and public replay"
+acceptance = ["Solver receives no target weights", "No full candidate list in synthesis", "Check transcript steps, budget and final agreement", "Reject false claims"]
+tests = ["make inverse", "make inverse-smoke"]
+evidence = ["docs/inverse.md"]
+risks = ["Full-grid counterexample oracle", "Benchmark generator enumerates edits for fixture selection"]
+open_questions = []

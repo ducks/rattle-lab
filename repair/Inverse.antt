@@ -1,0 +1,37 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌
+from native.Bool use eqb, leb, all_below
+from std.Bool use Bool, cond, true, false
+from std.Path use refl, ◌≡◌, subst
+
+abbrev Net : Type 0
+Net = ℕ → ℕ → ℕ
+
+abbrev delta : ℕ → ℕ → ℕ
+delta a b = cond (eqb a b) 0 1
+
+abbrev larger : ℕ → ℕ → ℕ
+larger a b = cond (leb a b) b a
+
+-- A one-coordinate section is monotone. Orient each row independently.
+abbrev reached : (ℕ → ℕ) → ℕ → ℕ → Bool
+reached g y k = cond (leb (g 0) (g 6)) (leb y (g k)) (leb (g k) y)
+
+-- Binary lower bound on shifted weights 0..6, with 7 denoting failure.
+abbrev splitOne : (ℕ → Bool) → ℕ → ℕ
+splitOne p a = cond (p a) a (a + 1)
+abbrev splitTwo : (ℕ → Bool) → ℕ → ℕ
+splitTwo p a = splitOne p (cond (p (a + 1)) a (a + 2))
+abbrev lower : (ℕ → Bool) → ℕ
+lower p = splitTwo p (cond (p 3) 0 4)
+
+abbrev bound : (ℕ → Net) → Net → ℕ → ℕ → ℕ
+bound m f u v = lower (reached (λ k. m k u v) (f u v))
+
+abbrev skip : ℕ → ℕ → ℕ
+skip old k = cond (eqb old k) (k + 1) k
+
+abbrev Agrees : Net → Net → Type 0
+Agrees a b = all_below 17 (λ u. all_below 17 (λ v. eqb (a u v) (b u v))) ≡ true
+
+certify : (f g h : Net) → g ≡ h → Agrees g f → Agrees h f
+certify f g h path same = subst (λ a. Agrees a f) path same

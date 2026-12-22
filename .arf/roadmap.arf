@@ -68,3 +68,9 @@ order = 11
 spec = "depth"
 summary = "Search for shallower adaptive decision trees and check the resulting bound."
 depends_on = ["sufficiency"]
+
+[[steps]]
+order = 12
+spec = "inverse"
+summary = "Synthesize sparse patches by inverting behavioral constraints and checking the repair trace."
+depends_on = ["depth"]

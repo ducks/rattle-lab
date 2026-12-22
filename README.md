@@ -123,3 +123,12 @@ For 79 pools one is sufficient and necessary. For 18 pools every single
 input leaves distinct behaviors indistinguishable, and two adaptive labels
 suffice. See docs/depth.md for the proof scope. Run make depth-smoke for
 the public certificate or make depth for all 2,844 candidate assignments.
+
+## Direct repair synthesis
+
+The inverse solver intersects integer constraints on one free weight
+instead of listing complete candidate networks. All 240 specialized
+repair programs passed AnTT and core replay. A separate one-query proof
+covers every allowed hidden bias in the public fault family. Read
+docs/inverse.md for the oracle and proof boundaries. Run make inverse-smoke
+or make inverse with a sibling Ollo checkout.
