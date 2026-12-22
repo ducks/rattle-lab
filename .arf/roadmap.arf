@@ -62,3 +62,9 @@ order = 10
 spec = "sufficiency"
 summary = "Certify three-query behavioral recovery for every enumerated candidate."
 depends_on = ["queries"]
+
+[[steps]]
+order = 11
+spec = "depth"
+summary = "Search for shallower adaptive decision trees and check the resulting bound."
+depends_on = ["sufficiency"]

@@ -1,0 +1,26 @@
+{
+  "checker_seconds": 94.106,
+  "feasible_roots_413": [
+    23
+  ],
+  "ollo": "433223b371b13bfec29abcb5da53c54f78f92d82",
+  "proof_sha256": "f5f79be65947387543c4ecabff66d7199cecf38b24a65a13bcc250b1cca83482",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "results": {
+    "evaluation": {
+      "assignments": 1891,
+      "depth_1": 39,
+      "depth_2": 11,
+      "distinct_pairs": 243,
+      "pools": 50
+    },
+    "practice": {
+      "assignments": 953,
+      "depth_1": 40,
+      "depth_2": 7,
+      "distinct_pairs": 187,
+      "pools": 47
+    }
+  },
+  "suite": "9d183398ffb0287348caa7cf8d728993aa03fa7ea3c916be406fb7a09349f784"
+}
