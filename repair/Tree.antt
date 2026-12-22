@@ -1,0 +1,30 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌%◌
+from native.Bool use eqb, ltb, all_below
+from std.Bool use true, false, cond
+from std.Path use refl, ◌≡◌, subst
+
+abbrev Net : Type 0
+Net = ℕ → ℕ → ℕ
+
+-- The continuation sees only the answer to this node's grid query.
+record Step (A : Type 0) : Type 0 where
+  row : ℕ
+  col : ℕ
+  next : ℕ → A
+
+abbrev ask : {A : Type 0} → Step A → Net → A
+ask t f = t.next (f (t.row % 17) (t.col % 17))
+
+abbrev Tree : Type 0
+Tree = Step (Step (Step Net))
+
+abbrev recover : Tree → Net → Net
+recover t f = ask (ask (ask t f) f) f
+
+abbrev Agrees : Net → Net → Type 0
+Agrees a b = all_below 17 (λ u. all_below 17 (λ v. eqb (a u v) (b u v))) ≡ true
+
+-- Check routing once per candidate before comparing its leaf on the grid.
+certify : (t : Tree) (f leaf : Net) →
+  leaf ≡ recover t f → Agrees leaf f → Agrees (recover t f) f
+certify t f leaf path same = subst (λ g. Agrees g f) path same

@@ -21,7 +21,7 @@ proofs: ## Check model proofs and require failure of negative controls
 audit: ## Validate ledgers, input snapshots and CLI workspace creation
 	sha256sum -c evidence.sha256 --quiet
 	python3 scripts/audit.py
-check: setup lint test audit proofs feedback ambiguity-smoke queries-smoke ## Offline verification in the pinned shell
+check: setup lint test audit proofs feedback ambiguity-smoke queries-smoke sufficiency-smoke ## Offline verification in the pinned shell
 plan: ## Analyze Bazel configuration only
 	python3 scripts/lab.py plan
 compare: ## Require the separately bootstrapped compiler
@@ -65,3 +65,11 @@ queries: ## Compare candidate-only selectors on Ollo
 .PHONY: query-branches
 query-branches: ## Test both query levels for every consistent target in Python
 	@python3 -m repair.branches "$(OLLO)"
+
+.PHONY: sufficiency sufficiency-smoke
+sufficiency-smoke: ## Prove public three-query recovery and reject a constant answer
+	@cmp repair/revision "$$TOOLKIT/guides/revision"
+	@python3 -m repair.sufficiency
+sufficiency: ## Certify the minimax trees for every consistent Ollo candidate
+	@cmp repair/revision "$$TOOLKIT/guides/revision"
+	@python3 -m repair.sufficiency --ollo "$(OLLO)"

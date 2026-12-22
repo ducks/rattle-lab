@@ -1,0 +1,176 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌%◌
+from native.Bool use eqb, ltb, all_below
+from std.Bool use true, false, cond
+from std.Path use refl, ◌≡◌, subst
+
+abbrev Net : Type 0
+Net = ℕ → ℕ → ℕ
+
+-- The continuation sees only the answer to this node's grid query.
+record Step (A : Type 0) : Type 0 where
+  row : ℕ
+  col : ℕ
+  next : ℕ → A
+
+abbrev ask : {A : Type 0} → Step A → Net → A
+ask t f = t.next (f (t.row % 17) (t.col % 17))
+
+abbrev Tree : Type 0
+Tree = Step (Step (Step Net))
+
+abbrev recover : Tree → Net → Net
+recover t f = ask (ask (ask t f) f) f
+
+abbrev Agrees : Net → Net → Type 0
+Agrees a b = all_below 17 (λ u. all_below 17 (λ v. eqb (a u v) (b u v))) ≡ true
+
+-- Check routing once per candidate before comparing its leaf on the grid.
+certify : (t : Tree) (f leaf : Net) →
+  leaf ≡ recover t f → Agrees leaf f → Agrees (recover t f) f
+certify t f leaf path same = subst (λ g. Agrees g f) path same
+abbrev leaf14 : Net
+leaf14 u v = 464 - (0 + 3 * (0 + 3 * v - (11 + 2 * u)))
+abbrev leaf13 : Net
+leaf13 u v = 464 - (0 + 3 * (3 + 2 * v - (0 + 2 * u)))
+abbrev leaf12 : Net
+leaf12 u v = 464 - (0 + 3 * (2 + 2 * v - (0 + 2 * u)))
+abbrev leaf11 : Net
+leaf11 u v = 464 - (0 + 3 * (1 + 2 * v - (0 + 2 * u)))
+abbrev leaf0 : Net
+leaf0 u v = 464 - (0 + 3 * (5 + 2 * v - (0 + 3 * u)))
+abbrev leaf10 : Net
+leaf10 u v = 464 - (0 + 3 * (0 + 2 * v - (0 + 2 * u)))
+abbrev branch6 : Step (Step (Net))
+branch6 = record { row = 0; col = 0; next = λ z. cond (ltb z 464) (record { row = 0; col = 0; next = λ _. leaf0 }) (record { row = 0; col = 0; next = λ _. leaf10 }) }
+abbrev leaf9 : Net
+leaf9 u v = 464 - (0 + 3 * (0 + 2 * v - (1 + 2 * u)))
+abbrev leaf8 : Net
+leaf8 u v = 464 - (0 + 3 * (0 + 2 * v - (2 + 2 * u)))
+abbrev leaf15 : Net
+leaf15 u v = 464 - (0 + 3 * (0 + 2 * v - (11 + 1 * u)))
+abbrev leaf2 : Net
+leaf2 u v = 464 - (0 + 2 * (0 + 2 * v - (3 + 2 * u)))
+abbrev leaf16 : Net
+leaf16 u v = 464 - (0 + 3 * (0 + 0 * u + 2 * v - (19)))
+abbrev leaf1 : Net
+leaf1 u v = 464 - (0 + 3 * (5 + 1 * v - (0 + 2 * u)))
+abbrev leaf17 : Net
+leaf17 u v = 464 - (0 + 3 * (0 + 1 * u + 2 * v - (27)))
+abbrev leaf3 : Net
+leaf3 u v = 464 - (0 + 1 * (0 + 2 * v - (3 + 2 * u)))
+abbrev leaf18 : Net
+leaf18 u v = 464 - (0 + 3 * (0 + 2 * u + 2 * v - (35)))
+abbrev leaf19 : Net
+leaf19 u v = 464 - (0 + 3 * (0 + 3 * u + 2 * v - (43)))
+abbrev leaf4 : Net
+leaf4 u v = 464 + 0 * (0 + 2 * v - (3 + 2 * u)) - (0)
+abbrev leaf5 : Net
+leaf5 u v = 464 + 1 * (0 + 2 * v - (3 + 2 * u)) - (0)
+abbrev leaf6 : Net
+leaf6 u v = 464 + 2 * (0 + 2 * v - (3 + 2 * u)) - (0)
+abbrev leaf7 : Net
+leaf7 u v = 464 + 3 * (0 + 2 * v - (3 + 2 * u)) - (0)
+abbrev branch21 : Step (Step (Step (Net)))
+branch21 = record { row = 5; col = 15; next = λ z. cond (ltb z 431) (cond (ltb z 404) (cond (ltb z 398) (cond (ltb z 395) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf14 } }) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf13 } })) (cond (ltb z 401) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf12 } }) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf11 } }))) (cond (ltb z 410) (cond (ltb z 407) (branch6) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf9 } })) (cond (ltb z 422) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf8 } }) (cond (ltb z 430) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf15 } }) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf2 } }))))) (cond (ltb z 458) (cond (ltb z 440) (cond (ltb z 434) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf16 } }) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf1 } })) (cond (ltb z 447) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf17 } }) (cond (ltb z 449) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf3 } }) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf18 } })))) (cond (ltb z 481) (cond (ltb z 464) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf19 } }) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf4 } })) (cond (ltb z 498) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf5 } }) (cond (ltb z 515) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf6 } }) (record { row = 0; col = 0; next = λ _. record { row = 0; col = 0; next = λ _. leaf7 } }))))) }
+abbrev tree : Tree
+tree = branch21
+
+abbrev source0 : Net
+source0 u v = 311 + (153 - (0 + 8 * 3 + v * 2 - (3 + u * 3 + 8 * 2)) * 3)
+result0 : Agrees (recover tree source0) source0
+result0 = certify tree source0 leaf0 refl refl
+
+abbrev source1 : Net
+source1 u v = 311 + (153 - (0 + 8 * 2 + v * 1 - (3 + u * 2 + 8 * 1)) * 3)
+result1 : Agrees (recover tree source1) source1
+result1 = certify tree source1 leaf1 refl refl
+
+abbrev source2 : Net
+source2 u v = 311 + (153 - (0 + 8 * 2 + v * 2 - (3 + u * 2 + 8 * 2)) * 2)
+result2 : Agrees (recover tree source2) source2
+result2 = certify tree source2 leaf2 refl refl
+
+abbrev source3 : Net
+source3 u v = 311 + (153 - (0 + 8 * 2 + v * 2 - (3 + u * 2 + 8 * 2)) * 1)
+result3 : Agrees (recover tree source3) source3
+result3 = certify tree source3 leaf3 refl refl
+
+abbrev source4 : Net
+source4 u v = 311 + (153 + (0 + 8 * 2 + v * 2 - (3 + u * 2 + 8 * 2)) * 0)
+result4 : Agrees (recover tree source4) source4
+result4 = certify tree source4 leaf4 refl refl
+
+abbrev source5 : Net
+source5 u v = 311 + (153 + (0 + 8 * 2 + v * 2 - (3 + u * 2 + 8 * 2)) * 1)
+result5 : Agrees (recover tree source5) source5
+result5 = certify tree source5 leaf5 refl refl
+
+abbrev source6 : Net
+source6 u v = 311 + (153 + (0 + 8 * 2 + v * 2 - (3 + u * 2 + 8 * 2)) * 2)
+result6 : Agrees (recover tree source6) source6
+result6 = certify tree source6 leaf6 refl refl
+
+abbrev source7 : Net
+source7 u v = 311 + (153 + (0 + 8 * 2 + v * 2 - (3 + u * 2 + 8 * 2)) * 3)
+result7 : Agrees (recover tree source7) source7
+result7 = certify tree source7 leaf7 refl refl
+
+abbrev source8 : Net
+source8 u v = 311 + (153 - (0 + 8 * 2 + v * 2 - (2 + u * 2 + 8 * 2)) * 3)
+result8 : Agrees (recover tree source8) source8
+result8 = certify tree source8 leaf8 refl refl
+
+abbrev source9 : Net
+source9 u v = 311 + (153 - (0 + 8 * 2 + v * 2 - (1 + u * 2 + 8 * 2)) * 3)
+result9 : Agrees (recover tree source9) source9
+result9 = certify tree source9 leaf9 refl refl
+
+abbrev source10 : Net
+source10 u v = 311 + (153 - (0 + 8 * 2 + v * 2 - (0 + u * 2 + 8 * 2)) * 3)
+result10 : Agrees (recover tree source10) source10
+result10 = certify tree source10 leaf10 refl refl
+
+abbrev source11 : Net
+source11 u v = 311 + (153 - (1 + 8 * 2 + v * 2 - (0 + u * 2 + 8 * 2)) * 3)
+result11 : Agrees (recover tree source11) source11
+result11 = certify tree source11 leaf11 refl refl
+
+abbrev source12 : Net
+source12 u v = 311 + (153 - (2 + 8 * 2 + v * 2 - (0 + u * 2 + 8 * 2)) * 3)
+result12 : Agrees (recover tree source12) source12
+result12 = certify tree source12 leaf12 refl refl
+
+abbrev source13 : Net
+source13 u v = 311 + (153 - (3 + 8 * 2 + v * 2 - (0 + u * 2 + 8 * 2)) * 3)
+result13 : Agrees (recover tree source13) source13
+result13 = certify tree source13 leaf13 refl refl
+
+abbrev source14 : Net
+source14 u v = 311 + (153 - (0 + 8 * 2 + v * 3 - (3 + u * 2 + 8 * 3)) * 3)
+result14 : Agrees (recover tree source14) source14
+result14 = certify tree source14 leaf14 refl refl
+
+abbrev source15 : Net
+source15 u v = 311 + (153 - (0 + 8 * 1 + v * 2 - (3 + u * 1 + 8 * 2)) * 3)
+result15 : Agrees (recover tree source15) source15
+result15 = certify tree source15 leaf15 refl refl
+
+abbrev source16 : Net
+source16 u v = 311 + (153 - (0 + u * 0 + v * 2 - (3 + 8 * 0 + 8 * 2)) * 3)
+result16 : Agrees (recover tree source16) source16
+result16 = certify tree source16 leaf16 refl refl
+
+abbrev source17 : Net
+source17 u v = 311 + (153 - (0 + u * 1 + v * 2 - (3 + 8 * 1 + 8 * 2)) * 3)
+result17 : Agrees (recover tree source17) source17
+result17 = certify tree source17 leaf17 refl refl
+
+abbrev source18 : Net
+source18 u v = 311 + (153 - (0 + u * 2 + v * 2 - (3 + 8 * 2 + 8 * 2)) * 3)
+result18 : Agrees (recover tree source18) source18
+result18 = certify tree source18 leaf18 refl refl
+
+abbrev source19 : Net
+source19 u v = 311 + (153 - (0 + u * 3 + v * 2 - (3 + 8 * 3 + 8 * 2)) * 3)
+result19 : Agrees (recover tree source19) source19
+result19 = certify tree source19 leaf19 refl refl

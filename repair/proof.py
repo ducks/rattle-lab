@@ -77,7 +77,7 @@ want{i} = refl
     return text + f"result{i} : {prop}\nresult{i} = refl\n"
 
 
-def check(body, *, reject=False):
+def check(body, *, reject=False, header=HEADER):
     start = time.monotonic()
     lib = Path(os.environ["RATTLE_ROOT"]) / "antt/lib"
     with tempfile.TemporaryDirectory() as tmp:
@@ -92,7 +92,7 @@ def check(body, *, reject=False):
             )
         )
         (root / "src").mkdir()
-        (root / "src/Lib.antt").write_text(HEADER + body)
+        (root / "src/Lib.antt").write_text(header + body)
         cache = root / "cache"
         run = subprocess.run(
             ["antt", "check", "src"],
