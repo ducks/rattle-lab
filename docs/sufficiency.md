@@ -80,3 +80,7 @@ the emitted strategy directly. It does not prove that Python generated
 every legal candidate or chose an optimal tree. Reliable labels and
 membership in the specified pool are assumptions. No guarantee extends
 to unseen networks, exact parameter identification, or compiled code.
+
+The follow-up in docs/depth.md closes the worst-case question for
+these pools with a different strategy. It preserves the original
+three-query certificates and the failure of the greedy prefix.

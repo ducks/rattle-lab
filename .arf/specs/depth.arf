@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Find the minimum worst-case number of additional adaptive queries on each frozen pool."
+why = "A failed minimax prefix does not rule out a different first question."
+how = "Partition distinct behaviors by each possible first label and test whether one grid point separates each remaining group. Check successful trees in AnTT."
+backup = "Retain the existing three-query proof for any unsolved pools."
+[context]
+scope = ["97 three-row ambiguous pools"]
+non_goals = ["Unseen targets", "Weight identification"]
+inputs = "Pinned Ollo three-row candidate sets"
+outputs = "Depth counts and replay evidence"
+acceptance = ["Respect the bound in the proof model", "Document trust in enumeration", "Reject an insufficient strategy"]
+tests = ["make depth", "make depth-smoke"]
+evidence = ["docs/depth.md"]
+risks = ["Python compilation of finite decision trees"]
+open_questions = []

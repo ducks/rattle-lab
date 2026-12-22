@@ -23,19 +23,19 @@ def dispatch(edges):
     return f"cond (ltb z {edges[mid][0]}) ({dispatch(edges[:mid])}) ({dispatch(edges[mid:])})"
 
 
-def compile_tree(pool, budget):
-    if not 0 <= budget <= 3 or not pool or len(set(pool)) != len(pool):
+def minimax(group):
+    return select(group, GRID, "minimax")
+
+
+def compile_tree(pool, budget, *, choose=minimax, levels=3):
+    if not 0 <= budget <= levels <= 3 or not pool or len(set(pool)) != len(pool):
         raise ValueError("invalid pool or query budget")
     names = {w: i for i, w in enumerate(pool)}
     code = []
     representatives = {}
 
     def node(group, depth):
-        point = (
-            select(group, GRID, "minimax")
-            if depth < budget and len(group) > 1
-            else None
-        )
+        point = choose(group) if depth < budget and len(group) > 1 else None
         if point is None:
             rep = group[0]
             for w in group:
@@ -43,7 +43,7 @@ def compile_tree(pool, budget):
             name = f"leaf{names[rep]}"
             code.append(f"abbrev {name} : Net\n{name} u v = {expression(rep)}\n")
             # Pad early exits with ignored in-domain replies.
-            for _ in range(3 - depth):
+            for _ in range(levels - depth):
                 name = f"record {{ row = 0; col = 0; next = λ _. {name} }}"
             return name
         groups = defaultdict(list)
@@ -54,7 +54,7 @@ def compile_tree(pool, budget):
         ]
         x, y = point
         name = f"branch{len(code)}"
-        ty = "Step (" * (3 - depth) + "Net" + ")" * (3 - depth)
+        ty = "Step (" * (levels - depth) + "Net" + ")" * (levels - depth)
         code.append(
             f"abbrev {name} : {ty}\n{name} = record {{ row = {x + 8}; col = {y + 8}; next = λ z. {dispatch(edges)} }}\n"
         )
@@ -67,9 +67,26 @@ def compile_tree(pool, budget):
     return "".join(code), representatives
 
 
-def project(pool, budget=3, *, negative=False):
-    tree, reps = compile_tree(pool, budget)
-    terms = [PRELUDE, tree]
+def project(pool, budget=3, *, negative=False, choose=minimax, levels=3):
+    tree, reps = compile_tree(pool, budget, choose=choose, levels=levels)
+    prelude = PRELUDE
+    if levels != 3:
+        ty, call = "Net", "t"
+        for _ in range(levels):
+            ty, call = f"Step ({ty})", f"ask ({call}) f"
+        start = PRELUDE.index("Tree = ")
+        end = PRELUDE.index("abbrev Agrees")
+        prelude = (
+            PRELUDE[:start]
+            + f"""Tree = {ty}
+
+abbrev recover : Tree → Net → Net
+recover t f = {call}
+
+"""
+            + PRELUDE[end:]
+        )
+    terms = [prelude, tree]
     if negative:
         # Require a real discrepancy, not merely two weight encodings.
         targets = [

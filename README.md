@@ -115,3 +115,11 @@ two answers can hide distinct behaviors in one evaluation pool. The
 proof covers the generated trees and bounded grid. Candidate enumeration
 and the Python selector remain trusted. Read docs/sufficiency.md and
 repair/Public.antt. Run make sufficiency-smoke or make sufficiency.
+
+## Minimum query depth
+
+Looking ahead one step reduces the worst case to two additional labels.
+For 79 pools one is sufficient and necessary. For 18 pools every single
+input leaves distinct behaviors indistinguishable, and two adaptive labels
+suffice. See docs/depth.md for the proof scope. Run make depth-smoke for
+the public certificate or make depth for all 2,844 candidate assignments.
