@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Measure deterministic neural repair on Ollo seed 410."
+why = "Test whether extra checked witnesses improve bounded search."
+how = "Freeze cases. Pair identical search policies, check proposals and witnesses in AnTT, and stratify by split."
+backup = "Leave failed checks unresolved and stop scoring."
+[context]
+scope = ["Widths 1 through 3 and budgets 1 and 2"]
+non_goals = ["LLM evaluation", "Compilation of generated networks"]
+inputs = "Pinned Ollo generator, twelve public observations per case"
+outputs = "Aggregate outcomes and local traces"
+acceptance = ["Check shape and budget, compare every point, replay proof terms and reject a false claim"]
+tests = ["make feedback", "make experiment"]
+evidence = ["docs/feedback.md"]
+risks = ["Extra labels confound the effect of proof feedback"]
+open_questions = []

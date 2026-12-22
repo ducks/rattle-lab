@@ -1,0 +1,74 @@
+{
+  "checker_seconds": 81.684,
+  "decisions": 412,
+  "ollo": "433223b371b13bfec29abcb5da53c54f78f92d82",
+  "proof_sha256": "6e44df18eb646fe53c2b14ecb8d99ca49154403733b686569942966ad359d137",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "results": {
+    "evaluation/retry/first": {
+      "accepted": 44,
+      "cases": 50,
+      "guesses": 105,
+      "identified": 27,
+      "optimal": 20,
+      "queries": 48
+    },
+    "evaluation/retry/minimax": {
+      "accepted": 50,
+      "cases": 50,
+      "guesses": 92,
+      "identified": 36,
+      "optimal": 28,
+      "queries": 33
+    },
+    "evaluation/single/first": {
+      "accepted": 40,
+      "cases": 50,
+      "guesses": 50,
+      "identified": 34,
+      "optimal": 34,
+      "queries": 75
+    },
+    "evaluation/single/minimax": {
+      "accepted": 50,
+      "cases": 50,
+      "guesses": 50,
+      "identified": 50,
+      "optimal": 51,
+      "queries": 56
+    },
+    "practice/retry/first": {
+      "accepted": 39,
+      "cases": 47,
+      "guesses": 88,
+      "identified": 20,
+      "optimal": 11,
+      "queries": 32
+    },
+    "practice/retry/minimax": {
+      "accepted": 47,
+      "cases": 47,
+      "guesses": 78,
+      "identified": 29,
+      "optimal": 19,
+      "queries": 21
+    },
+    "practice/single/first": {
+      "accepted": 39,
+      "cases": 47,
+      "guesses": 47,
+      "identified": 36,
+      "optimal": 36,
+      "queries": 65
+    },
+    "practice/single/minimax": {
+      "accepted": 47,
+      "cases": 47,
+      "guesses": 47,
+      "identified": 47,
+      "optimal": 47,
+      "queries": 49
+    }
+  },
+  "suite": "9d183398ffb0287348caa7cf8d728993aa03fa7ea3c916be406fb7a09349f784"
+}

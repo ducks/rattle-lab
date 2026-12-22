@@ -9,10 +9,10 @@ setup: ## Check the development shell
 	test -d "$$RATTLE_ROOT/antt/lib"
 	rewrite-in-rattle validate
 format: ## Format lab-owned Python
-	ruff format --isolated scripts examples
+	ruff format --isolated scripts examples repair
 lint: ## Check Python without editing
-	ruff format --isolated --check scripts examples
-	ruff check --isolated scripts examples
+	ruff format --isolated --check scripts examples repair
+	ruff check --isolated scripts examples repair
 test: ## Replay independent source observations
 	python3 scripts/lab.py test
 	python3 -m unittest discover -s scripts
@@ -21,7 +21,7 @@ proofs: ## Check model proofs and require failure of negative controls
 audit: ## Validate ledgers, input snapshots and CLI workspace creation
 	sha256sum -c evidence.sha256 --quiet
 	python3 scripts/audit.py
-check: setup lint test audit proofs ## Offline verification in the pinned shell
+check: setup lint test audit proofs feedback ambiguity-smoke queries-smoke ## Offline verification in the pinned shell
 plan: ## Analyze Bazel configuration only
 	python3 scripts/lab.py plan
 compare: ## Require the separately bootstrapped compiler
@@ -37,3 +37,31 @@ release-check: check build ## Replay checks and verify the package
 	cd target && sha256sum -c rattle-lab.tar.gz.sha256
 release: release-check ## Prepare locally without publication
 	@echo 'Local research archive in target/'
+
+.PHONY: feedback experiment
+OLLO ?= ../ollo
+feedback: ## Replay the public practice case and a false claim
+	cmp repair/revision "$$TOOLKIT/guides/revision"
+	python3 -m repair.run
+experiment: ## Run paired offline search on the pinned Ollo benchmark
+	@cmp repair/revision "$$TOOLKIT/guides/revision"
+	@python3 -m repair.run --ollo "$(OLLO)"
+
+.PHONY: ambiguity ambiguity-smoke
+ambiguity-smoke: ## Exercise an ambiguous public fixture and a false agreement
+	@cmp repair/revision "$$TOOLKIT/guides/revision"
+	@python3 -m repair.ambiguity
+ambiguity: ## Compare feedback with three visible rows on the frozen suite
+	@cmp repair/revision "$$TOOLKIT/guides/revision"
+	@python3 -m repair.ambiguity --ollo "$(OLLO)"
+
+.PHONY: queries queries-smoke
+queries-smoke: ## Audit active queries on the public fixture
+	@cmp repair/revision "$$TOOLKIT/guides/revision"
+	@python3 -m repair.queries
+queries: ## Compare candidate-only selectors on Ollo
+	@cmp repair/revision "$$TOOLKIT/guides/revision"
+	@python3 -m repair.queries --ollo "$(OLLO)"
+.PHONY: query-branches
+query-branches: ## Test both query levels for every consistent target in Python
+	@python3 -m repair.branches "$(OLLO)"

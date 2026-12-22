@@ -1,0 +1,269 @@
+{
+  "proof_sha256": "065d58bf60fb1950fe9754bdd9db182dfa54a087f713a35540e8f06d5097c554",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "ollo": "433223b371b13bfec29abcb5da53c54f78f92d82",
+  "suite": "9d183398ffb0287348caa7cf8d728993aa03fa7ea3c916be406fb7a09349f784",
+  "exhaustive_control": 240,
+  "tokens": null,
+  "provider_cost_usd": 0,
+  "elapsed_seconds": 91.893,
+  "checks": [
+    {
+      "round": 1,
+      "claims": 240,
+      "seconds": 44.122
+    },
+    {
+      "round": 2,
+      "claims": 178,
+      "seconds": 26.665
+    },
+    {
+      "round": 3,
+      "claims": 120,
+      "seconds": 9.496
+    }
+  ],
+  "results": {
+    "evaluation/w1-e1/visible": {
+      "attempts": 20,
+      "first": 20,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 20,
+      "preserved": 2418,
+      "regressed": 0,
+      "fixed": 3362
+    },
+    "evaluation/w1-e1/witness": {
+      "attempts": 20,
+      "first": 20,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 20,
+      "preserved": 2418,
+      "regressed": 0,
+      "fixed": 3362
+    },
+    "evaluation/w1-e2/visible": {
+      "attempts": 53,
+      "first": 0,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 10,
+      "preserved": 2218,
+      "regressed": 79,
+      "fixed": 2210
+    },
+    "evaluation/w1-e2/witness": {
+      "attempts": 53,
+      "first": 0,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 10,
+      "preserved": 2231,
+      "regressed": 66,
+      "fixed": 2210
+    },
+    "evaluation/w2-e1/visible": {
+      "attempts": 20,
+      "first": 20,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 20,
+      "preserved": 2640,
+      "regressed": 0,
+      "fixed": 3140
+    },
+    "evaluation/w2-e1/witness": {
+      "attempts": 20,
+      "first": 20,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 20,
+      "preserved": 2640,
+      "regressed": 0,
+      "fixed": 3140
+    },
+    "evaluation/w2-e2/visible": {
+      "attempts": 52,
+      "first": 0,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 11,
+      "preserved": 2075,
+      "regressed": 61,
+      "fixed": 2312
+    },
+    "evaluation/w2-e2/witness": {
+      "attempts": 52,
+      "first": 0,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 11,
+      "preserved": 2078,
+      "regressed": 58,
+      "fixed": 2312
+    },
+    "evaluation/w3-e1/visible": {
+      "attempts": 20,
+      "first": 20,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 20,
+      "preserved": 2445,
+      "regressed": 0,
+      "fixed": 3335
+    },
+    "evaluation/w3-e1/witness": {
+      "attempts": 20,
+      "first": 20,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 20,
+      "preserved": 2445,
+      "regressed": 0,
+      "fixed": 3335
+    },
+    "evaluation/w3-e2/visible": {
+      "attempts": 49,
+      "first": 0,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 13,
+      "preserved": 1925,
+      "regressed": 111,
+      "fixed": 2652
+    },
+    "evaluation/w3-e2/witness": {
+      "attempts": 49,
+      "first": 0,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 13,
+      "preserved": 1938,
+      "regressed": 98,
+      "fixed": 2767
+    },
+    "practice/w1-e1/visible": {
+      "attempts": 20,
+      "first": 20,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 20,
+      "preserved": 2601,
+      "regressed": 0,
+      "fixed": 3179
+    },
+    "practice/w1-e1/witness": {
+      "attempts": 20,
+      "first": 20,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 20,
+      "preserved": 2601,
+      "regressed": 0,
+      "fixed": 3179
+    },
+    "practice/w1-e2/visible": {
+      "attempts": 54,
+      "first": 0,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 8,
+      "preserved": 2333,
+      "regressed": 91,
+      "fixed": 1691
+    },
+    "practice/w1-e2/witness": {
+      "attempts": 54,
+      "first": 0,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 9,
+      "preserved": 2341,
+      "regressed": 83,
+      "fixed": 1879
+    },
+    "practice/w2-e1/visible": {
+      "attempts": 20,
+      "first": 20,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 20,
+      "preserved": 2510,
+      "regressed": 0,
+      "fixed": 3270
+    },
+    "practice/w2-e1/witness": {
+      "attempts": 20,
+      "first": 20,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 20,
+      "preserved": 2510,
+      "regressed": 0,
+      "fixed": 3270
+    },
+    "practice/w2-e2/visible": {
+      "attempts": 51,
+      "first": 0,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 10,
+      "preserved": 1611,
+      "regressed": 139,
+      "fixed": 2454
+    },
+    "practice/w2-e2/witness": {
+      "attempts": 51,
+      "first": 0,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 10,
+      "preserved": 1621,
+      "regressed": 129,
+      "fixed": 2514
+    },
+    "practice/w3-e1/visible": {
+      "attempts": 20,
+      "first": 20,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 20,
+      "preserved": 2785,
+      "regressed": 0,
+      "fixed": 2995
+    },
+    "practice/w3-e1/witness": {
+      "attempts": 20,
+      "first": 20,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 20,
+      "preserved": 2785,
+      "regressed": 0,
+      "fixed": 2995
+    },
+    "practice/w3-e2/visible": {
+      "attempts": 49,
+      "first": 0,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 12,
+      "preserved": 1960,
+      "regressed": 61,
+      "fixed": 2702
+    },
+    "practice/w3-e2/witness": {
+      "attempts": 49,
+      "first": 0,
+      "visible_pass_model_fail": 0,
+      "cases": 20,
+      "accepted": 12,
+      "preserved": 1957,
+      "regressed": 64,
+      "fixed": 2561
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "python_only": {
+    "evaluation": {
+      "candidates": 1891,
+      "pools": 50,
+      "third_unresolved_behavior_weights": 0,
+      "unresolved_behavior_pools": 1,
+      "unresolved_behavior_weights": 4,
+      "unresolved_pools": 16,
+      "unresolved_weights": 338
+    },
+    "practice": {
+      "candidates": 953,
+      "pools": 47,
+      "third_unresolved_behavior_weights": 0,
+      "unresolved_behavior_pools": 0,
+      "unresolved_behavior_weights": 0,
+      "unresolved_pools": 10,
+      "unresolved_weights": 306
+    }
+  },
+  "suite": "9d183398ffb0287348caa7cf8d728993aa03fa7ea3c916be406fb7a09349f784"
+}

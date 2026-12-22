@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Investigate ambiguous repair with only the first three visible rows."
+why = "Twelve public rows uniquely identify every original repair."
+how = "Count consistent edits at prefixes 1, 3, 6 and 12. Compare rejection alone, next row, first mismatch and the same checked mismatch over three attempts."
+backup = "Stop on checker disagreement."
+[context]
+scope = ["Ollo seed 410, unchanged repair rules and full grid"]
+non_goals = ["Provider calls", "Executable verification"]
+inputs = "Pinned Ollo suite"
+outputs = "Paired outcomes by original split"
+acceptance = ["Replay candidate agreements and witnesses", "Check equal-information trajectories", "Reject an incorrect visible fit"]
+tests = ["make ambiguity", "make ambiguity-smoke"]
+evidence = ["docs/ambiguity.md"]
+risks = ["Lexicographic candidate order affects results"]
+open_questions = []
