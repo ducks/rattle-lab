@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Implement sparse branch search over a stream of exact preimages."
+why = "Connect the executable search to the checked repair model."
+how = "Encode spans and old-value separators. Prove prefix reduction and bridge the branch decision to Complete.antt. Replay binary observations including rejected cases."
+backup = "Keep the analytical solver and distinguish build failures from negative results."
+[context]
+scope = ["Bounded sparse integer ReLU search, Linux x86-64"]
+non_goals = ["Prove the Python encoder or unconfined file harness", "Deployment"]
+inputs = "Observation spans in branch order, old weights shifted to 0..6"
+outputs = "First feasible branch and replacement, or no solution"
+acceptance = ["Check a total function and decreasing loop", "Reject a wrong answer", "Compare actual outputs on the frozen suite"]
+tests = ["make solver-proof", "make solver-compare"]
+evidence = ["docs/solver.md"]
+risks = ["The compiler and external data translation remain trusted"]
+open_questions = []

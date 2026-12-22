@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 
 
-def check_binaries(suites, plan, *, reject_returns=False):
+def rattle_module(plan):
     upstream = Path(
         os.environ.get("BOOTSTRAPPED_ROOT", os.environ["RATTLE_ROOT"])
     ).resolve()
@@ -32,6 +32,11 @@ def check_binaries(suites, plan, *, reject_returns=False):
         raise SystemExit(
             "Unverified: missing bootstrapped compiler. See docs/toolchain.md"
         )
+    return module
+
+
+def check_binaries(suites, plan, *, reject_returns=False):
+    module = rattle_module(plan)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         (work / "MODULE.bazel").write_text(

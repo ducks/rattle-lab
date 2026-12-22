@@ -1,0 +1,16 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.solver.crate.given use run-given
+from Rattle.solver.specs use fold
+from Prim.Native.Nat use ◌/◌, ◌-◌, ◌≤◌
+from native.List use length
+from std.Path use ◌≡◌
+
+abbrev pub run {𝓁} : run-given {𝓁, _}
+run = record {
+  loop-i = λ now. (now.i ≤ length now.xs.now / 5) × (now.lo ≤ 7) × (now.hi ≤ 6) ×
+    (now.lo ≡ (fold now.xs.now now.i).lo) × (now.hi ≡ (fold now.xs.now now.i).hi) ×
+    (now.best ≡ (fold now.xs.now now.i).best);
+  loop-i-measure = λ now. length now.xs / 5 - now.i;
+}

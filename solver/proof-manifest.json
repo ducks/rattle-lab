@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "properties": [
+    {
+      "source_behavior": "Return the earliest legal edit fitting all supplied observations in branch order, or report no solution.",
+      "source_evidence": "../repair/inverse.py, ../scripts/test_solver.py and compare.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "See ../docs/solver.md for exact normalization, input bounds and trusted tools."
+      ],
+      "checker_result": "passed",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "binary.log records 344 exact patch comparisons and three impossible cases.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Bridge.antt and the wrong-return diagnostic in binary.log",
+      "id": "solver.model",
+      "scope": "model",
+      "formal_specification": "../repair/Complete.antt good, choose and exact",
+      "implementation": "specs/Lib.antt run",
+      "proof": "Bridge.antt wireHit, wireMiss, streamExact, sticky and closed examples",
+      "checker_command": "make solver-proof",
+      "checker_log": "model.log",
+      "limitations": [
+        "Conditional on valid encoding, ordering, safe subtraction in the shifted model and initial state."
+      ]
+    },
+    {
+      "source_behavior": "Return the earliest legal edit fitting all supplied observations in branch order, or report no solution.",
+      "source_evidence": "../repair/inverse.py, ../scripts/test_solver.py and compare.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "See ../docs/solver.md for exact normalization, input bounds and trusted tools."
+      ],
+      "checker_result": "passed",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "binary.log records 344 exact patch comparisons and three impossible cases.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Bridge.antt and the wrong-return diagnostic in binary.log",
+      "id": "solver.impl",
+      "scope": "implementation",
+      "formal_specification": "specs/Lib.antt run, token, pack and cut",
+      "implementation": "src/main.rt run, token, span and cut",
+      "proof": "proofs/Invariants.antt, proofs/Lib.antt and generated Rattle obligations",
+      "checker_command": "make solver-suite",
+      "checker_log": "binary.log",
+      "limitations": [
+        "Bounded byte input. The file driver, Python processing and compilation are outside the implementation proof."
+      ]
+    }
+  ]
+}
