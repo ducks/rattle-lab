@@ -94,3 +94,7 @@ repair/Bias.antt and repair/InversePublic.antt. Compare the full report
 against repair/inverse.json excluding times. Its digest covers all 240
 generated programs in suite order. Private terms are checked in temporary
 projects with antt check src and antt-core --allow-native-ext nat.
+
+The follow-up in docs/completeness.md proves the normalized search
+and refinement algorithm for arbitrary finite observation sets. It
+also tests the correspondence with the Python interval implementation.

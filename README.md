@@ -132,3 +132,13 @@ repair programs passed AnTT and core replay. A separate one-query proof
 covers every allowed hidden bias in the public fault family. Read
 docs/inverse.md for the oracle and proof boundaries. Run make inverse-smoke
 or make inverse with a sibling Ollo checkout.
+
+## Search completeness
+
+AnTT proves that the modeled one- and two-edit search finds a repair
+whenever one fits the supplied observations. It also proves that the
+counterexample loop terminates with a valid repair if one exists and
+that a negative decision rules out every legal patch. See
+docs/completeness.md for the normalized ReLU model and Python boundary.
+Run make completeness for the proof or make completeness-suite for the
+additional Ollo comparisons.

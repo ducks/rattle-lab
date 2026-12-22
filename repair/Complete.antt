@@ -1,0 +1,417 @@
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌-◌, ◌*◌, ◌<◌, ◌≤◌
+from native.Nat use mul-le-mul_left
+from native.Bool use eqb, ltb, leb, all_below, of_all_below, all_below_of_forall
+from std.Bool use Bool, cond, true, false, ◌&&◌, not
+from std.Path use ◌≡◌, refl
+
+-- Ascending search. The exclusive limit is also the failure sentinel.
+abbrev pick : ℕ → (ℕ → Bool) → ℕ
+pick zero p = 0
+pick (suc n) p = cond (p 0) 0 (suc (pick n (λ i. p (suc i))))
+
+pickSound : (n : ℕ) (p : ℕ → Bool) → pick n p < n → p (pick n p) ≡ true
+pickSound zero p h = absurd omega
+pickSound (suc n) p h = grind (pickSound n (λ i. p (suc i)))
+
+pickFirst : (n : ℕ) (p : ℕ → Bool) (k : ℕ) → k < n → p k ≡ true → pick n p ≤ k
+pickFirst zero p k h ok = absurd omega
+pickFirst (suc n) p zero h ok = grind
+pickFirst (suc n) p (suc k) h ok = grind (pickFirst n (λ i. p (suc i)) k)
+
+-- A shifted one-coordinate ReLU section. Both signs can vary per row.
+record Row : Type 0 where
+  up : Bool
+  plus : Bool
+  a : ℕ
+  b : ℕ
+  c : ℕ
+  d : ℕ
+  e : ℕ
+  label : ℕ
+
+abbrev hidden : Row → ℕ → ℕ
+hidden r k = cond r.up (r.b + r.a * k - r.c) (r.b - (r.c + r.a * k))
+
+abbrev value : Row → ℕ → ℕ
+value r k = cond r.plus (r.e + r.d * hidden r k) (r.e - r.d * hidden r k)
+
+abbrev rising : Row → Bool
+rising r = cond r.up r.plus (not r.plus)
+
+mono : (r : Row) (i j : ℕ) → i ≤ j →
+  (rising r ≡ true → value r i ≤ value r j) ×
+  (rising r ≡ false → value r j ≤ value r i)
+mono r i j h = grind (mul-le-mul_left r.a h,
+  mul-le-mul_left {m = hidden r i} {n = hidden r j} r.d,
+  mul-le-mul_left {m = hidden r j} {n = hidden r i} r.d)
+
+-- Lower end of the equality interval. Values are shifted to 0..6.
+abbrev reached : Row → ℕ → Bool
+reached r k = cond (rising r) (leb r.label (value r k)) (leb (value r k) r.label)
+
+abbrev Ordered : (ℕ → Bool) → Type 0
+Ordered p = (i j : ℕ) → i ≤ j → p i ≡ true → p j ≡ true
+
+ordered : (r : Row) → Ordered (reached r)
+ordered r i j h ok = grind (mono r i j h)
+
+abbrev splitOne : (ℕ → Bool) → ℕ → ℕ
+splitOne p a = cond (p a) a (a + 1)
+abbrev splitTwo : (ℕ → Bool) → ℕ → ℕ
+splitTwo p a = splitOne p (cond (p (a + 1)) a (a + 2))
+abbrev lower : (ℕ → Bool) → ℕ
+lower p = splitTwo p (cond (p 3) 0 4)
+
+splitLaw : (p : ℕ → Bool) (a i : ℕ) → Ordered p → a ≤ i → i < a + 3 →
+  (splitTwo p a ≤ i → p i ≡ true) × (p i ≡ true → splitTwo p a ≤ i)
+splitLaw p a i s l h = grind (s a i, s (a + 1) i, s (a + 2) i,
+  s i a, s i (a + 1), s i (a + 2))
+
+splitBounds : (p : ℕ → Bool) (a : ℕ) → (a ≤ splitTwo p a) × (splitTwo p a ≤ a + 3)
+splitBounds p a = grind
+
+lowerLaw : (p : ℕ → Bool) (i : ℕ) → Ordered p → i < 7 →
+  (lower p ≤ i → p i ≡ true) × (p i ≡ true → lower p ≤ i)
+lowerLaw p i s h = grind (splitLaw p 0 i s, splitLaw p 4 i s,
+  splitBounds p 0, splitBounds p 4, s i 3, s 3 i)
+
+abbrev hit : Row → ℕ → Bool
+hit r k = eqb (value r k) r.label
+
+rowLeft : (r : Row) (k : ℕ) → k < 7 → hit r k ≡ true → lower (reached r) ≤ k
+rowLeft r k h ok = (lowerLaw (reached r) k (ordered r) h).1 grind
+
+rowInside : (r : Row) (i k : ℕ) → lower (reached r) ≤ i → i ≤ k → k < 7 →
+  hit r k ≡ true → hit r i ≡ true
+rowInside r i k l m h ok = grind (mono r i k m, (lowerLaw (reached r) i (ordered r) omega).0 l)
+
+abbrev Rows : Type 0
+Rows = ℕ → Row
+
+abbrev fits : ℕ → Rows → ℕ → Bool
+fits n rs k = all_below n (λ i. hit (rs i) k)
+
+abbrev larger : ℕ → ℕ → ℕ
+larger a b = cond (leb a b) b a
+
+abbrev floor : ℕ → Rows → ℕ
+floor zero rs = 0
+floor (suc n) rs = larger (floor n rs) (lower (reached (rs n)))
+
+floorLeft : (n : ℕ) (rs : Rows) (k : ℕ) → k < 7 → fits n rs k ≡ true → floor n rs ≤ k
+floorLeft zero rs k h ok = omega
+floorLeft (suc n) rs k h ok = grind (floorLeft n rs k h, rowLeft (rs n) k h)
+
+floorBound : (n : ℕ) (rs : Rows) (i : ℕ) → i < n → lower (reached (rs i)) ≤ floor n rs
+floorBound zero rs i h = absurd omega
+floorBound (suc n) rs i h = grind (floorBound n rs i)
+
+abbrev choose : ℕ → Rows → ℕ → ℕ
+choose n rs old = cond (eqb old (floor n rs)) (suc (floor n rs)) (floor n rs)
+
+abbrev good : ℕ → Rows → ℕ → ℕ → Bool
+good n rs old k = ltb k 7 && not (eqb old k) && fits n rs k
+
+branchComplete : (n : ℕ) (rs : Rows) (old k : ℕ) → good n rs old k ≡ true →
+  good n rs old (choose n rs old) ≡ true
+branchComplete n rs old k ok =
+  grind (floorLeft n rs k, all_below_of_forall n (λ i. hit (rs i) (choose n rs old))
+    (λ i h. rowInside (rs i) (choose n rs old) k
+      (grind (floorBound n rs i h)) (grind (floorLeft n rs k)) grind
+      (of_all_below n (λ j. hit (rs j) k) grind i h)))
+
+-- Slot 0 means no earlier edit. Slot i+1 fixes coordinate i before j.
+record Problem : Type 0 where
+  width : ℕ
+  count : ℕ
+  two : Bool
+  base : ℕ → ℕ
+  rows : ℕ → ℕ → ℕ → Rows
+
+record Patch : Type 0 where
+  slot : ℕ
+  v : ℕ
+  j : ℕ
+  k : ℕ
+
+abbrev allowed : Problem → ℕ → ℕ → ℕ → Bool
+allowed p s v j = leb s j && ltb j p.width && ltb v 7 &&
+  cond (eqb s 0) (eqb v 0) (p.two && not (eqb v (p.base (s - 1))))
+
+abbrev valid : Problem → Patch → Bool
+valid p a = allowed p a.slot a.v a.j &&
+  good p.count (p.rows a.slot a.v a.j) (p.base a.j) a.k
+
+abbrev candidate : Problem → ℕ → ℕ → ℕ → Patch
+candidate p s v j = record { slot = s; v = v; j = j;
+  k = choose p.count (p.rows s v j) (p.base j) }
+
+abbrev test : Problem → ℕ → ℕ → ℕ → Bool
+test p s v j = valid p (candidate p s v j)
+
+abbrev anyHit : ℕ → (ℕ → Bool) → Bool
+anyHit n f = ltb (pick n f) n
+
+existsHit : (n : ℕ) (f : ℕ → Bool) (i : ℕ) → i < n → f i ≡ true → anyHit n f ≡ true
+existsHit n f i h ok = grind (pickFirst n f i h ok)
+
+picked : (n : ℕ) (f : ℕ → Bool) → anyHit n f ≡ true → f (pick n f) ≡ true
+picked n f ok = pickSound n f grind
+
+abbrev tryValue : Problem → ℕ → ℕ → Bool
+tryValue p s v = anyHit p.width (test p s v)
+abbrev trySlot : Problem → ℕ → Bool
+trySlot p s = anyHit 7 (tryValue p s)
+abbrev found : Problem → Bool
+found p = anyHit p.width (trySlot p)
+
+abbrev atValue : Problem → ℕ → ℕ → Patch
+atValue p s v = candidate p s v (pick p.width (test p s v))
+abbrev atSlot : Problem → ℕ → Patch
+atSlot p s = atValue p s (pick 7 (tryValue p s))
+abbrev solve : Problem → Patch
+solve p = atSlot p (pick p.width (trySlot p))
+
+soundValue : (p : Problem) (s v : ℕ) → tryValue p s v ≡ true → valid p (atValue p s v) ≡ true
+soundValue p s v h = picked p.width (test p s v) h
+
+soundSlot : (p : Problem) (s : ℕ) → trySlot p s ≡ true → valid p (atSlot p s) ≡ true
+soundSlot p s h = soundValue p s _ (picked 7 (tryValue p s) h)
+
+sound : (p : Problem) → found p ≡ true → valid p (solve p) ≡ true
+sound p h = soundSlot p _ (picked p.width (trySlot p) h)
+
+complete : (p : Problem) (a : Patch) → valid p a ≡ true → found p ≡ true
+complete p a ok =
+  existsHit p.width (trySlot p) a.slot grind
+    (existsHit 7 (tryValue p a.slot) a.v grind
+      (existsHit p.width (test p a.slot a.v) a.j grind
+        (grind (branchComplete p.count (p.rows a.slot a.v a.j) (p.base a.j) a.k))))
+
+synthesize : (p : Problem) (a : Patch) → valid p a ≡ true → valid p (solve p) ≡ true
+synthesize p a h = sound p (complete p a h)
+
+-- Explicit user-facing witnesses. No premise about the order of the rows.
+abbrev single : ℕ → ℕ → Patch
+single j k = record { slot = 0; v = 0; j = j; k = k }
+abbrev pairEdit : ℕ → ℕ → ℕ → ℕ → Patch
+pairEdit i v j k = record { slot = suc i; v = v; j = j; k = k }
+
+completeOne : (p : Problem) (j k : ℕ) → j < p.width → k < 7 →
+  eqb (p.base j) k ≡ false → fits p.count (p.rows 0 0 j) k ≡ true →
+  found p ≡ true
+completeOne p j k h b diff ok = complete p (single j k) grind
+
+completeTwo : (p : Problem) (i v j k : ℕ) → p.two ≡ true → i < j → j < p.width →
+  v < 7 → k < 7 → eqb (p.base i) v ≡ false → eqb (p.base j) k ≡ false →
+  fits p.count (p.rows (suc i) v j) k ≡ true → found p ≡ true
+completeTwo p i v j k two lt h a b first last ok = complete p (pairEdit i v j k) grind
+
+noSolution : (p : Problem) → found p ≡ false → (a : Patch) → valid p a ≡ false
+noSolution p miss a = grind (complete p a)
+
+-- Pointwise postcondition at every supplied observation.
+matches : (p : Problem) → found p ≡ true → (i : ℕ) → i < p.count →
+  value (p.rows (solve p).slot (solve p).v (solve p).j i) (solve p).k ≡
+    (p.rows (solve p).slot (solve p).v (solve p).j i).label
+matches p h i b =
+  grind (of_all_below p.count
+    (λ m. hit (p.rows (solve p).slot (solve p).v (solve p).j m) (solve p).k)
+    (grind (sound p h)) i b)
+
+-- Bridge to a backend supplying exact clipped integer preimages.
+-- hi is inclusive. lo > hi encodes the empty set.
+record Span : Type 0 where
+  lo : ℕ
+  hi : ℕ
+
+abbrev Spans : Type 0
+Spans = ℕ → Span
+
+abbrev inside : Span → ℕ → Bool
+inside s k = leb s.lo k && leb k s.hi
+
+abbrev intersect : ℕ → Spans → Span
+intersect zero ss = record { lo = 0; hi = 6 }
+intersect (suc n) ss = record {
+  lo = larger (intersect n ss).lo (ss n).lo;
+  hi = cond (leb (intersect n ss).hi (ss n).hi) (intersect n ss).hi (ss n).hi }
+
+abbrev exact : ℕ → Rows → Spans → Type 0
+exact n rs ss = (i k : ℕ) → i < n → k < 7 → inside (ss i) k ≡ hit (rs i) k
+
+intersectLaw : (n : ℕ) (rs : Rows) (ss : Spans) (k : ℕ) → exact n rs ss → k < 7 →
+  inside (intersect n ss) k ≡ fits n rs k
+intersectLaw zero rs ss k e h = grind
+intersectLaw (suc n) rs ss k e h =
+  grind (e n k omega h, intersectLaw n rs ss k (λ i j l b. e i j omega b) h)
+
+clipped : (n : ℕ) (ss : Spans) → (intersect n ss).hi < 7
+clipped zero ss = omega
+clipped (suc n) ss = grind (clipped n ss)
+
+abbrev take : Span → ℕ → ℕ
+take s old = cond (eqb s.lo old) (suc s.lo) s.lo
+
+takeFirst : (s : Span) (old k : ℕ) → inside s k ≡ true → eqb old k ≡ false →
+  (take s old ≤ k) × (take s old ≤ s.hi)
+takeFirst s old k h diff = grind
+
+takeSound : (n : ℕ) (rs : Rows) (ss : Spans) (old : ℕ) → exact n rs ss →
+  take (intersect n ss) old ≤ (intersect n ss).hi →
+  good n rs old (take (intersect n ss) old) ≡ true
+takeSound n rs ss old e h = grind (clipped n ss,
+  intersectLaw n rs ss (take (intersect n ss) old) e (grind (clipped n ss)))
+
+takeComplete : (n : ℕ) (rs : Rows) (ss : Spans) (old k : ℕ) → exact n rs ss →
+  good n rs old k ≡ true → take (intersect n ss) old ≤ (intersect n ss).hi
+takeComplete n rs ss old k e ok =
+  (takeFirst (intersect n ss) old k (grind (intersectLaw n rs ss k e)) grind).1
+
+-- Both backend decisions agree, including on unsatisfiable branches.
+sameDecision : (n : ℕ) (rs : Rows) (ss : Spans) (old : ℕ) → exact n rs ss →
+  leb (take (intersect n ss) old) (intersect n ss).hi ≡ good n rs old (choose n rs old)
+sameDecision n rs ss old e =
+  grind (takeComplete n rs ss old (choose n rs old) e,
+    takeSound n rs ss old e, branchComplete n rs old (take (intersect n ss) old))
+
+sameValue : (n : ℕ) (rs : Rows) (ss : Spans) (old : ℕ) → exact n rs ss →
+  take (intersect n ss) old ≤ (intersect n ss).hi →
+  take (intersect n ss) old ≡ choose n rs old
+sameValue n rs ss old e h =
+  grind (takeSound n rs ss old e h, floorLeft n rs (take (intersect n ss) old),
+    sameDecision n rs ss old e, intersectLaw n rs ss (choose n rs old) e,
+    takeFirst (intersect n ss) old (choose n rs old))
+
+-- Unconditional construction of exact spans for the section model.
+abbrev past : Row → ℕ → Bool
+past r k = cond (rising r) (ltb r.label (value r k)) (ltb (value r k) r.label)
+
+pastOrdered : (r : Row) → Ordered (past r)
+pastOrdered r i j h ok = grind (mono r i j h)
+
+abbrev preimage : Row → Span
+preimage r = record {
+  lo = cond (eqb (lower (past r)) 0) 7 (lower (reached r));
+  hi = lower (past r) - 1 }
+
+preimageExact : (r : Row) (k : ℕ) → k < 7 → inside (preimage r) k ≡ hit r k
+preimageExact r k h =
+  grind (lowerLaw (reached r) k (ordered r) h, lowerLaw (past r) k (pastOrdered r) h)
+
+abbrev ranges : Rows → Spans
+ranges rs i = preimage (rs i)
+
+rangesExact : (n : ℕ) (rs : Rows) → exact n rs (ranges rs)
+rangesExact n rs i k a h = preimageExact (rs i) k h
+
+intervalSearch : (n : ℕ) (rs : Rows) (old k : ℕ) → good n rs old k ≡ true →
+  good n rs old (take (intersect n (ranges rs)) old) ≡ true
+intervalSearch n rs old k h =
+  takeSound n rs (ranges rs) old (rangesExact n rs)
+    (takeComplete n rs (ranges rs) old k (rangesExact n rs) h)
+
+-- Counterexample-guided loop. Disabled observations are tautologies.
+abbrev Mask : Type 0
+Mask = ℕ → Bool
+
+abbrev blank : Row
+blank = record { up = true; plus = true; a = 0; b = 0; c = 0; d = 0; e = 0; label = 0 }
+
+abbrev view : Problem → Mask → Problem
+view p m = record { width = p.width; count = p.count; two = p.two; base = p.base;
+  rows = λ s v j i. cond (m i) (p.rows s v j i) blank }
+
+abbrev agreesAt : Problem → Patch → ℕ → Bool
+agreesAt p a i = hit (p.rows a.slot a.v a.j i) a.k
+
+atRow : (p : Problem) (a : Patch) (i : ℕ) → valid p a ≡ true → i < p.count →
+  agreesAt p a i ≡ true
+atRow p a i ok b = of_all_below p.count (agreesAt p a) grind i b
+
+masked : (p : Problem) (m : Mask) (a : Patch) (i : ℕ) →
+  agreesAt (view p m) a i ≡ cond (m i) (agreesAt p a i) true
+masked p m a i = grind
+
+retain : (p : Problem) (m : Mask) (a : Patch) → valid p a ≡ true → valid (view p m) a ≡ true
+retain p m a ok = grind (all_below_of_forall p.count (agreesAt (view p m) a)
+  (λ i h. grind (masked p m a i, atRow p a i ok h)))
+
+abbrev miss : Problem → Patch → ℕ → Bool
+miss p a i = not (agreesAt p a i)
+
+abbrev add : Mask → ℕ → Mask
+add m i j = cond (eqb i j) true (m j)
+
+abbrev remaining : ℕ → Mask → ℕ
+remaining zero m = 0
+remaining (suc n) m = remaining n m + cond (m n) 0 1
+
+outside : (n i : ℕ) (m : Mask) → n ≤ i → remaining n (add m i) ≡ remaining n m
+outside zero i m h = refl
+outside (suc n) i m h = grind (outside n i m)
+
+decrease : (n i : ℕ) (m : Mask) → i < n → m i ≡ false →
+  remaining n (add m i) < remaining n m
+decrease zero i m h hidden = absurd omega
+decrease (suc n) i m h hidden = grind (outside n i m, decrease n i m)
+
+measure : (n : ℕ) (m : Mask) → remaining n m ≤ n
+measure zero m = omega
+measure (suc n) m = grind (measure n m)
+
+abbrev counter : Problem → Patch → ℕ
+counter p a = pick p.count (miss p a)
+
+progress : (p : Problem) (m : Mask) (a : Patch) → valid (view p m) a ≡ true →
+  counter p a < p.count → remaining p.count (add m (counter p a)) < remaining p.count m
+progress p m a ok h =
+  decrease p.count (counter p a) m h
+    (grind (pickSound p.count (miss p a) h, masked p m a (counter p a),
+      atRow (view p m) a (counter p a) ok h))
+
+agrees : (p : Problem) (a : Patch) → p.count ≤ counter p a → (i : ℕ) →
+  i < p.count → agreesAt p a i ≡ true
+agrees p a h i b = grind (pickFirst p.count (miss p a) i b)
+
+finished : (p : Problem) (m : Mask) (a : Patch) → valid (view p m) a ≡ true →
+  p.count ≤ counter p a → valid p a ≡ true
+finished p m a ok h = grind (all_below_of_forall p.count (agreesAt p a) (agrees p a h))
+
+abbrev proposal : Problem → Mask → Patch
+proposal p m = solve (view p m)
+abbrev next : Problem → Mask → Mask
+next p m = add m (counter p (proposal p m))
+
+abbrev refine : ℕ → Problem → Mask → Patch
+refine zero p m = proposal p m
+refine (suc fuel) p m = cond (ltb (counter p (proposal p m)) p.count)
+  (refine fuel p (next p m)) (proposal p m)
+
+consistent : (p : Problem) (a : Patch) (m : Mask) → valid p a ≡ true →
+  valid (view p m) (proposal p m) ≡ true
+consistent p a m ok = synthesize (view p m) a (retain p m a ok)
+
+refineComplete : (fuel : ℕ) (p : Problem) (a : Patch) (m : Mask) →
+  valid p a ≡ true → remaining p.count m ≤ fuel → valid p (refine fuel p m) ≡ true
+refineComplete zero p a m ok h = finished p m (proposal p m) (consistent p a m ok)
+  (grind (progress p m (proposal p m) (consistent p a m ok)))
+refineComplete (suc fuel) p a m ok h =
+  grind (progress p m (proposal p m) (consistent p a m ok),
+    finished p m (proposal p m) (consistent p a m ok),
+    refineComplete fuel p a (next p m) ok)
+
+repairComplete : (p : Problem) (a : Patch) (m : Mask) → valid p a ≡ true →
+  valid p (refine p.count p m) ≡ true
+repairComplete p a m ok = refineComplete p.count p a m ok (measure p.count m)
+
+-- Check the final candidate even when the observations are inconsistent.
+abbrev repair : Problem → Mask → Patch
+repair p m = refine (remaining p.count m) p m
+
+abbrev success : Problem → Mask → Bool
+success p m = valid p (repair p m)
+
+decision : (p : Problem) (m : Mask) → success p m ≡ found p
+decision p m = grind (complete p (repair p m), sound p,
+  refineComplete (remaining p.count m) p (solve p) m)

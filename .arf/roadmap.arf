@@ -74,3 +74,9 @@ order = 12
 spec = "inverse"
 summary = "Synthesize sparse patches by inverting behavioral constraints and checking the repair trace."
 depends_on = ["depth"]
+
+[[steps]]
+order = 13
+spec = "completeness"
+summary = "Prove soundness and completeness of bounded sparse repair search."
+depends_on = ["inverse"]
