@@ -142,3 +142,12 @@ that a negative decision rules out every legal patch. See
 docs/completeness.md for the normalized ReLU model and Python boundary.
 Run make completeness for the proof or make completeness-suite for the
 additional Ollo comparisons.
+
+## Rattle repair executable
+
+The proof-enabled Rattle solver decodes linear constraints and finds
+the first feasible sparse repair. The binary matched 344 Python proposals
+over 240 Ollo networks. Python still normalizes networks and supplies
+feedback. See docs/solver.md for the proof boundary and the JSON demo.
+Run make solver-proof in the default Nix shell. With BOOTSTRAPPED_ROOT
+configured, run make solver-compare and python3 -m solver.run solver/example.json.

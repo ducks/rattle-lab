@@ -1,0 +1,64 @@
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
+from native.Bool use eqb, ltb, leb
+from std.Bool use true, false, cond, ◌&&◌
+from std.List use List
+from native.List use length, get_or
+from std.Path use ap, refl, ◌≡◌
+
+-- Bytes 0..63 encode inclusive intervals [x / 8, x % 8].
+-- A separator 64 + old finishes a support and resets the intersection.
+abbrev pub left : ℕ → ℕ → ℕ
+left l x = cond (ltb x 64) (cond (ltb l (x / 8)) (x / 8) l) 0
+
+abbrev pub right : ℕ → ℕ → ℕ
+right h x = cond (ltb x 64) (cond (ltb (x % 8) h) (x % 8) h) 6
+
+abbrev pub replacement : ℕ → ℕ → ℕ
+replacement l x = cond (eqb (64 + l) x) (l + 1) l
+
+abbrev pub answer : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+answer i l h best x = cond (eqb best 0 && leb 64 x && leb (replacement l x) h)
+  (8 * i + replacement l x + 1) best
+
+pub record State : Type 0 where
+  pub lo : ℕ
+  pub hi : ℕ
+  pub best : ℕ
+
+abbrev pub advance : ℕ → State → ℕ → State
+advance i s x = record { lo = left s.lo x; hi = right s.hi x; best = answer i s.lo s.hi s.best x }
+
+-- First shifted k with y ≤ k * a, or 7 if no such k exists.
+abbrev pub cut : ℕ → ℕ → ℕ
+cut a y = cond (leb y (3 * a))
+  (cond (leb y a) (cond (eqb y 0) 0 1) (cond (leb y (2 * a)) 2 3))
+  (cond (leb y (5 * a)) (cond (leb y (4 * a)) 4 5) (cond (leb y (6 * a)) 6 7))
+
+abbrev pub pack : ℕ → ℕ → ℕ
+pack l end = cond (ltb l end) (8 * l + (end - 1)) 56
+
+abbrev pub word : List ℕ → ℕ → ℕ
+word xs i = get_or xs i 0 + 256 * get_or xs (i + 1) 0
+
+abbrev pub token : List ℕ → ℕ → ℕ
+token xs i = let a = get_or xs (5 * i) 0 in
+  cond (ltb a 64) (pack (cut a (word xs (5 * i + 1))) (cut a (word xs (5 * i + 3)))) a
+
+abbrev pub fold : List ℕ → ℕ → State
+fold xs zero = record { lo = 0; hi = 6; best = 0 }
+fold xs (suc i) = advance i (fold xs i) (token xs i)
+
+abbrev pub run : List ℕ → ℕ
+run xs = (fold xs (length xs / 5)).best
+
+pub initial : (xs : List ℕ) → ((fold xs 0).lo ≡ 0) × ((fold xs 0).hi ≡ 6) × ((fold xs 0).best ≡ 0)
+initial xs = (refl,refl,refl)
+
+inc : (i : ℕ) → i + 1 ≡ suc i
+inc i = omega
+
+pub step : (xs : List ℕ) (i : ℕ) →
+  ((fold xs (i + 1)).lo ≡ left (fold xs i).lo (token xs i))
+  × ((fold xs (i + 1)).hi ≡ right (fold xs i).hi (token xs i))
+  × ((fold xs (i + 1)).best ≡ answer i (fold xs i).lo (fold xs i).hi (fold xs i).best (token xs i))
+step xs i = (ap (λ n. (fold xs n).lo) (inc i), ap (λ n. (fold xs n).hi) (inc i), ap (λ n. (fold xs n).best) (inc i))

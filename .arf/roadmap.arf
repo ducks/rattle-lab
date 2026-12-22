@@ -80,3 +80,9 @@ order = 13
 spec = "completeness"
 summary = "Prove soundness and completeness of bounded sparse repair search."
 depends_on = ["inverse"]
+
+[[steps]]
+order = 14
+spec = "solver"
+summary = "Run the interval and support search in proof-enabled Rattle."
+depends_on = ["completeness"]

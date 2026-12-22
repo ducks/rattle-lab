@@ -9,10 +9,10 @@ setup: ## Check the development shell
 	test -d "$$RATTLE_ROOT/antt/lib"
 	rewrite-in-rattle validate
 format: ## Format lab-owned Python
-	ruff format --isolated scripts examples repair
+	ruff format --isolated scripts examples repair solver
 lint: ## Check Python without editing
-	ruff format --isolated --check scripts examples repair
-	ruff check --isolated scripts examples repair
+	ruff format --isolated --check scripts examples repair solver
+	ruff check --isolated scripts examples repair solver
 test: ## Replay independent source observations
 	python3 scripts/lab.py test
 	python3 -m unittest discover -s scripts
@@ -21,7 +21,7 @@ proofs: ## Check model proofs and require failure of negative controls
 audit: ## Validate ledgers, input snapshots and CLI workspace creation
 	sha256sum -c evidence.sha256 --quiet
 	python3 scripts/audit.py
-check: setup lint test audit proofs feedback ambiguity-smoke queries-smoke sufficiency-smoke depth-smoke inverse-smoke completeness ## Offline verification in the pinned shell
+check: setup lint test audit proofs feedback ambiguity-smoke queries-smoke sufficiency-smoke depth-smoke inverse-smoke completeness solver-proof ## Offline verification in the pinned shell
 plan: ## Analyze Bazel configuration only
 	python3 scripts/lab.py plan
 compare: ## Require the separately bootstrapped compiler
@@ -98,3 +98,12 @@ completeness: ## Replay general search proofs, closed examples and a restricted-
 completeness-suite: ## Also compare every coordinate preimage on the three-row Ollo suite
 	@cmp repair/revision "$$TOOLKIT/guides/revision"
 	@python3 -m repair.completeness --ollo "$(OLLO)"
+
+.PHONY: solver-proof solver-compare solver-suite
+solver-proof: ## Replay stream and row refinement against Complete.antt
+	rewrite-in-rattle manifest solver/proof-manifest.json
+	python3 -m solver.model
+solver-compare: ## Build Rattle solver, reject mutation and run public controls
+	python3 -m solver.build
+solver-suite: ## Run the Rattle search on all Ollo traces and negative controls
+	python3 -m solver.build --ollo "$(OLLO)"

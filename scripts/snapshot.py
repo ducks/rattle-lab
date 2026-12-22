@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 
 files = [Path("flake.nix"), Path("flake.lock"), Path("docs/compiler.log")]
-for root in ["scripts", "examples", "ollo", "repair"]:
+for root in ["scripts", "examples", "ollo", "repair", "solver"]:
     files += [
         p for p in Path(root).rglob("*") if p.is_file() and "__pycache__" not in p.parts
     ]

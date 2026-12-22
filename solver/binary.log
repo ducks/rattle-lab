@@ -1,0 +1,11 @@
+python3 -m solver.build --ollo "../ollo"
+compiler f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+goal returns, line 65 : ⟦result ≡ specs.run xs.now⟧ where xs = args.xs, result = 0
+INFO: Analyzed target //solver:solver (0 packages loaded, 0 targets configured).
+INFO: Found 1 target...
+Target //solver:solver up-to-date:
+  bazel-bin/solver/solver
+INFO: Elapsed time: 2.220s, Critical Path: 1.98s
+INFO: 4 processes: 3 action cache hit, 1 internal, 3 linux-sandbox.
+INFO: Build completed successfully, 4 total actions
+{"binary_guesses": 344, "binary_sha256": "d352e8e5023d5e52368886bce1d7dfbee7d28323d92fd38224cfc76f2f6edca8", "impossible": 3, "solved": 240}

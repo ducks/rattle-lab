@@ -1,0 +1,75 @@
+#![targets("x86_64-linux")]
+use std::fs::File;
+use std::io::Read;
+
+#[total]
+fn cut(slope: u8, y: u16) -> u8
+    ensures { result ≡ specs.cut slope y }
+    ensures { result ≤ 7 }
+{
+    let a = slope as u16;
+    if y <= 3 * a {
+        if y <= a { if y == 0 { 0 } else { 1 } }
+        else if y <= 2 * a { 2 } else { 3 }
+    } else if y <= 5 * a {
+        if y <= 4 * a { 4 } else { 5 }
+    } else if y <= 6 * a { 6 } else { 7 }
+}
+
+#[total]
+fn span(a: u8, low: u16, end: u16) -> u8
+    ensures { result ≡ specs.pack (specs.cut a low) (specs.cut a end) }
+{
+    let lo = cut(a, low);
+    let stop = cut(a, end);
+    if lo < stop { 8 * lo + (stop - 1) } else { 56 }
+}
+
+#[total]
+fn token(xs: &[u8], i: usize) -> u8
+    requires { i < length xs.now / 5 }
+    requires { length xs.now ≤ 5000000 }
+    ensures { result ≡ specs.token xs.now i }
+{
+    let pos = 5 * i;
+    let a = xs[pos];
+    if a < 64 {
+        let low = xs[pos + 1] as u16 + 256 * (xs[pos + 2] as u16);
+        let end = xs[pos + 3] as u16 + 256 * (xs[pos + 4] as u16);
+        span(a, low, end)
+    } else { a }
+}
+
+#[total]
+pub fn run(xs: &[u8]) -> usize
+    requires { length xs.now ≤ 5000000 }
+    ensures { result ≡ specs.run xs.now }
+{
+    let mut i: usize = 0;
+    let mut lo: usize = 0;
+    let mut hi: usize = 6;
+    let mut best: usize = 0;
+    while i < xs.len() / 5 {
+        let x = token(xs, i) as usize;
+        if x < 64 {
+            if lo < x / 8 { lo = x / 8; }
+            if x % 8 < hi { hi = x % 8; }
+        } else {
+            let k = if x == 64 + lo { lo + 1 } else { lo };
+            if best == 0 && k <= hi { best = 8 * i + k + 1; }
+            lo = 0;
+            hi = 6;
+        }
+        i = i + 1;
+    }
+    best
+}
+
+#[unconfined]
+fn main() {
+    let path = std::env::args().nth(1).unwrap();
+    let mut input = Vec::with_capacity(1024);
+    File::open(&path).unwrap().read_to_end(&mut input).unwrap();
+    assert!(input.len() % 5 == 0 && input.len() <= 5000000);
+    println!("{}", run(&input));
+}

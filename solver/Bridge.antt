@@ -1,0 +1,188 @@
+from native.Nat use mul_comm, mul_assoc, mul-add, mul-sub, mul-le-mul_right
+from std.List use [], ◌∷◌
+
+-- A branch starts at offset b with a fresh interval and no prior hit.
+abbrev fresh : List ℕ → ℕ → Type 0
+fresh xs b = ((fold xs b).lo ≡ 0) × ((fold xs b).hi ≡ 6) × ((fold xs b).best ≡ 0)
+
+abbrev packed : List ℕ → ℕ → ℕ → Spans → Type 0
+packed xs b n ss = (i : ℕ) → i < n →
+  (token xs (b + i) < 64) ×
+  (token xs (b + i) / 8 ≡ (ss i).lo) × (token xs (b + i) % 8 ≡ (ss i).hi)
+
+prefixLaw : (xs : List ℕ) (b n : ℕ) (ss : Spans) → fresh xs b → packed xs b n ss →
+  ((fold xs (b + n)).lo ≡ (intersect n ss).lo) ×
+  ((fold xs (b + n)).hi ≡ (intersect n ss).hi) × ((fold xs (b + n)).best ≡ 0)
+prefixLaw xs b zero ss start enc = grind
+prefixLaw xs b (suc n) ss start enc = grind (step xs (b + n), enc n omega,
+  prefixLaw xs b n ss start (λ i h. enc i omega))
+
+closeLaw : (xs : List ℕ) (b n old : ℕ) (ss : Spans) →
+  fresh xs b → packed xs b n ss → token xs (b + n) ≡ 64 + old →
+  (fold xs (b + n + 1)).best ≡
+    cond (leb (take (intersect n ss) old) (intersect n ss).hi)
+      (8 * (b + n) + take (intersect n ss) old + 1) 0
+closeLaw xs b n old ss start enc sep = grind
+  (prefixLaw xs b n ss start enc, step xs (b + n))
+
+stay : (i l h best x : ℕ) → 0 < best → answer i l h best x ≡ best
+stay i l h best x pos = grind
+
+stable : (g : ℕ → ℕ) → ((i : ℕ) → 0 < g i → g (suc i) ≡ g i) →
+  (b n : ℕ) → b ≤ n → 0 < g b → g n ≡ g b
+stable g next b zero h pos = grind
+stable g next b (suc n) h pos = grind (stable g next b n, next n)
+
+sticky : (xs : List ℕ) (b n : ℕ) → b ≤ n → 0 < (fold xs b).best →
+  (fold xs n).best ≡ (fold xs b).best
+sticky xs b n = stable (λ i. (fold xs i).best)
+  (λ i h. stay i (fold xs i).lo (fold xs i).hi (fold xs i).best (token xs i) h) b n
+
+-- A feasible branch determines the final executable answer, even with a suffix.
+streamHit : (xs : List ℕ) (b n old k : ℕ) (rs : Rows) (ss : Spans) →
+  fresh xs b → packed xs b n ss → token xs (b + n) ≡ 64 + old →
+  b + n < length xs / 5 → exact n rs ss → good n rs old k ≡ true →
+  run xs ≡ 8 * (b + n) + choose n rs old + 1
+streamHit xs b n old k rs ss start enc sep len e ok =
+  grind (closeLaw xs b n old ss start enc sep, takeComplete n rs ss old k e ok,
+    sameValue n rs ss old e, sticky xs (b + n + 1) (length xs / 5))
+
+-- Rejecting a branch leaves no pending intersection for the next branch.
+streamMiss : (xs : List ℕ) (b n old : ℕ) (rs : Rows) (ss : Spans) →
+  fresh xs b → packed xs b n ss → token xs (b + n) ≡ 64 + old →
+  exact n rs ss → good n rs old (choose n rs old) ≡ false → fresh xs (b + n + 1)
+streamMiss xs b n old rs ss start enc sep e fail =
+  grind (step xs (b + n), closeLaw xs b n old ss start enc sep, sameDecision n rs ss old e)
+
+cutBounds : (a y : ℕ) → cut a y ≤ 7
+cutBounds a y = grind
+
+cutLaw : (a y k : ℕ) → k < 7 →
+  (cut a y ≤ k → y ≤ k * a) × (y ≤ k * a → cut a y ≤ k)
+cutLaw a y zero h = grind
+cutLaw a y (suc zero) h = grind
+cutLaw a y (suc (suc zero)) h = grind
+cutLaw a y (suc (suc (suc zero))) h = grind
+cutLaw a y (suc (suc (suc (suc zero)))) h = grind
+cutLaw a y (suc (suc (suc (suc (suc zero))))) h = grind
+cutLaw a y (suc (suc (suc (suc (suc (suc zero)))))) h = grind
+cutLaw a y (suc (suc (suc (suc (suc (suc (suc i))))))) h = absurd omega
+
+abbrev decode : ℕ → Span
+decode x = record { lo = x / 8; hi = x % 8 }
+
+packLaw : (l h k : ℕ) → l ≤ 7 → h ≤ 7 → k < 7 →
+  inside (decode (pack l h)) k ≡ (leb l k && ltb k h)
+packLaw l h k a b c = grind
+
+spanLaw : (a l h k : ℕ) → k < 7 →
+  inside (decode (pack (cut a l) (cut a h))) k ≡ (leb l (k * a) && ltb (k * a) h)
+spanLaw a l h k b = grind (packLaw (cut a l) (cut a h) k (cutBounds a l) (cutBounds a h) b,
+  cutLaw a l k b, cutLaw a h k b)
+
+
+-- Translation from Complete.antt rows to the unsigned half-open linear band.
+abbrev slope : Row → ℕ
+slope r = r.d * r.a
+
+abbrev riseValue : Row → ℕ → ℕ
+riseValue r w = cond r.up (r.d * r.b + w - r.d * r.c) (r.d * r.b - (r.d * r.c + w))
+
+distribute : (r : Row) (k : ℕ) → r.d * hidden r k ≡ riseValue r (k * slope r)
+distribute r k = grind (mul_comm k (slope r), mul_assoc r.d r.a k,
+  mul-sub r.d (r.b + r.a * k) r.c, mul-sub r.d r.b (r.c + r.a * k),
+  mul-add r.d r.b (r.a * k), mul-add r.d r.c (r.a * k))
+
+abbrev possible : Row → Bool
+possible r = cond r.plus (leb r.e r.label) (leb r.label r.e)
+abbrev residual : Row → ℕ
+residual r = cond r.plus (r.label - r.e) (r.e - r.label)
+
+residualLaw : (r : Row) (k : ℕ) → (r.plus ≡ false → r.d * hidden r k ≤ r.e) →
+  hit r k ≡ (possible r && eqb (riseValue r (k * slope r)) (residual r))
+residualLaw r k h = grind (distribute r k)
+
+abbrev bandLo : Row → ℕ
+bandLo r = cond (possible r)
+  (cond r.up (cond (eqb (residual r) 0) 0 (residual r + r.d * r.c - r.d * r.b))
+    (r.d * r.b - (r.d * r.c + residual r))) 0
+
+abbrev bandEnd : Row → ℕ
+bandEnd r = cond (possible r)
+  (cond r.up (residual r + r.d * r.c + 1 - r.d * r.b)
+    (cond (eqb (residual r) 0) (6 * slope r + 1) (r.d * r.b + 1 - (r.d * r.c + residual r)))) 0
+
+bandLaw : (r : Row) (w : ℕ) → w ≤ 6 * slope r →
+  (leb (bandLo r) w && ltb w (bandEnd r)) ≡
+    (possible r && eqb (riseValue r w) (residual r))
+bandLaw r w h = grind
+
+abbrev encoded : Row → ℕ
+encoded r = pack (cut (slope r) (bandLo r)) (cut (slope r) (bandEnd r))
+
+encodingLaw : (r : Row) (k : ℕ) → k < 7 → (r.plus ≡ false → r.d * hidden r k ≤ r.e) →
+  inside (decode (encoded r)) k ≡ hit r k
+encodingLaw r k h safe = grind (residualLaw r k safe,
+  spanLaw (slope r) (bandLo r) (bandEnd r) k h,
+  bandLaw r (k * slope r) (mul-le-mul_right (slope r) omega))
+
+byteBound : (r : Row) → encoded r < 64
+byteBound r = grind (cutBounds (slope r) (bandLo r), cutBounds (slope r) (bandEnd r))
+
+abbrev safeRows : ℕ → Rows → Type 0
+safeRows n rs = (i k : ℕ) → i < n → k < 7 → (rs i).plus ≡ false →
+  (rs i).d * hidden (rs i) k ≤ (rs i).e
+
+abbrev spans : Rows → Spans
+spans rs i = decode (encoded (rs i))
+
+streamExact : (n : ℕ) (rs : Rows) → safeRows n rs → exact n rs (spans rs)
+streamExact n rs h i k a b = encodingLaw (rs i) k b (h i k a b)
+
+segment : (xs : List ℕ) (b n : ℕ) (rs : Rows) →
+  ((i : ℕ) → i < n → token xs (b + i) ≡ encoded (rs i)) →
+  packed xs b n (spans rs)
+segment xs b n rs enc i h = grind (enc i h, byteBound (rs i))
+
+solves : (xs : List ℕ) (b n old k : ℕ) (rs : Rows) →
+  fresh xs b → ((i : ℕ) → i < n → token xs (b + i) ≡ encoded (rs i)) →
+  token xs (b + n) ≡ 64 + old → b + n < length xs / 5 →
+  safeRows n rs → good n rs old k ≡ true →
+  run xs ≡ 8 * (b + n) + choose n rs old + 1
+solves xs b n old k rs start enc sep len safe ok =
+  streamHit xs b n old k rs (spans rs) start (segment xs b n rs enc) sep len
+    (streamExact n rs safe) ok
+-- Reject the first branch, then skip old=1 in the [1,3] branch.
+example : run (0 ∷ 0 ∷ 0 ∷ 0 ∷ 0 ∷ 64 ∷ 0 ∷ 0 ∷ 0 ∷ 0 ∷ 1 ∷ 1 ∷ 0 ∷ 4 ∷ 0 ∷ 65 ∷ 0 ∷ 0 ∷ 0 ∷ 0 ∷ []) ≡ 27
+example = refl
+noneFit : run (1 ∷ 0 ∷ 0 ∷ 1 ∷ 0 ∷ 64 ∷ 0 ∷ 0 ∷ 0 ∷ 0 ∷ []) ≡ 0
+noneFit = refl
+
+-- Conditions on the actual input bytes, before decoding or searching.
+abbrev wire : List ℕ → ℕ → Row → Type 0
+wire xs i r = (slope r < 64) × (get_or xs (5 * i) 0 ≡ slope r) ×
+  (word xs (5 * i + 1) ≡ bandLo r) × (word xs (5 * i + 3) ≡ bandEnd r)
+
+wireLaw : (xs : List ℕ) (i : ℕ) (r : Row) →
+  wire xs i r → token xs i ≡ encoded r
+wireLaw xs i r h = grind
+
+separator : (xs : List ℕ) (i old : ℕ) →
+  get_or xs (5 * i) 0 ≡ 64 + old → token xs i ≡ 64 + old
+separator xs i old h = grind
+
+wireHit : (xs : List ℕ) (b n old k : ℕ) (rs : Rows) →
+  fresh xs b → ((i : ℕ) → i < n → wire xs (b + i) (rs i)) →
+  get_or xs (5 * (b + n)) 0 ≡ 64 + old → b + n < length xs / 5 →
+  safeRows n rs → good n rs old k ≡ true →
+  run xs ≡ 8 * (b + n) + choose n rs old + 1
+wireHit xs b n old k rs start enc sep len safe ok = solves xs b n old k rs start
+  (λ i h. wireLaw xs (b + i) (rs i) (enc i h)) (separator xs (b + n) old sep) len safe ok
+
+wireMiss : (xs : List ℕ) (b n old : ℕ) (rs : Rows) →
+  fresh xs b → ((i : ℕ) → i < n → wire xs (b + i) (rs i)) →
+  get_or xs (5 * (b + n)) 0 ≡ 64 + old → safeRows n rs →
+  good n rs old (choose n rs old) ≡ false → fresh xs (b + n + 1)
+wireMiss xs b n old rs start enc sep safe h = streamMiss xs b n old rs (spans rs) start
+  (segment xs b n rs (λ i a. wireLaw xs (b + i) (rs i) (enc i a)))
+  (separator xs (b + n) old sep) (streamExact n rs safe) h
