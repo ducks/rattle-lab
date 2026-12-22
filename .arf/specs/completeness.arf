@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Mechanically prove the repair search finds a legal fit whenever one exists."
+why = "Checking successful traces cannot rule out false negatives."
+how = "Prove exact interval intersection, skip and bounded search over ordered sparse edit supports. Differentially test the Python boundary."
+backup = "Report any unproved condition as a premise."
+[context]
+scope = ["One or two changed integer weights in [-3,3]", "Finite observations"]
+non_goals = ["Verification of CPython", "Verified compilation"]
+inputs = "Shifted integer ReLU sections, base and observations"
+outputs = "AnTT search, proof, negative controls and report"
+acceptance = ["Sound returned repairs and complete search for arbitrary valid witnesses", "Independent replay", "Reject a broken search"]
+tests = ["make completeness"]
+evidence = ["docs/completeness.md"]
+risks = ["Model extraction and implementation correspondence"]
+open_questions = []

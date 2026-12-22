@@ -1,0 +1,136 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌
+from native.Bool use eqb, leb, all_below
+from std.Bool use Bool, cond, true, false
+from std.Path use refl, ◌≡◌, subst
+
+abbrev Net : Type 0
+Net = ℕ → ℕ → ℕ
+
+abbrev delta : ℕ → ℕ → ℕ
+delta a b = cond (eqb a b) 0 1
+
+abbrev larger : ℕ → ℕ → ℕ
+larger a b = cond (leb a b) b a
+
+-- A one-coordinate section is monotone. Orient each row independently.
+abbrev reached : (ℕ → ℕ) → ℕ → ℕ → Bool
+reached g y k = cond (leb (g 0) (g 6)) (leb y (g k)) (leb (g k) y)
+
+-- Binary lower bound on shifted weights 0..6, with 7 denoting failure.
+abbrev splitOne : (ℕ → Bool) → ℕ → ℕ
+splitOne p a = cond (p a) a (a + 1)
+abbrev splitTwo : (ℕ → Bool) → ℕ → ℕ
+splitTwo p a = splitOne p (cond (p (a + 1)) a (a + 2))
+abbrev lower : (ℕ → Bool) → ℕ
+lower p = splitTwo p (cond (p 3) 0 4)
+
+abbrev bound : (ℕ → Net) → Net → ℕ → ℕ → ℕ
+bound m f u v = lower (reached (λ k. m k u v) (f u v))
+
+abbrev skip : ℕ → ℕ → ℕ
+skip old k = cond (eqb old k) (k + 1) k
+
+abbrev Agrees : Net → Net → Type 0
+Agrees a b = all_below 17 (λ u. all_below 17 (λ v. eqb (a u v) (b u v))) ≡ true
+
+certify : (f g h : Net) → g ≡ h → Agrees g f → Agrees h f
+certify f g h path same = subst (λ a. Agrees a f) path same
+
+abbrev goal : Net
+goal u v = 311 + (153 - (0 + 8 * 2 + v * 2 - (1 + u * 2 + 8 * 2)) * 3)
+
+abbrev model0 : ℕ → Net
+model0 k u v = 464 + 0 * (0 + (k - 3) * u + (3 - k) * 8 + 2 * v + 0 * 8 - (3 + (3 - k) * u + (k - 3) * 8 + 0 * v + 2 * 8)) - (0 + 3 * (0 + (k - 3) * u + (3 - k) * 8 + 2 * v + 0 * 8 - (3 + (3 - k) * u + (k - 3) * 8 + 0 * v + 2 * 8)))
+abbrev select0 : Net → ℕ
+select0 f = skip 1 (larger (larger (larger (0) (bound model0 f 9 0)) (bound model0 f 6 4)) (bound model0 f 5 2))
+selected0 : select0 goal ≡ 0
+selected0 = refl
+budget0 : leb (delta 1 0 + delta 5 5 + delta 0 0 + delta 0 0 + delta 5 5) 1 ≡ true
+budget0 = refl
+row0x0 : goal 9 0 ≡ 464
+row0x0 = refl
+row0x1 : model0 0 9 0 ≡ 464
+row0x1 = refl
+row0x2 : goal 6 4 ≡ 464
+row0x2 = refl
+row0x3 : model0 0 6 4 ≡ 464
+row0x3 = refl
+row0x4 : goal 5 2 ≡ 464
+row0x4 = refl
+row0x5 : model0 0 5 2 ≡ 464
+row0x5 = refl
+row0x6 : goal 0 0 ≡ 464
+row0x6 = refl
+row0x7 : model0 0 0 0 ≡ 449
+row0x7 = refl
+row0x8 : eqb (model0 0 0 0) (goal 0 0) ≡ false
+row0x8 = refl
+
+abbrev model1 : ℕ → Net
+model1 k u v = 464 + 0 * (0 + (k - 3) * u + (3 - k) * 8 + 2 * v + 0 * 8 - (3 + (3 - k) * u + (k - 3) * 8 + 0 * v + 2 * 8)) - (0 + 3 * (0 + (k - 3) * u + (3 - k) * 8 + 2 * v + 0 * 8 - (3 + (3 - k) * u + (k - 3) * 8 + 0 * v + 2 * 8)))
+abbrev select1 : Net → ℕ
+select1 f = skip 1 (larger (larger (larger (larger (0) (bound model1 f 9 0)) (bound model1 f 6 4)) (bound model1 f 5 2)) (bound model1 f 0 0))
+selected1 : select1 goal ≡ 2
+selected1 = refl
+budget1 : leb (delta 1 2 + delta 5 5 + delta 0 0 + delta 0 0 + delta 5 5) 1 ≡ true
+budget1 = refl
+row1x0 : goal 9 0 ≡ 464
+row1x0 = refl
+row1x1 : model1 2 9 0 ≡ 464
+row1x1 = refl
+row1x2 : goal 6 4 ≡ 464
+row1x2 = refl
+row1x3 : model1 2 6 4 ≡ 464
+row1x3 = refl
+row1x4 : goal 5 2 ≡ 464
+row1x4 = refl
+row1x5 : model1 2 5 2 ≡ 464
+row1x5 = refl
+row1x6 : goal 0 0 ≡ 464
+row1x6 = refl
+row1x7 : model1 2 0 0 ≡ 464
+row1x7 = refl
+row1x8 : goal 0 1 ≡ 461
+row1x8 = refl
+row1x9 : model1 2 0 1 ≡ 464
+row1x9 = refl
+row1x10 : eqb (model1 2 0 1) (goal 0 1) ≡ false
+row1x10 = refl
+
+abbrev model2 : ℕ → Net
+model2 k u v = 464 + 0 * ((k - 3) + 0 * u + 2 * 8 + 2 * v + 0 * 8 - ((3 - k) + 2 * u + 0 * 8 + 0 * v + 2 * 8)) - (0 + 3 * ((k - 3) + 0 * u + 2 * 8 + 2 * v + 0 * 8 - ((3 - k) + 2 * u + 0 * 8 + 0 * v + 2 * 8)))
+abbrev select2 : Net → ℕ
+select2 f = skip 0 (larger (larger (larger (larger (larger (0) (bound model2 f 9 0)) (bound model2 f 6 4)) (bound model2 f 5 2)) (bound model2 f 0 0)) (bound model2 f 0 1))
+selected2 : select2 goal ≡ 2
+selected2 = refl
+budget2 : leb (delta 1 1 + delta 5 5 + delta 0 2 + delta 0 0 + delta 5 5) 1 ≡ true
+budget2 = refl
+row2x0 : goal 9 0 ≡ 464
+row2x0 = refl
+row2x1 : model2 2 9 0 ≡ 464
+row2x1 = refl
+row2x2 : goal 6 4 ≡ 464
+row2x2 = refl
+row2x3 : model2 2 6 4 ≡ 464
+row2x3 = refl
+row2x4 : goal 5 2 ≡ 464
+row2x4 = refl
+row2x5 : model2 2 5 2 ≡ 464
+row2x5 = refl
+row2x6 : goal 0 0 ≡ 464
+row2x6 = refl
+row2x7 : model2 2 0 0 ≡ 464
+row2x7 = refl
+row2x8 : goal 0 1 ≡ 461
+row2x8 = refl
+row2x9 : model2 2 0 1 ≡ 461
+row2x9 = refl
+abbrev run2 : Net → Net
+run2 f = model2 (select2 f)
+abbrev run1 : Net → Net
+run1 f = cond (eqb (model1 (select1 f) 0 1) (f 0 1)) (model1 (select1 f)) (run2 f)
+abbrev run0 : Net → Net
+run0 f = cond (eqb (model0 (select0 f) 0 0) (f 0 0)) (model0 (select0 f)) (run1 f)
+
+result0 : Agrees (run0 goal) goal
+result0 = certify goal (model2 2) (run0 goal) refl refl
