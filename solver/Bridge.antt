@@ -104,13 +104,11 @@ residualLaw r k h = grind (distribute r k)
 
 abbrev bandLo : Row → ℕ
 bandLo r = cond (possible r)
-  (cond r.up (cond (eqb (residual r) 0) 0 (residual r + r.d * r.c - r.d * r.b))
-    (r.d * r.b - (r.d * r.c + residual r))) 0
+  (lowerBand r.up (r.d * r.b) (r.d * r.c) (residual r)) 0
 
 abbrev bandEnd : Row → ℕ
 bandEnd r = cond (possible r)
-  (cond r.up (residual r + r.d * r.c + 1 - r.d * r.b)
-    (cond (eqb (residual r) 0) (6 * slope r + 1) (r.d * r.b + 1 - (r.d * r.c + residual r)))) 0
+  (upperBand r.up (slope r) (r.d * r.b) (r.d * r.c) (residual r)) 0
 
 bandLaw : (r : Row) (w : ℕ) → w ≤ 6 * slope r →
   (leb (bandLo r) w && ltb w (bandEnd r)) ≡

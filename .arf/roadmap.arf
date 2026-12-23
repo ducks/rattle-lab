@@ -86,3 +86,9 @@ order = 14
 spec = "solver"
 summary = "Run the interval and support search in proof-enabled Rattle."
 depends_on = ["completeness"]
+
+[[steps]]
+order = 15
+spec = "standalone"
+summary = "Accept weights and labeled rows directly in Rattle without a Python runtime."
+depends_on = ["solver"]

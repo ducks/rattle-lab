@@ -68,6 +68,48 @@ def decode(result, supports):
     return (*prefix[:j], k - 3, *prefix[j + 1 :])
 
 
+def native(binary, path, request, valid=True):
+    path.write_text(request)
+    result = subprocess.run(
+        [binary, "repair", path],
+        check=False,
+        env={},
+        cwd=path.parent,
+        capture_output=True,
+        timeout=10,
+    )
+    if not valid:
+        if not result.returncode or result.stdout:
+            raise ValueError(f"accepted invalid input {request[:120]}")
+        return
+    result.check_returncode()
+    if result.stderr:
+        raise ValueError(result.stderr)
+    return json.loads(result.stdout)
+
+
+def invalid_requests():
+    good = Path("solver/example.json").read_text()
+    yield good + "null"
+    yield good[:-3]
+    yield good.replace('"base"', '" base"')
+    yield good.replace('"edits"', '"edits": 1, "edits"')
+    yield good.replace("-2", "-02")
+    for key, value in [
+        ("base", [0] * 6),
+        ("base", [0] * 4 + [-4]),
+        ("edits", 0),
+        ("edits", 3),
+        ("edits", True),
+        ("rows", []),
+        ("rows", [[0, 0, 0]] * 290),
+        ("rows", [[9, 0, 0]]),
+        ("rows", [[0, -8, -463]]),
+        ("rows", [[0, 0]]),
+    ]:
+        yield json.dumps({**json.loads(good), key: value})
+
+
 def compare(binary, path, base, budget, rows):
     payload, supports = encode(base, budget, rows)
     actual = decode(invoke(binary, path, payload), supports)
@@ -79,13 +121,32 @@ def compare(binary, path, base, budget, rows):
         expected = None
     if actual != expected:
         raise ValueError("patch mismatch")
+    request = json.dumps({"rows": rows, "edits": budget, "base": base})
+    expected_json = {"status": "no_solution", "observations": len(rows)}
+    if expected is not None:
+        expected_json.update(
+            status="fits_observations",
+            patch=list(expected),
+            changed=[i for i, w in enumerate(base) if w != expected[i]],
+        )
+    if native(binary, path, request) != expected_json:
+        raise ValueError(f"standalone mismatch for {request}")
     return actual
 
 
 def replay(binary, cases):
+    binary = binary.resolve()
     totals = Counter()
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "input"
+        for bad in invalid_requests():
+            native(binary, path, bad, valid=False)
+            totals["invalid_rejected"] += 1
+        sample = Path("solver/example.json").read_text()
+        if native(binary, path, sample).get("patch") != [-2, 2, -1, -3, 2]:
+            raise ValueError("public JSON mismatch")
+        # Force the final branch to be considered on the maximum input size.
+        compare(binary, path, (3,) * 13, 2, [(8, 8, 462)] * 289)
         for case in cases:
             rows = visible(case)[:3]
             while True:
@@ -93,6 +154,7 @@ def replay(binary, cases):
                 if patch is None or any(forward(patch, x, y) != z for x, y, z in rows):
                     raise ValueError("failed visible contract")
                 totals["binary_guesses"] += 1
+                totals["standalone_guesses"] += 1
                 goal = case["target"]
                 miss = next(
                     (xy for xy in GRID if forward(patch, *xy) != forward(goal, *xy)),

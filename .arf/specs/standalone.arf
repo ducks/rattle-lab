@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Move input handling, ordered edit generation, row normalization and patch decoding into the Rattle binary."
+why = "Run a complete bounded repair with no Python preprocessing."
+how = "Preserve the raw-record interface. Reuse the checked search, compare direct repairs with the reference and explicitly scope proofs."
+backup = "Keep the previous executable path and report rejected builds."
+[context]
+scope = ["Ollo one- to three-unit ReLU networks", "One or two edits and up to 289 labels"]
+non_goals = ["Untrusted deployment", "Proof of runtime or compilation"]
+inputs = "Damaged weights, edit budget and behavioral observations"
+outputs = "A fitting signed patch with changed indices, or no solution"
+acceptance = ["Execute without Python", "Replay all Ollo comparisons", "Reject invalid inputs", "Preserve the original proof gate"]
+tests = ["make solver-compare", "make solver-suite"]
+evidence = ["docs/solver.md"]
+risks = ["File parsing and network translation require independent testing"]
+open_questions = []
