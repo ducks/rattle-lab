@@ -291,7 +291,11 @@ fn attempt(w: &[u32], rows: &[u32], j: usize) -> u32
 }
 
 #[unconfined]
-fn suffix(w: &mut [u32], rows: &[u32], start: usize) -> bool {
+fn suffix(w: &mut [u32], rows: &[u32], start: usize) -> bool
+    ensures { result ≡ specs.hasSuffix w.old rows.now start }
+    ensures { w.new ≡ specs.edited w.old rows.now start }
+{
+    assert!(start <= w.len());
     let mut j = start;
     while j < w.len() {
         let k = attempt(w, rows, j);
@@ -305,26 +309,45 @@ fn suffix(w: &mut [u32], rows: &[u32], start: usize) -> bool {
 }
 
 #[unconfined]
-fn search(w: &mut [u32], rows: &[u32], two: bool) -> bool {
-    if suffix(w, rows, 0) { return true; }
-    if !two { return false; }
-    let mut i: usize = 0;
-    while i < w.len() {
-        let old = w[i];
-        let mut v = 0u32;
-        while v <= 6 {
-            if v != old {
-                assert!(i < w.len());
-                w[i] = v;
-                if suffix(w, rows, i+1) { return true; }
-            }
-            v = v + 1;
-        }
-        assert!(i < w.len());
-        w[i] = old;
-        i = i + 1;
+fn trial(w: &mut [u32], rows: &[u32], q: usize) -> bool
+    ensures { result ≡ specs.pairOK w.old rows.now q }
+    ensures { w.new ≡ specs.pairAt w.old rows.now q }
+{
+    let i = q / 7;
+    let v = (q % 7) as u32;
+    assert!(i < w.len());
+    let old = w[i];
+    if v == old { return false; }
+    w[i] = v;
+    if suffix(w, rows, i+1) { return true; }
+    assert!(i < w.len());
+    w[i] = old;
+    false
+}
+
+#[unconfined]
+fn pairs(w: &mut [u32], rows: &[u32]) -> bool
+    ensures { result ≡ specs.hasPair w.old rows.now }
+    ensures { w.new ≡ specs.pairPatch w.old rows.now }
+{
+    assert!(w.len() >= 1 && w.len() <= 13);
+    let limit = 7*(w.len()-1);
+    let mut q: usize = 0;
+    while q < limit {
+        if trial(w, rows, q) { return true; }
+        q = q + 1;
     }
     false
+}
+
+#[unconfined]
+fn search(w: &mut [u32], rows: &[u32], two: bool) -> bool
+    ensures { result ≡ specs.searchOK w.old rows.now two }
+    ensures { w.new ≡ specs.repaired w.old rows.now two }
+{
+    if suffix(w, rows, 0) { return true; }
+    if !two { return false; }
+    pairs(w, rows)
 }
 
 #[unconfined]

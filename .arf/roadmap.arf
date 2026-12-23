@@ -104,3 +104,9 @@ order = 17
 spec = "encoder"
 summary = "Connect actual parameter reads and serialized constraints to the per-coordinate theorems."
 depends_on = ["normalization"]
+
+[[steps]]
+order = 18
+spec = "outer-search"
+summary = "Check ordered search and patch application, then measure bounded scaling."
+depends_on = ["encoder"]

@@ -26,10 +26,12 @@ The first build can take several minutes and needs Bazel dependencies.
 The last command additionally needs the pinned Ollo commit available
 locally. The build uses a private external module under target/solver-build
 and reuses the large Bazel output cache. Use a trusted clean workspace.
-The build requires five separate return-proof failures. The mutants
+The build requires eight separate contract failures. The mutants
 return zero from search, read the wrong weight, duplicate a high byte
 in place of a low byte, change the old-value marker and shift the
-intercept by 7 instead of 8. Each diagnostic must name the affected
+intercept by 7 instead of 8. Three others write zero instead of the
+replacement, fail to restore a rejected edit and reverse the two-edit
+budget check. Each diagnostic must identify the affected
 function and contract. The harness restores the copied source and
 requires a successful proof-enabled build before comparisons.
 
@@ -103,21 +105,21 @@ the activation or by three respectively and use a rising linear constraint.
   upperBand for bounded coefficients and residuals. The AnTT bandLaw uses
   those same definitions. The total sub helper implements natural subtraction.
 - solver/model.py combines that exact specification, repair/Complete.antt
-  and the Bridge.antt, Normalize.antt and Encoder.antt lemmas in a
+  and the Bridge.antt, Normalize.antt, Encoder.antt and Search.antt lemmas in a
   fresh AnTT project.
   AnTT and antt-core with native nat check the connection to the earlier
   model. For correctly encoded rows whose shifted subtractions do not
   clip, encodingLaw proves membership equivalence. Starting with a fresh
   intersection, wireMiss proves reset after rejection and wireHit proves
   the final answer for a feasible branch even with an arbitrary suffix.
-  The choice of which branches to try remains outside this proof.
+  Search.antt connects those results to the outer loops below.
 - The binary was exercised on 240 seed-410 networks. Python supplied the
   first three labels and then the first grid discrepancy after each miss.
   Both interfaces matched all 344 Python patches. Each final
   network matched the oracle at all 289 points. Three impossible problems
   returned no solution. The raw empty stream returned zero. The direct
   driver rejected 15 malformed requests and matched the oracle on a
-  289-row impossible request with 13 weights. All five mutants failed
+  289-row impossible request with 13 weights. All eight mutants failed
   their respective return contracts. Filtered command output and
   identities are in solver/model.log and solver/binary.log.
 
@@ -172,12 +174,79 @@ row slice. The input reader bounds these to 289 triples.
    that a returned 0..6 is a legal changed weight fitting all observations,
    and that 7 means no legal value fits this branch.
 
+## Ordered search and patch application
+
+The executable search accepts a mutable shifted weight slice, observations
+and a Boolean authorizing a second edit. Its return contracts check the
+Boolean against searchOK and the entire resulting slice against repaired.
+The firstIndex definition tests indices in ascending order and returns
+the exclusive limit if none qualify. The loop invariants keep the cursor
+at or before the first qualifying index and the base unchanged on each
+unsuccessful iteration.
+
+Single edits take priority. For pairs, q = 7i + v represents the earlier
+index i and its shifted replacement v. trial skips unchanged values,
+temporarily writes v and searches strictly later indices. A failed trial
+restores the original value before the next iteration. The final index
+cannot begin a pair. Each permitted pair therefore has one position in
+the scan, including pairs of parameters in the same hidden unit.
+
+Search.antt checks the following claims for legal shifted inputs.
+
+- singleCovers and pairCovers show that any fitting permitted candidate
+  implies success. Together they exclude a false miss.
+- singleWrite and pairWrite identify the exact list updates and distinct
+  indices. The definition of feasible requires the free value to change.
+  unchanged shows that a miss returns the original list.
+- balance accounts for the skipped unit through every prefix of the
+  network evaluation. writtenOutput equates evaluation of the actual
+  updated list with direct substitution. searchFits then gives equality
+  on every supplied row. Unobserved inputs may still differ.
+
+## Scaling experiment
+
+Run make solver-scale with BOOTSTRAPPED_ROOT configured. The Make target
+builds and checks the solver, then writes target/solver-scale.json.
+The recorded solver/scale.json includes raw nanoseconds, seed, binary
+digest and analytical work counts. scripts/test_scale.py independently
+enumerates the candidate sets and checks the first row is impossible.
+
+All weights start at zero. Even two edits give output magnitude at most
+72 on the grid. The required output is 462 everywhere, forcing a full
+search. Each branch intersects all supplied constraints. With N weights,
+the two-edit budget permits 6N + 36 × N(N−1)/2 distinct candidate patches.
+The solver processes N + 6 × N(N−1)/2 branches because it solves the final
+weight symbolically. These are calculated counts, not instrumented timings.
+
+Median milliseconds for seven launches per case in shuffled order follow.
+
+| Weights | Budget | Branches | 1 row | 17 rows | 289 rows |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 1 | 5 | 0.323 | 0.317 | 0.381 |
+| 5 | 2 | 65 | 0.331 | 0.341 | 0.901 |
+| 9 | 1 | 9 | 0.325 | 0.316 | 0.436 |
+| 9 | 2 | 225 | 0.328 | 0.464 | 2.581 |
+| 13 | 1 | 13 | 0.306 | 0.321 | 0.518 |
+| 13 | 2 | 481 | 0.372 | 0.679 | 5.521 |
+
+Times include process launch, input reading and output capture. Startup
+cost can obscure small differences. A separate GNU time probe reported
+384 KiB peak RSS in every configuration. That measurement cannot resolve
+smaller changes in memory use. The proof covers all supported shapes
+together. One fresh run of repair.proof.check on solver.model.source()
+with an empty header took 12.871 seconds including core replay. Timing
+a repair excludes building the solver and checking its general proof.
+
+These measurements cover full misses on this host. They do not predict
+successful repair latency or behavior beyond 13 weights. A fourth unit
+would exceed the current output shift and requires new arithmetic bounds.
+
 ## Remaining trust boundary
 
-The encoder and attempt have partial correctness contracts. An assertion
+The encoder and outer search have partial correctness contracts. An assertion
 can trap and allocation can fail. Only functions marked total carry
-termination guarantees. The outer suffix and search loops, patch writes,
-JSON parsing, file I/O, Python encoder, feedback harness and compilation
+termination guarantees. JSON parsing, copying the request to the search buffer,
+printing the patch, file I/O, Python encoder, feedback harness and compilation
 are outside the proof. Python's comparison oracle independently checks
 the patches against the signed network evaluator. The research compiler,
 native arithmetic, operating system and build tools remain trusted.
@@ -202,8 +271,7 @@ repair/run.py.
   bounds using a multiplier of 9. The lab searches a replacement weight
   in [-3,3]. The E06 rule cannot directly serve as a repair fixture.
   Its two failed Alethe replays remain solver-only evidence.
-- Next prove that suffix and search try every permitted branch in order
-  and restore rejected edits. Compare solver cost and label fit on identical visible
+- Next compare solver cost and label fit on identical visible
   rows, isolating candidate order and recording held-out scores separately.
   Finally use E06's shallow pair as a preservation control. Keep the deep
   witness (4,-3), where two individually preserving edits jointly change

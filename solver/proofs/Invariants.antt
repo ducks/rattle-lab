@@ -1,8 +1,8 @@
 from RattleGenerated.Prelude use ThisTarget
 mod invariants ⦃this_target : ThisTarget⦄ where
 
-from Rattle.solver.crate.given use branch-given, run-given, validate-given, fixed-given
-from Rattle.solver.specs use fold, offset, records, bounded
+from Rattle.solver.crate.given use pairs-given, suffix-given, branch-given, run-given, validate-given, fixed-given
+from Rattle.solver.specs use firstPair, nextIndex, fold, offset, records, bounded
 from Prim.Native.Nat use ℕ, ◌<◌, ◌/◌, ◌-◌, ◌≤◌
 from native.List use length, get_or
 from std.Path use ◌≡◌
@@ -30,4 +30,16 @@ abbrev pub branch {𝓁} : branch-given {𝓁, _}
 branch = record {
   loop-n = λ now. (now.n ≤ length now.rows.now / 3) × (bounded now.w.now) ×
     (now.buf ≡ records now.w.now now.rows.now now.j now.n);
+}
+
+abbrev pub suffix {𝓁} : suffix-given {𝓁, _}
+suffix = record {
+  loop-j = λ now. (now.w.old ≡ now.args.w.old) × (now.start ≤ now.j) ×
+    (now.j ≤ nextIndex now.w.old now.rows.now now.start);
+}
+
+abbrev pub pairs {𝓁} : pairs-given {𝓁, _}
+pairs = record {
+  loop-q = λ now. (now.w.old ≡ now.args.w.old) ×
+    (now.q ≤ firstPair now.w.old now.rows.now);
 }

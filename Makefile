@@ -107,3 +107,8 @@ solver-compare: ## Build Rattle solver, reject mutation and run public controls
 	python3 -m solver.build
 solver-suite: ## Run the Rattle search on all Ollo traces and negative controls
 	python3 -m solver.build --ollo "$(OLLO)"
+
+.PHONY: solver-scale
+solver-scale: solver-compare ## Measure full search at supported widths and budgets
+	python3 -m solver.scale >target/solver-scale.json
+	@echo 'Timing samples and work counts in target/solver-scale.json'

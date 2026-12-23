@@ -2,7 +2,7 @@ from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌
 from native.Bool use eqb, ltb, leb
 from std.Bool use Bool, true, false, cond, ◌&&◌
 from std.List use List, ◌++◌, [], ◌∷◌
-from native.List use length, get_or
+from native.List use length, get_or, set
 from std.Path use ap, refl, ◌≡◌
 
 -- Bytes 0..63 encode inclusive intervals [x / 8, x % 8].
@@ -155,3 +155,87 @@ recordsStep w rows j n = ap (records w rows j) (inc n)
 
 abbrev pub unpackCode : ℕ → ℕ
 unpackCode code = cond (eqb code 0) 7 ((code - 1) % 8)
+
+-- Ascending choice. A miss returns the exclusive limit.
+abbrev pub firstIndex : ℕ → (ℕ → Bool) → ℕ
+firstIndex zero p = 0
+firstIndex (suc n) p = cond (p 0) 0 (suc (firstIndex n (λ i. p (suc i))))
+
+firstBound : (n : ℕ) (p : ℕ → Bool) → firstIndex n p ≤ n
+firstBound zero p = omega
+firstBound (suc n) p = grind (firstBound n (λ i. p (suc i)))
+
+firstTrue : (n : ℕ) (p : ℕ → Bool) → firstIndex n p < n → p (firstIndex n p) ≡ true
+firstTrue zero p h = absurd omega
+firstTrue (suc n) p h = grind (firstTrue n (λ i. p (suc i)))
+
+firstBefore : (n : ℕ) (p : ℕ → Bool) (i : ℕ) → i < n → p i ≡ true → firstIndex n p ≤ i
+firstBefore zero p i h ok = absurd omega
+firstBefore (suc n) p zero h ok = grind
+firstBefore (suc n) p (suc i) h ok = grind (firstBefore n (λ j. p (suc j)) i)
+
+abbrev pub replacementAt : List ℕ → List ℕ → ℕ → ℕ
+replacementAt w rows j = unpackCode (run (stream w rows j))
+
+abbrev pub eligible : List ℕ → List ℕ → ℕ → ℕ → Bool
+eligible w rows start j = leb start j && ltb (replacementAt w rows j) 7
+
+abbrev pub nextIndex : List ℕ → List ℕ → ℕ → ℕ
+nextIndex w rows start = firstIndex (length w) (eligible w rows start)
+
+abbrev pub hasSuffix : List ℕ → List ℕ → ℕ → Bool
+hasSuffix w rows start = ltb (nextIndex w rows start) (length w)
+
+abbrev pub edited : List ℕ → List ℕ → ℕ → List ℕ
+edited w rows start =
+  let j = nextIndex w rows start in
+  cond (hasSuffix w rows start) (set w j (replacementAt w rows j)) w
+
+pub suffixBound : (w rows : List ℕ) (start : ℕ) →
+  (nextIndex w rows start ≤ length w) ×
+  (start ≤ length w → start ≤ nextIndex w rows start)
+suffixBound w rows start = grind (firstBound (length w) (eligible w rows start),
+  firstTrue (length w) (eligible w rows start))
+
+pub suffixStep : (w rows : List ℕ) (start j : ℕ) →
+  start ≤ j → j < length w → j ≤ nextIndex w rows start →
+  ltb (replacementAt w rows j) 7 ≡ eqb j (nextIndex w rows start)
+suffixStep w rows start j a b c = grind (firstTrue (length w) (eligible w rows start),
+  firstBefore (length w) (eligible w rows start) j b)
+
+-- Flatten the earlier index and its trial value in lexicographic order.
+abbrev pub limitPairs : List ℕ → ℕ
+limitPairs w = 7 * (length w - 1)
+
+abbrev pub prefixed : List ℕ → ℕ → List ℕ
+prefixed w q = set w (q / 7) (q % 7)
+
+abbrev pub pairOK : List ℕ → List ℕ → ℕ → Bool
+pairOK w rows q = cond (eqb (get_or w (q / 7) 0) (q % 7)) false
+  (hasSuffix (prefixed w q) rows (q / 7 + 1))
+
+abbrev pub pairAt : List ℕ → List ℕ → ℕ → List ℕ
+pairAt w rows q = cond (pairOK w rows q) (edited (prefixed w q) rows (q / 7 + 1)) w
+
+abbrev pub firstPair : List ℕ → List ℕ → ℕ
+firstPair w rows = firstIndex (limitPairs w) (pairOK w rows)
+
+abbrev pub hasPair : List ℕ → List ℕ → Bool
+hasPair w rows = ltb (firstPair w rows) (limitPairs w)
+
+abbrev pub pairPatch : List ℕ → List ℕ → List ℕ
+pairPatch w rows = cond (hasPair w rows) (pairAt w rows (firstPair w rows)) w
+
+pub pairBound : (w rows : List ℕ) → firstPair w rows ≤ limitPairs w
+pairBound w rows = firstBound (limitPairs w) (pairOK w rows)
+
+pub pairStep : (w rows : List ℕ) (q : ℕ) → q < limitPairs w → q ≤ firstPair w rows →
+  pairOK w rows q ≡ eqb q (firstPair w rows)
+pairStep w rows q a b = grind (firstTrue (limitPairs w) (pairOK w rows),
+  firstBefore (limitPairs w) (pairOK w rows) q a)
+
+abbrev pub searchOK : List ℕ → List ℕ → Bool → Bool
+searchOK w rows two = cond (hasSuffix w rows 0) true (two && hasPair w rows)
+
+abbrev pub repaired : List ℕ → List ℕ → Bool → List ℕ
+repaired w rows two = cond (hasSuffix w rows 0) (edited w rows 0) (cond two (pairPatch w rows) w)

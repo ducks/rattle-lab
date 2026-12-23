@@ -15,6 +15,7 @@ def source():
         "solver/Bridge.antt",
         "solver/Normalize.antt",
         "solver/Encoder.antt",
+        "solver/Search.antt",
     ):
         for line in Path(file).read_text().splitlines():
             if line.startswith("from "):

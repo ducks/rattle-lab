@@ -1,0 +1,331 @@
+{
+  "binary_sha256": "8a09542ae39b00c39ccd082aab75e6d8fd0596ab588a8d965ff3d8cc34da51bc",
+  "repeats": 7,
+  "seed": 410,
+  "cases": [
+    {
+      "weights": 5,
+      "edits": 1,
+      "rows": 1,
+      "branches": 5,
+      "candidate_patches": 30,
+      "median_us": 322.606,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        347291,
+        301935,
+        329692,
+        331610,
+        322307,
+        299234,
+        322606
+      ]
+    },
+    {
+      "weights": 5,
+      "edits": 1,
+      "rows": 17,
+      "branches": 5,
+      "candidate_patches": 30,
+      "median_us": 316.51,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        327278,
+        316510,
+        355422,
+        296168,
+        287884,
+        300802,
+        347225
+      ]
+    },
+    {
+      "weights": 5,
+      "edits": 1,
+      "rows": 289,
+      "branches": 5,
+      "candidate_patches": 30,
+      "median_us": 381.159,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        412070,
+        346052,
+        339779,
+        409119,
+        398191,
+        341115,
+        381159
+      ]
+    },
+    {
+      "weights": 5,
+      "edits": 2,
+      "rows": 1,
+      "branches": 65,
+      "candidate_patches": 390,
+      "median_us": 331.436,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        340890,
+        326619,
+        332896,
+        326370,
+        325976,
+        331436,
+        340741
+      ]
+    },
+    {
+      "weights": 5,
+      "edits": 2,
+      "rows": 17,
+      "branches": 65,
+      "candidate_patches": 390,
+      "median_us": 341.153,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        358166,
+        341153,
+        384685,
+        373216,
+        338259,
+        319378,
+        331188
+      ]
+    },
+    {
+      "weights": 5,
+      "edits": 2,
+      "rows": 289,
+      "branches": 65,
+      "candidate_patches": 390,
+      "median_us": 901.428,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        913864,
+        907095,
+        827985,
+        843144,
+        901428,
+        845864,
+        956990
+      ]
+    },
+    {
+      "weights": 9,
+      "edits": 1,
+      "rows": 1,
+      "branches": 9,
+      "candidate_patches": 54,
+      "median_us": 325.12,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        294714,
+        325120,
+        381313,
+        327286,
+        317762,
+        324114,
+        331013
+      ]
+    },
+    {
+      "weights": 9,
+      "edits": 1,
+      "rows": 17,
+      "branches": 9,
+      "candidate_patches": 54,
+      "median_us": 316.093,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        369880,
+        365553,
+        292988,
+        316093,
+        300197,
+        320286,
+        312488
+      ]
+    },
+    {
+      "weights": 9,
+      "edits": 1,
+      "rows": 289,
+      "branches": 9,
+      "candidate_patches": 54,
+      "median_us": 436.433,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        431568,
+        516136,
+        472741,
+        418828,
+        419354,
+        443465,
+        436433
+      ]
+    },
+    {
+      "weights": 9,
+      "edits": 2,
+      "rows": 1,
+      "branches": 225,
+      "candidate_patches": 1350,
+      "median_us": 327.997,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        282510,
+        311806,
+        349350,
+        404934,
+        327997,
+        348590,
+        297402
+      ]
+    },
+    {
+      "weights": 9,
+      "edits": 2,
+      "rows": 17,
+      "branches": 225,
+      "candidate_patches": 1350,
+      "median_us": 464.363,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        542231,
+        537027,
+        537370,
+        464363,
+        456241,
+        443619,
+        449240
+      ]
+    },
+    {
+      "weights": 9,
+      "edits": 2,
+      "rows": 289,
+      "branches": 225,
+      "candidate_patches": 1350,
+      "median_us": 2580.62,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        2580620,
+        2945362,
+        2693850,
+        2733922,
+        2425726,
+        2503845,
+        2454245
+      ]
+    },
+    {
+      "weights": 13,
+      "edits": 1,
+      "rows": 1,
+      "branches": 13,
+      "candidate_patches": 78,
+      "median_us": 306.376,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        331347,
+        303585,
+        364819,
+        277268,
+        306376,
+        296427,
+        320139
+      ]
+    },
+    {
+      "weights": 13,
+      "edits": 1,
+      "rows": 17,
+      "branches": 13,
+      "candidate_patches": 78,
+      "median_us": 321.069,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        399167,
+        321069,
+        369959,
+        281097,
+        317903,
+        332591,
+        301718
+      ]
+    },
+    {
+      "weights": 13,
+      "edits": 1,
+      "rows": 289,
+      "branches": 13,
+      "candidate_patches": 78,
+      "median_us": 517.529,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        528036,
+        502015,
+        531886,
+        437676,
+        546747,
+        517529,
+        469872
+      ]
+    },
+    {
+      "weights": 13,
+      "edits": 2,
+      "rows": 1,
+      "branches": 481,
+      "candidate_patches": 2886,
+      "median_us": 371.71,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        506238,
+        384078,
+        327425,
+        371710,
+        381004,
+        324840,
+        361009
+      ]
+    },
+    {
+      "weights": 13,
+      "edits": 2,
+      "rows": 17,
+      "branches": 481,
+      "candidate_patches": 2886,
+      "median_us": 678.541,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        722372,
+        683423,
+        671615,
+        678541,
+        777956,
+        651573,
+        649458
+      ]
+    },
+    {
+      "weights": 13,
+      "edits": 2,
+      "rows": 289,
+      "branches": 481,
+      "candidate_patches": 2886,
+      "median_us": 5520.685,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        5604577,
+        6115212,
+        6071342,
+        5494775,
+        5478779,
+        5453228,
+        5520685
+      ]
+    }
+  ]
+}
