@@ -92,3 +92,9 @@ order = 15
 spec = "standalone"
 summary = "Accept weights and labeled rows directly in Rattle without a Python runtime."
 depends_on = ["solver"]
+
+[[steps]]
+order = 16
+spec = "normalization"
+summary = "Relate shifted parameter substitution to interval membership."
+depends_on = ["standalone"]

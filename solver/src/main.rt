@@ -73,6 +73,45 @@ fn sub(x: u32, y: u32) -> u32
 }
 
 // Compute 128 + (a-3)(x-8) + (b-3)(y-8) + c-3.
+#[total]
+fn preact(a: u32, b: u32, c: u32, x: u32, y: u32) -> u32
+    requires { a ≤ 6 }
+    requires { b ≤ 6 }
+    requires { c ≤ 6 }
+    requires { x ≤ 16 }
+    requires { y ≤ 16 }
+    ensures { result ≡ specs.preact a b c x y }
+{
+    sub(173 + a*x + b*y + c, 8*a + 8*b + 3*x + 3*y)
+}
+
+#[total]
+fn intercept(h: u32, old: u32, f: u32) -> u32
+    requires { h ≤ 179 }
+    requires { old ≤ 6 }
+    requires { f ≤ 16 }
+    ensures { result ≡ specs.intercept h old f }
+{
+    sub(h + 8*old, f*old)
+}
+
+#[total]
+fn distance(x: u32, y: u32) -> u32
+    ensures { result ≡ specs.distance x y }
+{
+    if x >= y { x-y } else { y-x }
+}
+
+#[total]
+fn weighted(e: u32, d: u32, h: u32) -> u32
+    requires { e ≤ 924 }
+    requires { d ≤ 6 }
+    requires { h ≤ 51 }
+    ensures { result ≡ specs.weighted e d h }
+{
+    sub(e + d*h, 3*h)
+}
+
 #[unconfined]
 fn drive(w: &[u32], i: usize, x: u32, y: u32) -> u32 {
     assert!(i <= 8 && i + 2 < w.len() && x <= 16 && y <= 16);
@@ -80,10 +119,7 @@ fn drive(w: &[u32], i: usize, x: u32, y: u32) -> u32 {
     let b = w[i + 1];
     let c = w[i + 2];
     assert!(a <= 6 && b <= 6 && c <= 6);
-    let p = 173 + a*x + b*y + c;
-    let q = 8*a + 8*b + 3*x + 3*y;
-    assert!(p >= q);
-    p - q
+    preact(a, b, c, x, y)
 }
 
 // Return 462 + output, omitting the group containing free.
@@ -102,7 +138,7 @@ fn fixed(w: &[u32], free: usize, x: u32, y: u32) -> u32 {
             let h = sub(drive(w, i, x, y), 128);
             let d = w[i+3];
             assert!(h <= 51 && d <= 6 && out <= 924 && out >= 3*h);
-            out = out + d*h - 3*h;
+            out = weighted(out, d, h);
         }
         i = i + 4;
     }
@@ -173,15 +209,15 @@ fn normalize(buf: &mut Vec<u8>, w: &[u32], j: usize, x: u32, y: u32, z: u32) {
         record(buf, 0, 0, 0);
         return;
     }
-    let t = if d >= 3 { sub(z,e) } else { sub(e,z) };
-    let m = if d >= 3 { sub(d,3) } else { sub(3,d) };
+    let t = distance(z, e);
+    let m = distance(d, 3);
     let f = if j%4 == 0 { x } else if j%4 == 1 { y } else { 9 };
-    let slope = if f >= 8 { sub(f,8) } else { sub(8,f) };
+    let slope = distance(f, 8);
     let old = w[j];
     assert!(old <= 6 && h <= 179 && f <= 16 && slope <= 8 && m <= 3);
     assert!(h + 8*old >= f*old);
-    let intercept = h + 8*old - f*old;
-    band(buf, f >= 8, m*slope, m*intercept, 128*m, t);
+    let origin = intercept(h, old, f);
+    band(buf, f >= 8, m*slope, m*origin, 128*m, t);
 }
 
 #[unconfined]

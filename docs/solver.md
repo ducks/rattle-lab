@@ -26,8 +26,8 @@ The first build can take several minutes and needs Bazel dependencies.
 The last command additionally needs the pinned Ollo commit available
 locally. The build uses a private external module under target/solver-build
 and reuses the large Bazel output cache. Use a trusted clean workspace.
-The build first requires the wrong-return mutation to fail at the run
-return proof. It then restores the copied source and requires a successful
+The build requires separate return-proof failures for a constant-zero
+search and a changed intercept shift (7 instead of 8). It then restores the copied source and requires a successful
 proof-enabled build before running any comparisons.
 
 The example yields a patch of [-2, 2, -1, -3, 2], changing index 2.
@@ -100,7 +100,7 @@ the activation or by three respectively and use a rising linear constraint.
   upperBand for bounded coefficients and residuals. The AnTT bandLaw uses
   those same definitions. The total sub helper implements natural subtraction.
 - solver/model.py combines that exact specification, repair/Complete.antt
-  and solver/Bridge.antt into a fresh AnTT project, consolidating imports.
+  and the Bridge.antt and Normalize.antt lemmas into a fresh AnTT project.
   AnTT and antt-core with native nat check the connection to the earlier
   model. For correctly encoded rows whose shifted subtractions do not
   clip, encodingLaw proves membership equivalence. Starting with a fresh
@@ -113,13 +113,67 @@ the activation or by three respectively and use a rising linear constraint.
   network matched the oracle at all 289 points. Three impossible problems
   returned no solution. The raw empty stream returned zero. The direct
   driver rejected 15 malformed requests and matched the oracle on a
-  289-row impossible request with 13 weights. The deliberate return-zero
-  mutation failed its return contract. Filtered command output and
+  289-row impossible request with 13 weights. Both mutants failed
+  their respective return contracts. Filtered command output and
   identities are in solver/model.log and solver/binary.log.
 
-The closed proofs do not certify either encoder's derivation of coefficients,
+## Per-coordinate normalization
+
+For any legal shifted replacement k, membership in the decoded interval
+equals the test that substituting k gives the requested output. The
+theorems in solver/Normalize.antt factor the surrounding network into
+a background output e and a single affected unit.
+
+| Checked model | Claim |
+| --- | --- |
+| productIdentity, reluIdentity | The shifted affine expression followed by ReLU equals the positive and negative parts of the signed input products and bias. |
+| driveBounds, background | Preactivation lies in 77..179. With up to two other units, e lies in 153..771. Pad missing units with zero activation. |
+| activationLaw, incomingLaw | For j = 0, 1, 2 (x weight, y weight, bias), substitution gives exactly the interval test for any e ≥ 153 and any label. Both signs and zero slope are included. |
+| linearLaw | Free output multiplier with activation h needs 3h ≤ e, implied by the bounds above. |
+| biasLaw | For up to three units, editing the output bias gives the same answer as starting the accumulation with that replacement. |
+
+The total Rattle functions preact, intercept, distance and weighted implement
+the very definitions used by these proofs. In zeroSlope the original
+weights are [0,0,1,1,0]. At (0,0) replacing the first weight by -3
+preserves output 1. Subtracting one extra copy of the shifted old weight
+would instead silence the unit. The executable mutation changes only
+that arithmetic, leaving the specification intact.
+
+## Remaining trust boundary
+
+The unconfined normalize and fixed functions still select array elements,
+assemble coefficients and write records. Their correspondence to the model
+is tested. The proofs also exclude the Python encoder,
 JSON parsing, branch enumeration, patch reconstruction,
 the feedback loop in the harness, file I/O or the compiler. Python's
 comparison oracle is independent of the executable's interval search.
 The research compiler, native arithmetic, operating system and build
 tools remain trusted. No production guarantee is implied.
+
+
+## Overlap with Ollo and next experiments
+
+Review of https://github.com/ducks/ollo at f151e020f3c19ea5b45ca294a199ef3eccb1d3af
+on feature/e06-bounded-verification. These are observations from the
+source and recorded reports. The lab still replays the earlier pin in
+repair/run.py.
+
+- tests/repair_lab.py is unchanged since the fixture pin. Both projects
+  use the same signed shallow evaluator and 289-point grid. Ollo's
+  tests/visible_solver.py supports mixed-radix candidate ranks and
+  reordering. Its canonical two-edit enumeration fixes both indices
+  before choosing values. This lab fixes the earlier value before the
+  second index. First matches can differ on underdetermined requests.
+- docs/research/results/e06.md reports two kernel replays for a mathematical
+  interval predicate and a specific shallow pair. E06 uses the same Rattle
+  revision. The predicate in tests/wsp.py classifies an input against
+  bounds using a multiplier of 9. The lab searches a replacement weight
+  in [-3,3]. The E06 rule cannot directly serve as a repair fixture.
+  Its two failed Alethe replays remain solver-only evidence.
+- First connect array selection and byte emission to incomingLaw and
+  linearLaw. Then compare solver cost and label fit on identical visible
+  rows, isolating candidate order and recording held-out scores separately.
+  Finally use E06's shallow pair as a preservation control. Keep the deep
+  witness (4,-3), where two individually preserving edits jointly change
+  0 to 1, as a negative control for any future composition claim.
+  The current shallow solver cannot execute the deep topology.

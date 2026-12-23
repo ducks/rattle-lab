@@ -148,8 +148,9 @@ additional Ollo comparisons.
 The standalone Rattle solver accepts damaged weights and labeled rows,
 searches one- and two-weight repairs and checks each returned patch against
 the observations. Both the direct JSON and raw constraint interfaces matched
-344 Python proposals over 240 Ollo networks. Rattle checks the interval
-endpoints and search. Network translation and branch generation have
+344 Python proposals over 240 Ollo networks. AnTT relates each free coordinate
+to interval membership. Rattle checks the scalar arithmetic, endpoints
+and search. Array traversal, record assembly and branch generation have
 differential tests. See docs/solver.md for the proof boundary.
 
 Run make solver-proof in the default Nix shell. With BOOTSTRAPPED_ROOT

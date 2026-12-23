@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Prove the per-coordinate ReLU normalization used in direct repair."
+why = "Close the gap between network substitution and the interval theorem."
+how = "Check scalar Rattle contracts and prove AnTT refinement for all five coordinate roles."
+backup = "Keep differential checks for the unproved boundaries."
+[context]
+scope = ["Integer ReLU with shifted weights, inputs and bounded background output"]
+non_goals = ["Byte serialization", "Branch enumeration", "Verified compilation"]
+inputs = "One affected unit, background, label and free coordinate"
+outputs = "Membership equivalent to the substituted output matching the label"
+acceptance = ["Cover both signs, zero slopes, all seven replacements and both biases", "Reject a wrong intercept"]
+tests = ["make solver-proof", "make solver-suite"]
+evidence = ["docs/solver.md", "solver/model.log", "solver/binary.log"]
+risks = ["Incorrect shifting or truncated subtraction"]
+open_questions = []

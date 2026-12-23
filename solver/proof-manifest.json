@@ -16,13 +16,13 @@
       "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Bridge.antt and the wrong-return diagnostic in binary.log",
       "id": "solver.model",
       "scope": "model",
-      "formal_specification": "../repair/Complete.antt good, choose and exact",
+      "formal_specification": "../repair/Complete.antt good, choose and exact, Normalize.antt substitution against shifted forward evaluation",
       "implementation": "specs/Lib.antt run",
-      "proof": "Bridge.antt wireHit, wireMiss, streamExact, sticky and closed examples",
+      "proof": "Bridge.antt wireHit, wireMiss, streamExact, sticky and closed examples and Normalize.antt incomingLaw, linearLaw, biasLaw, reluIdentity and background",
       "checker_command": "make solver-proof",
       "checker_log": "model.log",
       "limitations": [
-        "Conditional on valid encoding, ordering, safe subtraction in the shifted model and initial state."
+        "Per-coordinate theorem assumes correctly selected unit and background. Stream theorem assumes correctly ordered, encoded rows and fresh state."
       ]
     },
     {
@@ -37,16 +37,16 @@
       "parity": "passed",
       "parity_evidence": "binary.log records 344 exact patch comparisons and three impossible cases.",
       "adequacy": "passed",
-      "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Bridge.antt and the wrong-return diagnostic in binary.log",
+      "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Bridge.antt and the wrong-return diagnostic in binary.log, Normalize.antt zeroSlope and wrong-intercept diagnostic in binary.log",
       "id": "solver.impl",
       "scope": "implementation",
-      "formal_specification": "specs/Lib.antt run, token, pack and cut, lowerBand, upperBand and natural subtraction",
-      "implementation": "src/main.rt run, token, span and cut, lower_band, upper_band and sub",
+      "formal_specification": "specs/Lib.antt run, token, pack and cut, lowerBand, upperBand and natural subtraction, preact, intercept, distance and weighted",
+      "implementation": "src/main.rt run, token, span and cut, lower_band, upper_band and sub, preact, intercept, distance and weighted",
       "proof": "proofs/Invariants.antt, proofs/Lib.antt and generated Rattle obligations",
       "checker_command": "make solver-suite",
       "checker_log": "binary.log",
       "limitations": [
-        "Proof covers bounded endpoints and byte search. JSON parsing, coefficient derivation, branch enumeration, patch decoding and compilation are outside this proof."
+        "Scalar arithmetic, endpoints and bounded search only. Array selection, record assembly, branch generation, patch decoding and compilation remain outside the implementation proof."
       ]
     },
     {
