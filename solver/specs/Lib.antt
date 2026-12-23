@@ -94,7 +94,7 @@ abbrev pub emit : List ℕ → ℕ → ℕ → ℕ → List ℕ
 emit xs a l h = ((((xs ++ (a ∷ [])) ++ (l % 256 ∷ [])) ++ (l / 256 ∷ [])) ++ (h % 256 ∷ [])) ++ (h / 256 ∷ [])
 
 abbrev pub bias : List ℕ → ℕ → ℕ
-bias w j = cond (eqb j (length w - 1)) 459 (459 + get_or w (length w - 1) 0)
+bias w j = cond (eqb j (length w - 1)) 3825 (3825 + get_or w (length w - 1) 0)
 
 abbrev pub offset : List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
 offset w j x y zero = bias w j

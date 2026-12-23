@@ -12,6 +12,8 @@ INFO: Analyzed target //solver:solver (0 packages loaded, 0 targets configured).
 INFO: Found 1 target...
 Target //solver:solver up-to-date:
   bazel-bin/solver/solver
-INFO: Elapsed time: 7.366s, Critical Path: 7.23s
-INFO: Build completed successfully, 5 total actions
-{"binary_guesses": 344, "binary_sha256": "8a09542ae39b00c39ccd082aab75e6d8fd0596ab588a8d965ff3d8cc34da51bc", "impossible": 3, "invalid_rejected": 15, "solved": 240, "standalone_guesses": 344}
+INFO: Elapsed time: 3.406s, Critical Path: 3.20s
+INFO: Build completed successfully, 4 total actions
+{"binary_guesses": 344, "binary_sha256": "bc69e295b7a7cf3dd0fb5ab62ec6be272d88647ceaa69cd32715d5fded0be6db", "impossible": 3, "invalid_rejected": 22, "solved": 240, "standalone_guesses": 344, "wide_misses": 6, "wide_repairs": 6}
+python3 -B -m solver.compare target/solver-build/bazel-bin/solver/solver --ollo ../ollo
+{"binary_guesses": 344, "binary_sha256": "bc69e295b7a7cf3dd0fb5ab62ec6be272d88647ceaa69cd32715d5fded0be6db", "impossible": 3, "invalid_rejected": 22, "mixed_grid_matches": 578, "mixed_initial_errors": 236, "solved": 240, "standalone_guesses": 344, "wide_grid_repairs": 2, "wide_misses": 6, "wide_repairs": 6}

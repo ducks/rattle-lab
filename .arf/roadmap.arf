@@ -110,3 +110,9 @@ order = 18
 spec = "outer-search"
 summary = "Check ordered search and patch application, then measure bounded scaling."
 depends_on = ["encoder"]
+
+[[steps]]
+order = 19
+spec = "wide-search"
+summary = "Extend the proof to 25 hidden units, validate 41 then 101 weights, and measure full misses."
+depends_on = ["outer-search"]

@@ -1,7 +1,7 @@
 from native.List use length-set
 
 abbrev legalBase : List ℕ → Type 0
-legalBase w = bounded w × (length w % 4 ≡ 1) × (length w ≤ 13)
+legalBase w = bounded w × (length w % 4 ≡ 1) × (length w ≤ 101)
 
 abbrev legalInputs : List ℕ → Type 0
 legalInputs rows = (i : ℕ) → i < length rows / 3 →
@@ -175,3 +175,37 @@ searchFits w rows two hw hr ok =
       λ i hi. grind (s, writtenFits p rows j (replacementAt p rows j)
         (prefixLegal w q hw) hr (omega (length-set w (q / 7) (q % 7), s.2)) s.5 i hi) in
   λ i hi. grind (one, both)
+
+-- Each processed unit contributes at most 153 in either direction.
+-- The lower bound (credit) also reserves the skipped unit's share.
+ceiling : (w : List ℕ) (j x y n : ℕ) → legalBase w → x ≤ 16 → y ≤ 16 →
+  4 * n < length w → offset w j x y n ≤ 3831 + 153 * n
+ceiling w j x y zero hw hx hy hn =
+  grind (offsetStart w j x y, hw.0 (length w - 1) omega)
+ceiling w j x y (suc n) hw hx hy hn =
+  grind (ceiling w j x y n hw hx hy omega, offsetStep w j x y n,
+    contributionBounds (offset w j x y n) (gain w n) (activation w n x y)
+      (hw.0 (4 * n + 3) omega) (unitBound w n x y hw omega hx hy))
+
+prefixRange : (w : List ℕ) (j x y n : ℕ) → legalBase w → x ≤ 16 → y ≤ 16 →
+  4 * n < length w →
+  (offset w j x y n ≤ 7656) × (n < length w / 4 → 153 ≤ offset w j x y n)
+prefixRange w j x y n hw hx hy hn = grind (hw.2, ceiling w j x y n hw hx hy hn,
+  credit w j x y n hw.0 hx hy hn)
+
+-- Bounds on the words before serialization, including descending sections.
+wordsFit : (up : Bool) (a b c t : ℕ) → a ≤ 51 → b ≤ 1024 → c ≤ 1024 → t ≤ 7656 →
+  (lowerBand up b c t ≤ 65535) × (upperBand up a b c t ≤ 65535)
+wordsFit up a b c t ha hb hc ht = grind
+
+scaledIntercept : (m h old f : ℕ) → m ≤ 3 → h ≤ 179 → old ≤ 6 →
+  m * intercept h old f ≤ 1024
+scaledIntercept m h old f hm hh ho =
+  let upper : intercept h old f ≤ 227 = grind in
+  omega (mul-le-mul hm upper)
+
+-- Both endpoints of the full signed range are reachable.
+extremeHigh : weighted 7503 6 51 ≡ 7656
+extremeHigh = refl
+extremeLow : weighted 153 0 51 ≡ 0
+extremeLow = refl

@@ -13,12 +13,13 @@ from pathlib import Path
 
 from solver.run import BINARY
 
+WIDTHS = (5, 9, 13, 41, 101)
 GRID = tuple(itertools.product(range(-8, 9), repeat=2))
 
 
 def workload(weights, budget, count):
     """All-zero base. Even two edits give magnitude at most 72."""
-    if weights not in (5, 9, 13) or budget not in (1, 2) or not 1 <= count <= len(GRID):
+    if weights not in WIDTHS or budget not in (1, 2) or not 1 <= count <= len(GRID):
         raise ValueError("outside solver domain")
     return {
         "base": [0] * weights,
@@ -36,7 +37,7 @@ def sizes(weights, budget):
 
 
 def measure(binary, repeats=7):
-    cases = list(itertools.product((5, 9, 13), (1, 2), (1, 17, 289)))
+    cases = list(itertools.product(WIDTHS, (1, 2), (1, 17, 289)))
     samples = {case: [] for case in cases}
     peak = {}
     rng = random.Random(410)

@@ -145,14 +145,14 @@ additional Ollo comparisons.
 
 ## Rattle repair executable
 
-The standalone Rattle solver accepts damaged weights and labeled rows,
+The standalone Rattle solver accepts 5 to 101 weights and labeled rows,
 searches one- and two-weight repairs and checks each returned patch against
 the observations. Both the direct JSON and raw constraint interfaces matched
 344 Python proposals over 240 Ollo networks. Rattle checks the in-memory
 search and patch writes on return. AnTT proves that a successful patch
 matches every supplied label and that a miss leaves the base unchanged.
 The JSON interface has differential tests. See docs/solver.md for the
-proof boundary and the 18-case scaling experiment. Run make solver-scale
+proof boundary and the 30-case scaling experiment. Run make solver-scale
 to reproduce it in the same compiler environment.
 
 Run make solver-proof in the default Nix shell. With BOOTSTRAPPED_ROOT
@@ -160,4 +160,9 @@ configured, run make solver-compare, then try the binary without Python.
 
 ```sh
 target/solver-build/bazel-bin/solver/solver repair solver/example.json
+target/solver-build/bazel-bin/solver/solver repair solver/wide.json
 ```
+
+The 101-weight demo uses 17 observations. Its two edits at indices 17 and
+95 reduced mismatches on the full 289-point grid from 236 to zero. The
+extra grid checks are experimental evidence for this fixture.

@@ -4,7 +4,7 @@ from pathlib import Path
 from ollo.forward import forward
 from repair.completeness import normalize
 from repair.inverse import branches
-from solver.compare import constraint, decode, encode
+from solver.compare import batches, constraint, decode, encode, label_limit
 from solver.run import solve_request
 
 
@@ -30,6 +30,25 @@ class SolverTests(unittest.TestCase):
         for invalid in [9 * 8 + 8, 9 * 8 + 4]:
             with self.assertRaises(ValueError):
                 decode(invalid, supports)
+
+    def test_extended_label_limits(self):
+        self.assertEqual(
+            [label_limit(w) for w in (5, 9, 13, 17, 41, 101)],
+            [462, 462, 462, 615, 1533, 3828],
+        )
+        for width in (1, 14, 100, 105):
+            with self.assertRaises(ValueError):
+                label_limit(width)
+
+    def test_batch_markers_are_local(self):
+        base = (0,) * 5
+        rows = [(0, 0, 1), (1, 1, 1)]
+        chunks = list(batches(base, 1, rows, limit=7))
+        self.assertEqual([list(index) for _, index in chunks], [[2, 5], [2, 5], [2]])
+        self.assertEqual(b"".join(data for data, _ in chunks), encode(base, 1, rows)[0])
+        self.assertEqual(decode(8 * 2 + 5, chunks[-1][1]), (0, 0, 0, 0, 1))
+        with self.assertRaises(ValueError):
+            list(batches(base, 1, rows, limit=2))
 
     def test_invalid_request(self):
         for rows in [[], [[9, 0, 0]], [[1, 1, 463]], [[1, 1, True]]]:

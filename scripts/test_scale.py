@@ -3,12 +3,12 @@ import unittest
 
 from ollo.forward import forward
 from repair.inverse import branches
-from solver.scale import sizes, workload
+from solver.scale import WIDTHS, sizes, workload
 
 
 class ScaleTests(unittest.TestCase):
     def test_search_sizes_and_impossible_first_row(self):
-        for width, budget in itertools.product((5, 9, 13), (1, 2)):
+        for width, budget in itertools.product(WIDTHS, (1, 2)):
             case = workload(width, budget, 289)
             rows = case["rows"]
             self.assertEqual(len({(x, y) for x, y, _ in rows}), 289)
@@ -26,6 +26,6 @@ class ScaleTests(unittest.TestCase):
             self.assertEqual(label, 462)
 
     def test_out_of_scope(self):
-        for case in ((41, 1, 1), (5, 3, 1), (13, 2, 290), (9, 1, 0)):
+        for case in ((105, 1, 1), (5, 3, 1), (13, 2, 290), (9, 1, 0)):
             with self.assertRaises(ValueError):
                 workload(*case)
