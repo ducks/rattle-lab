@@ -128,3 +128,9 @@ order = 21
 spec = "thousand"
 summary = "Scale cached search to 250 hidden units and verify threshold encoding at 1,001 weights."
 depends_on = ["cached-offsets"]
+
+[[steps]]
+order = 22
+spec = "two-hidden"
+summary = "Test disconnected repair sets and check a two-hidden-layer evaluator."
+depends_on = ["thousand"]

@@ -118,3 +118,8 @@ solver-thousand: solver-compare ## Measure searches through 1,001 weights
 	python3 -m solver.heldout >target/heldout.json
 	python3 -m solver.scale --thousand >target/solver-thousand.json
 	@echo 'Timing samples and work counts in target/solver-thousand.json'
+
+.PHONY: solver-deep
+solver-deep: solver-proof solver-compare ## Replay the 2-2-2-1 single-edit experiment
+	ulimit -c 0 && python3 -m solver.deep >target/deep.json
+	@echo 'Recovery and grid comparisons in target/deep.json'

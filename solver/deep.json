@@ -1,0 +1,175 @@
+{
+  "regression": {
+    "trial": 6,
+    "base": [
+      -1,
+      -1,
+      -3,
+      3,
+      3,
+      -1,
+      1,
+      0,
+      -1,
+      -1,
+      2,
+      2,
+      0,
+      -3,
+      1
+    ],
+    "patch": [
+      -2,
+      -1,
+      -3,
+      3,
+      3,
+      -1,
+      1,
+      0,
+      -1,
+      -1,
+      2,
+      2,
+      0,
+      -3,
+      1
+    ],
+    "rows": [
+      [
+        8,
+        5,
+        -233
+      ],
+      [
+        -1,
+        1,
+        -5
+      ],
+      [
+        7,
+        1,
+        -143
+      ],
+      [
+        5,
+        -6,
+        -5
+      ],
+      [
+        -6,
+        -8,
+        1
+      ],
+      [
+        5,
+        -7,
+        -5
+      ],
+      [
+        0,
+        1,
+        -17
+      ],
+      [
+        6,
+        7,
+        -233
+      ],
+      [
+        8,
+        6,
+        -251
+      ],
+      [
+        -6,
+        0,
+        1
+      ],
+      [
+        -8,
+        0,
+        1
+      ],
+      [
+        8,
+        -7,
+        -17
+      ],
+      [
+        -5,
+        8,
+        -53
+      ],
+      [
+        -8,
+        2,
+        1
+      ],
+      [
+        6,
+        3,
+        -161
+      ],
+      [
+        -2,
+        1,
+        -5
+      ],
+      [
+        3,
+        -2,
+        -17
+      ]
+    ],
+    "witness": [
+      -1,
+      -3,
+      -2,
+      1
+    ]
+  },
+  "seed": 410,
+  "binary_sha256": "a15cc3547b2ebc9444e4634ac306150cf9325cfcdcece13233243ee0906b162c",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "controls": 6,
+  "invalid_rejected": 6,
+  "by_observations": {
+    "1": {
+      "visible": 235,
+      "visible_exact": 77,
+      "visible_grid_match": 78,
+      "visible_base_fits_sample": 99,
+      "visible_skip_if_fit_grid_match": 77,
+      "silent": 65,
+      "silent_exact": 1,
+      "silent_grid_match": 38,
+      "silent_base_fits_sample": 65,
+      "silent_skip_if_fit_grid_match": 65
+    },
+    "17": {
+      "visible": 235,
+      "visible_exact": 211,
+      "visible_grid_match": 220,
+      "visible_base_fits_sample": 9,
+      "visible_skip_if_fit_grid_match": 218,
+      "silent": 65,
+      "silent_exact": 2,
+      "silent_grid_match": 56,
+      "silent_base_fits_sample": 65,
+      "silent_skip_if_fit_grid_match": 65
+    },
+    "289": {
+      "visible": 235,
+      "visible_exact": 224,
+      "visible_grid_match": 235,
+      "visible_base_fits_sample": 0,
+      "visible_skip_if_fit_grid_match": 235,
+      "silent": 65,
+      "silent_exact": 2,
+      "silent_grid_match": 65,
+      "silent_base_fits_sample": 65,
+      "silent_skip_if_fit_grid_match": 65
+    }
+  }
+}

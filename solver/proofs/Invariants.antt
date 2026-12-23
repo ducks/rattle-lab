@@ -1,8 +1,8 @@
 from RattleGenerated.Prelude use ThisTarget
 mod invariants ⦃this_target : ThisTarget⦄ where
 
-from Rattle.solver.crate.given use prepare-given, pairs-given, suffix-given, branch-given, run-given, validate-given, fixed-given
-from Rattle.solver.specs use totals, firstPair, nextIndex, fold, offset, records, bounded
+from Rattle.solver.crate.given use deep_fits-given, prepare-given, pairs-given, suffix-given, branch-given, run-given, validate-given, fixed-given
+from Rattle.solver.specs use fitsDeep, totals, firstPair, nextIndex, fold, offset, records, bounded
 from Prim.Native.Nat use ℕ, ◌<◌, ◌/◌, ◌-◌, ◌≤◌
 from native.List use length, get_or
 from std.Path use ◌≡◌
@@ -51,4 +51,10 @@ abbrev pub prepare {𝓁} : prepare-given {𝓁, _}
 prepare = record {
   loop-n = λ now. (now.n ≤ length now.rows.now / 3) ×
     (now.cache ≡ totals now.w.now now.rows.now now.n);
+}
+
+abbrev pub deep_fits {𝓁} : deep_fits-given {𝓁, _}
+deep_fits = record {
+  loop-n = λ now. (now.n ≤ length now.rows.now / 3) ×
+    (now.ok ≡ fitsDeep now.w.now now.rows.now now.n);
 }

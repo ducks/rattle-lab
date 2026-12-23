@@ -8,7 +8,7 @@ from Rattle.solver.crate.needs use branch-normalize-requires-goal
 from Prim.Native.Nat use ◌/◌
 from native.List use length, set-set, set-get_or
 from Rattle.core.specs.Lemmas.Auto use with_elements
-from Rattle.solver.specs use initial, step, offsetStart, offsetStep, recordsStart, recordsStep, suffixBound, suffixStep, pairBound, pairStep, totalsStart, totalsStep, totalsSize, totalsRead, cacheLaw
+from Rattle.solver.specs use fitsStart, fitsStep, initial, step, offsetStart, offsetStep, recordsStart, recordsStep, suffixBound, suffixStep, pairBound, pairStep, totalsStart, totalsStep, totalsSize, totalsRead, cacheLaw
 
 pub ruleset default_tactic = (set-set, set-get_or, with_elements, initial, step, offsetStart, offsetStep, recordsStart, recordsStep, suffixBound, suffixStep, pairBound, pairStep, totalsStart, totalsStep, totalsSize, totalsRead, cacheLaw)
 

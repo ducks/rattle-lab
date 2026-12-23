@@ -360,3 +360,30 @@ pub totalsRead : (w rows : List ℕ) (n i : ℕ) → i < n →
     full w (get_or rows (3 * i) 0) (get_or rows (3 * i + 1) 0) (length w / 4)
 totalsRead w rows zero i hi = absurd omega
 totalsRead w rows (suc n) i hi = grind (totalsSize w rows n, totalsRead w rows n i, elements)
+
+-- Dense 2-2-2-1. Natural subtraction fuses each hidden ReLU.
+abbrev pub dense : List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+dense w i a b shift = shift + get_or w i 0 * a + get_or w (i + 1) 0 * b +
+  get_or w (i + 2) 0 - (3 * a + 3 * b + 3)
+
+abbrev pub deep : List ℕ → ℕ → ℕ → ℕ
+deep w x y =
+  let h = drive w 0 x y - 128 in
+  let g = drive w 3 x y - 128 in
+  dense w 12 (dense w 6 h g 0) (dense w 9 h g 0) 1857
+
+-- The shared JSON parser stores labels shifted by 38253.
+abbrev pub matchesDeep : List ℕ → List ℕ → ℕ → Bool
+matchesDeep w rows n = eqb (deep w (get_or rows (3 * n) 0) (get_or rows (3 * n + 1) 0) + 36396)
+  (get_or rows (3 * n + 2) 0)
+
+abbrev pub fitsDeep : List ℕ → List ℕ → ℕ → Bool
+fitsDeep w rows zero = true
+fitsDeep w rows (suc n) = fitsDeep w rows n && matchesDeep w rows n
+
+pub fitsStart : (w rows : List ℕ) → fitsDeep w rows 0 ≡ true
+fitsStart w rows = refl
+
+pub fitsStep : (w rows : List ℕ) (n : ℕ) →
+  fitsDeep w rows (n + 1) ≡ (fitsDeep w rows n && matchesDeep w rows n)
+fitsStep w rows n = ap (fitsDeep w rows) (inc n)

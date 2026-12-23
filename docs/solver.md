@@ -26,7 +26,8 @@ The first build can take several minutes and needs Bazel dependencies.
 The last command additionally needs the pinned Ollo commit available
 locally. The build uses a private external module under target/solver-build
 and reuses the large Bazel output cache. Use a trusted clean workspace.
-The build requires eleven separate contract failures. One mutant wraps thresholds
+The build requires eleven shallow contract failures and two additional failures
+for the separate deep command in docs/deep.md. One mutant wraps thresholds
 modulo 65,536. Others return zero from search, read the wrong weight, duplicate a high byte
 in place of a low byte, change the old-value marker and shift the
 intercept by 7 instead of 8. Three others write zero instead of the
@@ -140,7 +141,7 @@ the activation or by three respectively and use a rising linear constraint.
   network matched the oracle at all 289 points. Three impossible problems
   returned no solution. The raw empty stream returned zero. The direct
   driver rejected 24 malformed requests and matched the oracle on a
-  289-row impossible request with 13 weights. All eleven mutants failed
+  289-row impossible request with 13 weights. All thirteen mutants failed
   their respective proof obligations. Filtered command output and
   identities are in solver/model.log and solver/binary.log.
 

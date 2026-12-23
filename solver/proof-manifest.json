@@ -72,6 +72,78 @@
       "limitations": [
         "Finite differential evidence only. Trusted local inputs. Invalid requests may trap."
       ]
+    },
+    {
+      "source_behavior": "Evaluate a 2-2-2-1 signed ReLU network and check one-edit repairs against supplied rows.",
+      "source_evidence": "deep.py and ../scripts/test_deep.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "See ../docs/deep.md for domain, shifted arithmetic, native extensions and toolchain trust."
+      ],
+      "checker_result": "passed",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "deep.json records 900 signed oracle comparisons plus six controls and six invalid requests.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/deep.md, Deep.antt, ../scripts/test_deep.py and binary.log",
+      "id": "deep.model",
+      "scope": "model",
+      "formal_specification": "specs/Lib.antt deep and fitsDeep, Deep.antt deepLabel",
+      "implementation": "specs/Lib.antt",
+      "proof": "Deep.antt deepRange, deepSound, deepComplete, valleyLeft, valleyGap and valleyRight. model.py regression checks.",
+      "checker_command": "make solver-proof",
+      "checker_log": "model.log",
+      "limitations": [
+        "Model over shifted naturals. No off-sample guarantee."
+      ]
+    },
+    {
+      "source_behavior": "Evaluate a 2-2-2-1 signed ReLU network and check one-edit repairs against supplied rows.",
+      "source_evidence": "deep.py and ../scripts/test_deep.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "See ../docs/deep.md for domain, shifted arithmetic, native extensions and toolchain trust."
+      ],
+      "checker_result": "passed",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "deep.json records 900 signed oracle comparisons plus six controls and six invalid requests.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/deep.md, Deep.antt, ../scripts/test_deep.py and binary.log",
+      "id": "deep.evaluator",
+      "scope": "implementation",
+      "formal_specification": "specs/Lib.antt dense, deep and fitsDeep",
+      "implementation": "src/main.rt dense, deep and deep_fits",
+      "proof": "Rattle contracts and proofs/Invariants.antt deep_fits with two mutation controls.",
+      "checker_command": "make solver-suite",
+      "checker_log": "binary.log",
+      "limitations": [
+        "Total evaluator, partial correctness of candidate checks. No proof of search order or compiled code."
+      ]
+    },
+    {
+      "source_behavior": "Evaluate a 2-2-2-1 signed ReLU network and check one-edit repairs against supplied rows.",
+      "source_evidence": "deep.py and ../scripts/test_deep.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "See ../docs/deep.md for domain, shifted arithmetic, native extensions and toolchain trust."
+      ],
+      "checker_result": "passed",
+      "status": "tested",
+      "parity": "passed",
+      "parity_evidence": "deep.json records 900 signed oracle comparisons plus six controls and six invalid requests.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/deep.md, Deep.antt, ../scripts/test_deep.py and binary.log",
+      "id": "deep.search",
+      "scope": "implementation",
+      "formal_specification": "First legal nonidentity edit in index and signed value order matching all supplied rows.",
+      "implementation": "src/main.rt deep_answer",
+      "proof": "Differential tests only.",
+      "checker_command": "make solver-deep",
+      "checker_log": "deep.json",
+      "limitations": [
+        "One required edit. No verified search, parsing or I/O."
+      ]
     }
   ]
 }

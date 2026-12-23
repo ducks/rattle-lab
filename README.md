@@ -174,3 +174,13 @@ On one synthetic network, 17 supplied labels led to recovery of both
 damaged weights. Independent replay found 177 errors before repair and
 zero afterward on the other 272 inputs. The proof covers supplied rows.
 See docs/solver.md for the full-search costs and the 16-bit overflow control.
+
+### Two hidden layers
+
+Run make solver-deep for an independent 15-weight, one-edit experiment.
+AnTT checks why the shallow interval search fails on this shape. Rattle
+checks the evaluator and candidate test. The outer search matched the
+signed oracle on 900 trials across 300 synthetic networks. With 17 labels
+it recovered grid behavior in 220 of 235 visible faults, but forcing an
+edit also broke 9 of 65 already equivalent networks. See docs/deep.md
+for the checked counterexample, protocol and paired policy comparison.

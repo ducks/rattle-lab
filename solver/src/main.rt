@@ -119,6 +119,7 @@ fn drive(w: &[u32], i: usize, x: u32, y: u32) -> u32
     requires { x ≤ 16 }
     requires { y ≤ 16 }
     ensures { result ≡ specs.drive w.now i x y }
+    ensures { result ≤ 371 }
 {
     let a = w[i];
     let b = w[i + 1];
@@ -474,7 +475,83 @@ fn number(s: &[u8], i: &mut usize, limit: u32) -> u32 {
 }
 
 #[unconfined]
-fn repair(s: &[u8]) {
+fn deep_answer(w: &mut [u32], rows: &[u32]) {
+    let mut j: usize = 0;
+    while j < 15 {
+        assert!(j < w.len());
+        let old = w[j];
+        let mut candidate = 0u32;
+        while candidate <= 6 {
+            if candidate != old {
+                assert!(j < w.len());
+                w[j] = candidate;
+                validate(w);
+                assert!(w.len() == 15);
+                if deep_fits(w, rows) {
+                    println!("{{\"index\":{},\"shifted\":{}}}", j, candidate);
+                    return;
+                }
+            }
+            candidate = candidate + 1;
+        }
+        assert!(j < w.len());
+        w[j] = old;
+        j = j + 1;
+    }
+    println!("null");
+}
+
+#[unconfined]
+fn deep_fits(w: &[u32], rows: &[u32]) -> bool
+    requires { specs.bounded w.now }
+    requires { length w.now ≡ 15 }
+    ensures { result ≡ specs.fitsDeep w.now rows.now (length rows.now / 3) }
+{
+    let mut n: usize = 0;
+    let mut ok = true;
+    while n < rows.len()/3 {
+        assert!(n < 289);
+        let r = 3*n;
+        assert!(rows[r] <= 16 && rows[r+1] <= 16);
+        let found = deep(w, rows[r], rows[r+1]) + 36396;
+        ok = ok && found == rows[r+2];
+        n = n + 1;
+    }
+    ok
+}
+
+#[total]
+fn dense(w: &[u32], i: usize, a: u32, b: u32, shift: u32) -> u32
+    requires { specs.bounded w.now }
+    requires { i + 2 < length w.now }
+    requires { a ≤ 4096 }
+    requires { b ≤ 4096 }
+    requires { shift ≤ 1857 }
+    ensures { result ≡ specs.dense w.now i a b shift }
+    ensures { result ≤ shift + 6 * a + 6 * b + 6 }
+    ensures { result ≤ 65535 }
+{
+    sub(shift + w[i]*a + w[i+1]*b + w[i+2], 3*a + 3*b + 3)
+}
+
+#[total]
+fn deep(w: &[u32], x: u32, y: u32) -> u32
+    requires { specs.bounded w.now }
+    requires { length w.now ≡ 15 }
+    requires { x ≤ 16 }
+    requires { y ≤ 16 }
+    ensures { result ≡ specs.deep w.now x y }
+    ensures { result ≤ 65535 }
+{
+    let h = sub(drive(w, 0, x, y), 128);
+    let g = sub(drive(w, 3, x, y), 128);
+    let a = dense(w, 6, h, g, 0);
+    let b = dense(w, 9, h, g, 0);
+    dense(w, 12, a, b, 1857)
+}
+
+#[unconfined]
+fn repair(s: &[u8], layered: bool) {
     let mut i = 0;
     let mut w = Vec::with_capacity(1001);
     let mut rows = Vec::with_capacity(867);
@@ -527,28 +604,31 @@ fn repair(s: &[u8]) {
     expect(s, &mut i, b"}");
     let _ = peek(s, &mut i);
     assert!(i == s.len() && rows.len() > 0 && budget >= 3);
-    assert!(w.len() >= 5 && w.len() <= 1001 && w.len()%4 == 1);
+    if !layered { assert!(w.len() >= 5 && w.len() <= 1001 && w.len()%4 == 1); }
     // Retain the original three-unit label envelope for small requests.
     let units = w.len()/4;
-    let cap = if units <= 3 { 462 } else { 153*(units as u32) + 3 };
+    if layered { assert!(w.len() == 15 && budget == 3); }
+    let cap = if layered { 1857 } else if units <= 3 { 462 } else { 153*(units as u32) + 3 };
     let mut r: usize = 2;
     while r < rows.len() {
         assert!(distance(rows[r], 38253) <= cap);
         r = r + 3;
     }
-    answer(&w, &rows, budget == 4);
+    if layered { deep_answer(&mut w, &rows); }
+    else { answer(&w, &rows, budget == 4); }
 }
 
 #[unconfined]
 fn main() {
     let arg = std::env::args().nth(1).unwrap();
     let direct = std::env::args().nth(2).is_some();
-    assert!(!direct || arg.as_bytes() == b"repair");
+    let layered = direct && arg.as_bytes() == b"deep";
+    assert!(!direct || layered || arg.as_bytes() == b"repair");
     assert!(std::env::args().nth(3).is_none());
     let path = if direct { std::env::args().nth(2).unwrap() } else { arg };
     let mut input = Vec::with_capacity(1024);
     File::open(&path).unwrap().read_to_end(&mut input).unwrap();
-    if direct { repair(&input); }
+    if direct { repair(&input, layered); }
     else {
         assert!(input.len() % 5 == 0 && input.len() <= 5000000);
         println!("{}", run(&input));
