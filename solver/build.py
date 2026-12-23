@@ -49,12 +49,19 @@ def build(work):
             ("suffix", "w[j] = k;", "w[j] = 0;"),
             ("trial", "w[i] = old;", "w[i] = v;"),
             ("search", "if !two { return false; }", "if two { return false; }"),
+            (
+                "prepare",
+                "cache.push(fixed(w, w.len(), x, y))",
+                "cache.push(fixed(w, w.len(), x, x))",
+            ),
+            ("normalize", "sub(total + 3*a, d*a)", "sub(total + 2*a, d*a)"),
             ("intercept", "sub(h + 8*old, f*old)", "sub(h + 7*old, f*old)"),
         ]:
             if source.count(original) != 1:
                 raise ValueError(f"missing unique mutation site for {function}")
             spec = {
                 "record": "emit",
+                "normalize": "writeRow",
                 "branch": "run",
                 "suffix": "edited",
                 "trial": "pairAt",
@@ -89,7 +96,11 @@ def build(work):
                 (
                     line.strip()
                     for line in log.splitlines()
-                    if "goal returns" in line and f"specs.{spec} " in line
+                    if (
+                        "goal loop-n-preserved" in line and "prepare.loop-n" in line
+                        if function == "prepare"
+                        else "goal returns" in line and f"specs.{spec} " in line
+                    )
                 ),
                 None,
             )

@@ -26,12 +26,13 @@ The first build can take several minutes and needs Bazel dependencies.
 The last command additionally needs the pinned Ollo commit available
 locally. The build uses a private external module under target/solver-build
 and reuses the large Bazel output cache. Use a trusted clean workspace.
-The build requires eight separate contract failures. The mutants
+The build requires ten separate contract failures. The mutants
 return zero from search, read the wrong weight, duplicate a high byte
 in place of a low byte, change the old-value marker and shift the
 intercept by 7 instead of 8. Three others write zero instead of the
 replacement, fail to restore a rejected edit and reverse the two-edit
-budget check. Each diagnostic must identify the affected
+budget check. The cache controls duplicate the x coordinate in place
+of y and remove the wrong signed contribution. Each diagnostic must identify the affected
 function and contract. The harness restores the copied source and
 requires a successful proof-enabled build before comparisons.
 
@@ -126,7 +127,7 @@ the activation or by three respectively and use a rising linear constraint.
   network matched the oracle at all 289 points. Three impossible problems
   returned no solution. The raw empty stream returned zero. The direct
   driver rejected 22 malformed requests and matched the oracle on a
-  289-row impossible request with 13 weights. All eight mutants failed
+  289-row impossible request with 13 weights. All ten mutants failed
   their respective return contracts. Filtered command output and
   identities are in solver/model.log and solver/binary.log.
 
@@ -161,9 +162,10 @@ also inputs to the AnTT replay. The weight slice contains 4U + 1 shifted weights
 for U in 1..25. Each complete observation occupies three entries in the
 row slice. The input reader bounds these to 289 triples.
 
-1. validate checks the shifted weights. drive reads three consecutive
-   coefficients. The invariant of fixed relates its accumulator after n
-   units to offset, omitting the unit that contains the free coordinate.
+1. validate checks the shifted weights once per suffix. prepare calls
+   fixed with the slice length as its index, so every unit contributes.
+   Its invariant relates each cache prefix to totals. drive reads the
+   three consecutive input coefficients for the selected unit.
 2. normalize appends exactly writeRow for the selected coordinate and
    observation. For an impossible sign the encoder keeps the slope and
    writes two zero bounds. This empty interval matches the Python encoder.
@@ -181,6 +183,29 @@ row slice. The input reader bounds these to 289 triples.
    stream. decodedBranch, hasReplacement and noReplacement establish
    that a returned 0..6 is a legal changed weight fitting all observations,
    and that 7 means no legal value fits this branch.
+
+## Reusing unchanged contributions
+
+A suffix search fixes the weights and tries each remaining coordinate in
+order. Its local cache holds one shifted full output per observation,
+at most 289 × 4 = 1,156 bytes of values. Every earlier edit starts a
+new suffix with a fresh cache. The suffix invariant holds the weights
+constant until a successful write returns. Rejected trials restore the
+old prefix. No signature or probabilistic cache key is involved.
+
+For a hidden unit with activation a and shifted output multiplier d,
+the solver recovers its background as total + 3a − da. For a free output
+bias it subtracts the shifted bias instead. In solver/specs/Lib.antt,
+cacheLaw specializes balance to setting a weight to its current value.
+It proves both identities before subtraction, which rules out a spurious
+equality due to clipping at zero. The shared balance and credit lemmas
+now compile with the executable specification and replay in the model.
+
+totalsSize and totalsRead connect a cache index to the input triple at
+the same position. The explicit branch-normalize-requires proof checks
+this lookup at the call site. normalize still promises exactly writeRow,
+including the original offset definition. The observable search contract,
+record layout and arithmetic bounds are unchanged.
 
 ## Ordered search and patch application
 
@@ -206,7 +231,7 @@ Search.antt checks the following claims for legal shifted inputs.
 - singleWrite and pairWrite identify the exact list updates and distinct
   indices. The definition of feasible requires the free value to change.
   unchanged shows that a miss returns the original list.
-- balance accounts for the skipped unit through every prefix of the
+- The shared balance lemma accounts for the skipped unit through every prefix of the
   network evaluation. writtenOutput equates evaluation of the actual
   updated list with direct substitution. searchFits then gives equality
   on every supplied row. Unobserved inputs may still differ.
@@ -240,51 +265,63 @@ disabled rejected all 22 bad inputs. A timeout never counts as rejection.
 
 ## Scaling experiment
 
-Run make solver-scale with BOOTSTRAPPED_ROOT configured. The Make target
-builds and checks the solver, then writes target/solver-scale.json.
-The recorded solver/scale.json includes raw nanoseconds, seed, binary
-digest and analytical work counts. scripts/test_scale.py independently
-enumerates the candidate sets and checks the first row is impossible.
+Run make solver-scale in the compiler environment for the original 30
+full misses. With a trusted baseline executable from 86c726b, run
+make solver-scale BASELINE=/absolute/path/to/solver to include both
+binaries and two successful repairs. To build the baseline from scratch,
+use a separate local checkout of that commit and make solver-compare
+with the same BOOTSTRAPPED_ROOT. The executable in that checkout is
+target/solver-build/bazel-bin/solver/solver. Keep the two build trees
+separate. After building both, the timing step alone is reproducible with
 
-All weights start at zero. Even two edits give output magnitude at most
-72 on the grid. The required output is 462 everywhere, forcing a full
-search. Each branch intersects all supplied constraints. With N weights,
-the two-edit budget permits 6N + 36 × N(N−1)/2 distinct candidate patches.
-The solver processes N + 6 × N(N−1)/2 branches because it solves the final
-weight symbolically. These are calculated counts, not instrumented timings.
+```sh
+python3 -B -m solver.scale --baseline /absolute/path/to/solver >target/solver-scale.json
+```
 
-Median milliseconds for seven launches per case in shuffled order follow.
+solver/scale.json records the two binary digests, seed, raw samples,
+peak RSS and work counts. The harness shuffles requests and binary order,
+checks every output and records seven wall times per case per binary.
+The table shows medians in milliseconds for 289 observations. Speedup
+is baseline median divided by cached median. The JSON also covers one
+and 17 observations.
 
-| Weights | Budget | Branches | 1 row | 17 rows | 289 rows |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 5 | 1 | 5 | 0.317 | 0.326 | 0.384 |
-| 5 | 2 | 65 | 0.330 | 0.386 | 0.858 |
-| 9 | 1 | 9 | 0.338 | 0.335 | 0.429 |
-| 9 | 2 | 225 | 0.340 | 0.488 | 2.461 |
-| 13 | 1 | 13 | 0.360 | 0.330 | 0.488 |
-| 13 | 2 | 481 | 0.383 | 0.738 | 5.476 |
-| 41 | 1 | 41 | 0.331 | 0.370 | 1.121 |
-| 41 | 2 | 4961 | 0.959 | 6.188 | 95.457 |
-| 101 | 1 | 101 | 0.340 | 0.550 | 4.058 |
-| 101 | 2 | 30401 | 7.296 | 71.208 | 1118.816 |
+| Weights | Budget | Outcome | Baseline ms | Cached ms | Speedup |
+| ---: | ---: | --- | ---: | ---: | ---: |
+| 5 | 1 | miss | 0.379 | 0.377 | 1.00× |
+| 5 | 2 | miss | 0.856 | 0.840 | 1.02× |
+| 9 | 1 | miss | 0.415 | 0.412 | 1.01× |
+| 9 | 2 | miss | 2.476 | 2.124 | 1.17× |
+| 13 | 1 | miss | 0.486 | 0.441 | 1.10× |
+| 13 | 2 | miss | 5.532 | 4.167 | 1.33× |
+| 41 | 1 | miss | 1.106 | 0.667 | 1.66× |
+| 41 | 2 | miss | 93.484 | 40.493 | 2.31× |
+| 101 | 1 | miss | 3.994 | 1.155 | 3.46× |
+| 101 | 2 | miss | 1124.216 | 250.220 | 4.49× |
+| 101 | 2 | first | 0.443 | 0.429 | 1.03× |
+| 101 | 2 | last | 1130.074 | 261.750 | 4.32× |
 
-Times include process launch, input reading and output capture. Startup
-cost can obscure small differences. A separate GNU time probe reported
-384 KiB peak RSS in every configuration. That measurement cannot resolve
-smaller changes in memory use. The proof covers all supported shapes
-together. A fresh time -p python3 -B -m solver.model took 8.92 seconds
-including core replay. This excludes Rattle compilation. Neither step
-runs on each repair.
+For a miss, the zero base can reach magnitude at most 72 even with two
+edits. Every requested label is 462. scripts/test_scale.py independently
+enumerates these edits and checks the first row is impossible. The first
+hit requests zero everywhere, so the first legal change to an input
+weight works. The last hit requires both the final multiplier and bias
+to reach 3, forcing the final allowed pair and value at (8,8).
 
-The table uses a separate run after the compiler finished. A preliminary
-run during other work was noisy, with a median of 2.50 seconds for the
-largest miss. For 101 weights the two-edit search covers 182,406 candidate
-patches in 30,401 branches. Evaluating all 289 observations requires
-8,785,889 row constraints. Each recalculates the unaffected units, so
-work for a full two-edit miss grows cubically in width at fixed row count.
-The next optimization to test is caching unchanged contributions per row.
-These measurements do not predict time to a successful repair, or behavior
-beyond 25 units. Wider networks require revisiting the shift and wire bounds.
+With N weights a full two-edit miss covers 6N + 36 × N(N−1)/2 patches
+in N + 6 × N(N−1)/2 branches. With 101 weights that is 182,406 patches
+and 30,401 branches. Earlier code recomputed the whole background for
+each row of each branch. The cache evaluates the full network once per
+row in each of 1 + 6(N−1) suffixes. A branch then reevaluates at most
+one unit per row. At fixed row count, full two-edit work therefore grows
+quadratically in width under this cost model. These are analytical counts.
+
+Measurements include process startup, reading and output capture. They
+exclude compilation and proof replay. Small cases vary around launch
+cost. The five-weight two-edit miss with one row took 0.334 ms cached
+versus 0.323 ms before. A separate GNU time probe reported 384 KiB peak
+RSS for both binaries on every case. This does not resolve small changes
+in memory use. The results describe this host and the supported widths.
+They do not establish performance or correctness beyond 25 units.
 
 ## Remaining trust boundary
 

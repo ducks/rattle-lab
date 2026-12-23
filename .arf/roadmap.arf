@@ -116,3 +116,9 @@ order = 19
 spec = "wide-search"
 summary = "Extend the proof to 25 hidden units, validate 41 then 101 weights, and measure full misses."
 depends_on = ["outer-search"]
+
+[[steps]]
+order = 20
+spec = "cached-offsets"
+summary = "Reuse one full evaluation per observation and prefix. Prove identical offsets and benchmark against 86c726b."
+depends_on = ["wide-search"]

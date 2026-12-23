@@ -233,42 +233,68 @@ fn signed_band(buf: &mut Vec<u8>, h: u32, old: u32, f: u32, d: u32, e: u32, z: u
     band(buf, f >= 8, m*slope, m*origin, 128*m, distance(z, e));
 }
 
+// One shifted output per row for this exact prefix. The suffix loop
+// never changes w until it has found a replacement and is returning.
 #[unconfined]
-fn normalize(buf: &mut Vec<u8>, w: &[u32], j: usize, x: u32, y: u32, z: u32)
+fn prepare(w: &[u32], rows: &[u32]) -> Vec<u32>
     requires { specs.bounded w.now }
+    ensures { result ≡ specs.totals w.now rows.now (length rows.now / 3) }
+{
+    assert!(rows.len() <= 867 && rows.len()%3 == 0);
+    let mut cache = Vec::with_capacity(rows.len()/3);
+    let mut n: usize = 0;
+    while n < rows.len()/3 {
+        let r = 3*n;
+        let x = rows[r];
+        let y = rows[r+1];
+        assert!(x <= 16 && y <= 16);
+        cache.push(fixed(w, w.len(), x, y));
+        n = n + 1;
+    }
+    cache
+}
+
+#[unconfined]
+fn normalize(buf: &mut Vec<u8>, w: &[u32], j: usize, x: u32, y: u32, z: u32, total: u32)
+    requires { specs.bounded w.now }
+    requires { total ≡ specs.offset w.now (length w.now) x y (length w.now / 4) }
     ensures { buf.new ≡ specs.writeRow buf.old w.now j x y z }
 {
-    assert!(x <= 16 && y <= 16 && z <= 7656);
-    assert!(j < w.len() && w.len() <= 101);
-    let e = fixed(w, j, x, y);
+    assert!(x <= 16 && y <= 16 && z <= 7656 && total <= 7656);
+    assert!(j < w.len() && w.len() <= 101 && w.len()%4 == 1);
     if j + 1 == w.len() {
-        straight(buf, 1, e, z);
+        straight(buf, 1, sub(total, w[j]), z);
         return;
     }
     let i = 4*(j/4);
     assert!(i+3 < w.len());
     let h = drive(w, i, x, y);
+    let a = sub(h, 128);
+    let d = w[i+3];
+    assert!(a <= 51 && d <= 6);
+    // Remove the signed multiplier (d - 3) without unsigned underflow.
+    let e = sub(total + 3*a, d*a);
     if j % 4 == 3 {
-        let a = sub(h, 128);
-        assert!(a <= 51 && e >= 3*a);
+        assert!(e >= 3*a);
         straight(buf, a, e - 3*a, z);
         return;
     }
     let f = if j%4 == 0 { x } else if j%4 == 1 { y } else { 9 };
-    signed_band(buf, h, w[j], f, w[i+3], e, z);
+    signed_band(buf, h, w[j], f, d, e, z);
 }
 
 #[unconfined]
-fn branch(w: &[u32], rows: &[u32], j: usize) -> usize
+fn branch(w: &[u32], rows: &[u32], cache: &[u32], j: usize) -> usize
+    requires { specs.bounded w.now }
+    requires { cache.now ≡ specs.totals w.now rows.now (length rows.now / 3) }
     ensures { result ≡ specs.run (specs.stream w.now rows.now j) }
 {
-    validate(w);
     assert!(rows.len() <= 867 && rows.len()%3 == 0);
     let mut buf = Vec::with_capacity(1450);
     let mut n: usize = 0;
     while n < rows.len()/3 {
         let r = 3*n;
-        normalize(&mut buf, w, j, rows[r], rows[r+1], rows[r+2]);
+        normalize(&mut buf, w, j, rows[r], rows[r+1], rows[r+2], cache[n]);
         n = n + 1;
     }
     assert!(j < w.len());
@@ -278,10 +304,12 @@ fn branch(w: &[u32], rows: &[u32], j: usize) -> usize
 }
 
 #[unconfined]
-fn attempt(w: &[u32], rows: &[u32], j: usize) -> u32
+fn attempt(w: &[u32], rows: &[u32], cache: &[u32], j: usize) -> u32
+    requires { specs.bounded w.now }
+    requires { cache.now ≡ specs.totals w.now rows.now (length rows.now / 3) }
     ensures { result ≡ specs.unpackCode (specs.run (specs.stream w.now rows.now j)) }
 {
-    let code = branch(w, rows, j);
+    let code = branch(w, rows, cache, j);
     assert!(j < w.len());
     let old = w[j];
     if code == 0 { return 7; }
@@ -296,9 +324,11 @@ fn suffix(w: &mut [u32], rows: &[u32], start: usize) -> bool
     ensures { w.new ≡ specs.edited w.old rows.now start }
 {
     assert!(start <= w.len());
+    validate(w);
+    let cache = prepare(w, rows);
     let mut j = start;
     while j < w.len() {
-        let k = attempt(w, rows, j);
+        let k = attempt(w, rows, &cache, j);
         if k < 7 {
             w[j] = k;
             return true;

@@ -1,5 +1,5 @@
 {
-  "binary_sha256": "bc69e295b7a7cf3dd0fb5ab62ec6be272d88647ceaa69cd32715d5fded0be6db",
+  "binary_sha256": "4e8f7f3edb7971933adc8a0ca14c2c1254d067b7635531af3f23de3612e4eb2f",
   "repeats": 7,
   "seed": 410,
   "cases": [
@@ -7,541 +7,990 @@
       "weights": 5,
       "edits": 1,
       "rows": 1,
+      "scenario": "miss",
       "branches": 5,
       "candidate_patches": 30,
-      "median_us": 317.494,
+      "median_us": 325.0,
       "peak_rss_kib": 384,
       "wall_ns": [
-        340553,
-        292412,
-        346426,
-        324278,
-        295646,
-        317494,
-        295574
-      ]
+        331379,
+        325000,
+        289816,
+        316241,
+        342018,
+        378332,
+        322759
+      ],
+      "baseline_median_us": 326.685,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        328476,
+        318942,
+        293703,
+        326685,
+        319683,
+        344934,
+        331450
+      ],
+      "speedup": 1.005
     },
     {
       "weights": 5,
       "edits": 1,
       "rows": 17,
+      "scenario": "miss",
       "branches": 5,
       "candidate_patches": 30,
-      "median_us": 326.192,
+      "median_us": 316.818,
       "peak_rss_kib": 384,
       "wall_ns": [
-        333772,
-        386234,
-        334219,
-        326192,
-        322505,
-        325282,
-        310474
-      ]
+        365344,
+        357455,
+        316818,
+        305463,
+        296816,
+        340847,
+        313394
+      ],
+      "baseline_median_us": 327.216,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        300038,
+        410059,
+        335464,
+        327216,
+        297529,
+        348229,
+        315299
+      ],
+      "speedup": 1.033
     },
     {
       "weights": 5,
       "edits": 1,
       "rows": 289,
+      "scenario": "miss",
       "branches": 5,
       "candidate_patches": 30,
-      "median_us": 383.602,
+      "median_us": 376.645,
       "peak_rss_kib": 384,
       "wall_ns": [
-        361866,
-        388563,
-        383602,
-        379996,
-        375016,
-        426912,
-        403417
-      ]
+        376645,
+        365784,
+        385135,
+        354743,
+        382906,
+        353957,
+        388913
+      ],
+      "baseline_median_us": 378.561,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        354135,
+        386535,
+        381158,
+        366984,
+        378561,
+        390256,
+        364457
+      ],
+      "speedup": 1.005
     },
     {
       "weights": 5,
       "edits": 2,
       "rows": 1,
+      "scenario": "miss",
       "branches": 65,
       "candidate_patches": 390,
-      "median_us": 329.826,
+      "median_us": 333.711,
       "peak_rss_kib": 384,
       "wall_ns": [
-        407937,
-        351096,
-        356507,
-        309001,
-        329826,
-        326204,
-        320911
-      ]
+        310083,
+        410418,
+        434667,
+        326259,
+        288966,
+        407967,
+        333711
+      ],
+      "baseline_median_us": 322.757,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        297945,
+        358641,
+        404030,
+        343887,
+        278183,
+        322757,
+        302204
+      ],
+      "speedup": 0.967
     },
     {
       "weights": 5,
       "edits": 2,
       "rows": 17,
+      "scenario": "miss",
       "branches": 65,
       "candidate_patches": 390,
-      "median_us": 385.809,
+      "median_us": 358.54,
       "peak_rss_kib": 384,
       "wall_ns": [
-        385809,
-        346619,
-        436533,
-        329400,
-        432633,
-        388315,
-        354659
-      ]
+        350530,
+        429013,
+        407481,
+        363271,
+        356965,
+        358540,
+        328101
+      ],
+      "baseline_median_us": 352.808,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        391279,
+        417017,
+        424964,
+        335889,
+        329230,
+        331100,
+        352808
+      ],
+      "speedup": 0.984
     },
     {
       "weights": 5,
       "edits": 2,
       "rows": 289,
+      "scenario": "miss",
       "branches": 65,
       "candidate_patches": 390,
-      "median_us": 857.715,
+      "median_us": 840.283,
       "peak_rss_kib": 384,
       "wall_ns": [
-        907953,
-        861584,
-        819894,
-        857715,
-        911514,
-        820048,
-        857574
-      ]
+        824682,
+        839304,
+        846874,
+        863069,
+        840283,
+        841216,
+        817424
+      ],
+      "baseline_median_us": 856.289,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        824497,
+        870170,
+        848251,
+        856289,
+        936884,
+        846887,
+        961834
+      ],
+      "speedup": 1.019
     },
     {
       "weights": 9,
       "edits": 1,
       "rows": 1,
+      "scenario": "miss",
       "branches": 9,
       "candidate_patches": 54,
-      "median_us": 337.704,
+      "median_us": 305.372,
       "peak_rss_kib": 384,
       "wall_ns": [
-        380162,
-        367288,
-        300023,
-        318800,
-        340911,
-        337704,
-        306705
-      ]
+        288384,
+        299075,
+        301494,
+        340046,
+        405015,
+        305372,
+        316747
+      ],
+      "baseline_median_us": 316.257,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        316257,
+        317904,
+        312693,
+        330700,
+        356339,
+        315371,
+        296550
+      ],
+      "speedup": 1.036
     },
     {
       "weights": 9,
       "edits": 1,
       "rows": 17,
+      "scenario": "miss",
       "branches": 9,
       "candidate_patches": 54,
-      "median_us": 335.197,
+      "median_us": 333.118,
       "peak_rss_kib": 384,
       "wall_ns": [
-        336830,
-        348225,
-        359994,
-        335197,
-        297586,
-        326618,
-        263527
-      ]
+        333118,
+        304341,
+        318855,
+        368756,
+        361669,
+        316396,
+        342254
+      ],
+      "baseline_median_us": 338.413,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        338413,
+        299580,
+        318856,
+        400810,
+        406394,
+        311413,
+        411700
+      ],
+      "speedup": 1.016
     },
     {
       "weights": 9,
       "edits": 1,
       "rows": 289,
+      "scenario": "miss",
       "branches": 9,
       "candidate_patches": 54,
-      "median_us": 428.874,
+      "median_us": 411.635,
       "peak_rss_kib": 384,
       "wall_ns": [
-        499939,
-        416756,
-        518175,
-        459436,
-        404523,
-        398471,
-        428874
-      ]
+        385294,
+        417477,
+        401171,
+        431224,
+        412391,
+        411635,
+        409457
+      ],
+      "baseline_median_us": 415.297,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        421088,
+        431594,
+        415297,
+        432242,
+        403117,
+        401060,
+        396004
+      ],
+      "speedup": 1.009
     },
     {
       "weights": 9,
       "edits": 2,
       "rows": 1,
+      "scenario": "miss",
       "branches": 225,
       "candidate_patches": 1350,
-      "median_us": 340.177,
+      "median_us": 340.544,
       "peak_rss_kib": 384,
       "wall_ns": [
-        352236,
-        305798,
-        342926,
-        340016,
-        332089,
-        340177,
-        413482
-      ]
+        330385,
+        371866,
+        343735,
+        332194,
+        338199,
+        390014,
+        340544
+      ],
+      "baseline_median_us": 343.719,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        343719,
+        325739,
+        306438,
+        308970,
+        353188,
+        394564,
+        345719
+      ],
+      "speedup": 1.009
     },
     {
       "weights": 9,
       "edits": 2,
       "rows": 17,
+      "scenario": "miss",
       "branches": 225,
       "candidate_patches": 1350,
-      "median_us": 488.292,
+      "median_us": 440.326,
       "peak_rss_kib": 384,
       "wall_ns": [
-        506386,
-        488292,
-        509286,
-        425849,
-        543036,
-        456733,
-        466307
-      ]
+        531321,
+        411362,
+        413207,
+        514397,
+        439564,
+        444252,
+        440326
+      ],
+      "baseline_median_us": 460.436,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        511263,
+        450271,
+        430574,
+        475205,
+        461347,
+        451225,
+        460436
+      ],
+      "speedup": 1.046
     },
     {
       "weights": 9,
       "edits": 2,
       "rows": 289,
+      "scenario": "miss",
       "branches": 225,
       "candidate_patches": 1350,
-      "median_us": 2460.773,
+      "median_us": 2123.608,
       "peak_rss_kib": 384,
       "wall_ns": [
-        2737139,
-        2461927,
-        2449593,
-        2442612,
-        2481323,
-        2432852,
-        2460773
-      ]
+        2123608,
+        2185449,
+        2306317,
+        2098341,
+        2199975,
+        2103050,
+        2082380
+      ],
+      "baseline_median_us": 2476.43,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        2499964,
+        2649423,
+        2536063,
+        2463796,
+        2463316,
+        2476430,
+        2451721
+      ],
+      "speedup": 1.166
     },
     {
       "weights": 13,
       "edits": 1,
       "rows": 1,
+      "scenario": "miss",
       "branches": 13,
       "candidate_patches": 78,
-      "median_us": 360.249,
+      "median_us": 344.835,
       "peak_rss_kib": 384,
       "wall_ns": [
-        371109,
-        364106,
-        339738,
-        396154,
-        360249,
-        334105,
-        311521
-      ]
+        292019,
+        368168,
+        330778,
+        335296,
+        365729,
+        344835,
+        357649
+      ],
+      "baseline_median_us": 332.213,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        312559,
+        332822,
+        330546,
+        332213,
+        389410,
+        315334,
+        393950
+      ],
+      "speedup": 0.963
     },
     {
       "weights": 13,
       "edits": 1,
       "rows": 17,
+      "scenario": "miss",
       "branches": 13,
       "candidate_patches": 78,
-      "median_us": 330.249,
+      "median_us": 327.626,
       "peak_rss_kib": 384,
       "wall_ns": [
-        413549,
-        310822,
-        365481,
-        348182,
-        306814,
-        320226,
-        330249
-      ]
+        310037,
+        339674,
+        357637,
+        327626,
+        317445,
+        300957,
+        350739
+      ],
+      "baseline_median_us": 330.284,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        338899,
+        305185,
+        332262,
+        393324,
+        330211,
+        316853,
+        330284
+      ],
+      "speedup": 1.008
     },
     {
       "weights": 13,
       "edits": 1,
       "rows": 289,
+      "scenario": "miss",
       "branches": 13,
       "candidate_patches": 78,
-      "median_us": 488.173,
+      "median_us": 440.774,
       "peak_rss_kib": 384,
       "wall_ns": [
-        488173,
-        558055,
-        504480,
-        475799,
-        498933,
-        463280,
-        447859
-      ]
+        440356,
+        439934,
+        476039,
+        440774,
+        445163,
+        469262,
+        439308
+      ],
+      "baseline_median_us": 485.984,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        485984,
+        483364,
+        490750,
+        487748,
+        480667,
+        556121,
+        459759
+      ],
+      "speedup": 1.103
     },
     {
       "weights": 13,
       "edits": 2,
       "rows": 1,
+      "scenario": "miss",
       "branches": 481,
       "candidate_patches": 2886,
-      "median_us": 382.778,
+      "median_us": 400.736,
       "peak_rss_kib": 384,
       "wall_ns": [
-        440603,
-        382778,
-        400150,
-        433323,
-        349396,
-        378038,
-        351878
-      ]
+        426566,
+        356069,
+        325693,
+        400736,
+        356884,
+        435389,
+        417850
+      ],
+      "baseline_median_us": 386.5,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        386500,
+        334932,
+        377961,
+        434247,
+        372227,
+        404393,
+        387100
+      ],
+      "speedup": 0.964
     },
     {
       "weights": 13,
       "edits": 2,
       "rows": 17,
+      "scenario": "miss",
       "branches": 481,
       "candidate_patches": 2886,
-      "median_us": 738.229,
+      "median_us": 582.261,
       "peak_rss_kib": 384,
       "wall_ns": [
-        636320,
-        799176,
-        748309,
-        688104,
-        787154,
-        738229,
-        707510
-      ]
+        590500,
+        576711,
+        658611,
+        608983,
+        554804,
+        580956,
+        582261
+      ],
+      "baseline_median_us": 679.36,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        677449,
+        639531,
+        679360,
+        758472,
+        653915,
+        680778,
+        682433
+      ],
+      "speedup": 1.167
     },
     {
       "weights": 13,
       "edits": 2,
       "rows": 289,
+      "scenario": "miss",
       "branches": 481,
       "candidate_patches": 2886,
-      "median_us": 5476.075,
+      "median_us": 4166.661,
       "peak_rss_kib": 384,
       "wall_ns": [
-        5579310,
-        5538129,
-        5476075,
-        5547103,
-        5413630,
-        5418073,
-        5440962
-      ]
+        4217055,
+        4107095,
+        4283979,
+        4166661,
+        4156549,
+        4099001,
+        4258306
+      ],
+      "baseline_median_us": 5532.408,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        5428708,
+        5446232,
+        5579958,
+        5435513,
+        5532408,
+        5579821,
+        5535237
+      ],
+      "speedup": 1.328
     },
     {
       "weights": 41,
       "edits": 1,
       "rows": 1,
+      "scenario": "miss",
       "branches": 41,
       "candidate_patches": 246,
-      "median_us": 330.626,
+      "median_us": 325.651,
       "peak_rss_kib": 384,
       "wall_ns": [
-        325600,
-        357880,
-        303550,
-        324765,
-        366174,
-        330626,
-        344016
-      ]
+        397907,
+        325651,
+        326697,
+        309282,
+        339589,
+        321916,
+        278973
+      ],
+      "baseline_median_us": 326.947,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        357438,
+        342193,
+        301308,
+        326947,
+        339869,
+        307141,
+        326203
+      ],
+      "speedup": 1.004
     },
     {
       "weights": 41,
       "edits": 1,
       "rows": 17,
+      "scenario": "miss",
       "branches": 41,
       "candidate_patches": 246,
-      "median_us": 369.934,
+      "median_us": 350.555,
       "peak_rss_kib": 384,
       "wall_ns": [
-        385129,
-        354887,
-        377301,
-        370065,
-        367515,
-        369934,
-        363883
-      ]
+        350555,
+        335827,
+        364505,
+        350047,
+        363994,
+        311071,
+        405559
+      ],
+      "baseline_median_us": 406.661,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        406661,
+        375204,
+        452273,
+        434312,
+        381986,
+        389296,
+        411267
+      ],
+      "speedup": 1.16
     },
     {
       "weights": 41,
       "edits": 1,
       "rows": 289,
+      "scenario": "miss",
       "branches": 41,
       "candidate_patches": 246,
-      "median_us": 1121.371,
+      "median_us": 667.284,
       "peak_rss_kib": 384,
       "wall_ns": [
-        1121371,
-        1116665,
-        1170260,
-        1146949,
-        1094077,
-        1085468,
-        1188113
-      ]
+        666336,
+        673378,
+        664554,
+        683900,
+        745122,
+        667284,
+        633845
+      ],
+      "baseline_median_us": 1105.887,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        1085462,
+        1133403,
+        1065538,
+        1105887,
+        1116657,
+        1119932,
+        1086196
+      ],
+      "speedup": 1.657
     },
     {
       "weights": 41,
       "edits": 2,
       "rows": 1,
+      "scenario": "miss",
       "branches": 4961,
       "candidate_patches": 29766,
-      "median_us": 959.32,
+      "median_us": 614.185,
       "peak_rss_kib": 384,
       "wall_ns": [
-        1076781,
-        1065932,
-        959320,
-        954505,
-        946335,
-        983543,
-        958965
-      ]
+        596892,
+        605509,
+        614185,
+        649081,
+        615213,
+        634644,
+        593969
+      ],
+      "baseline_median_us": 954.985,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        959656,
+        960605,
+        943672,
+        955753,
+        954226,
+        947437,
+        954985
+      ],
+      "speedup": 1.555
     },
     {
       "weights": 41,
       "edits": 2,
       "rows": 17,
+      "scenario": "miss",
       "branches": 4961,
       "candidate_patches": 29766,
-      "median_us": 6188.225,
+      "median_us": 2950.79,
       "peak_rss_kib": 384,
       "wall_ns": [
-        6381887,
-        6188225,
-        6216198,
-        6126355,
-        6236236,
-        6159355,
-        6120023
-      ]
+        2997497,
+        2914267,
+        3889371,
+        2909554,
+        2950790,
+        2932831,
+        2969255
+      ],
+      "baseline_median_us": 6164.768,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        6200416,
+        6110393,
+        6140497,
+        6176081,
+        6139305,
+        6164768,
+        6169939
+      ],
+      "speedup": 2.089
     },
     {
       "weights": 41,
       "edits": 2,
       "rows": 289,
+      "scenario": "miss",
       "branches": 4961,
       "candidate_patches": 29766,
-      "median_us": 95456.865,
+      "median_us": 40492.708,
       "peak_rss_kib": 384,
       "wall_ns": [
-        92491043,
-        99326367,
-        95456865,
-        94977465,
-        99529850,
-        97263957,
-        92495964
-      ]
+        40492708,
+        40685321,
+        40004213,
+        41156032,
+        40213808,
+        42019246,
+        40076570
+      ],
+      "baseline_median_us": 93484.375,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        92961612,
+        93484375,
+        93119561,
+        95809676,
+        92478549,
+        96212859,
+        95040945
+      ],
+      "speedup": 2.309
     },
     {
       "weights": 101,
       "edits": 1,
       "rows": 1,
+      "scenario": "miss",
       "branches": 101,
       "candidate_patches": 606,
-      "median_us": 340.307,
+      "median_us": 331.852,
       "peak_rss_kib": 384,
       "wall_ns": [
-        341149,
-        365461,
-        339170,
-        340307,
-        418497,
-        316249,
-        331665
-      ]
+        408017,
+        329132,
+        331741,
+        341783,
+        331852,
+        305259,
+        335875
+      ],
+      "baseline_median_us": 345.46,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        389979,
+        342068,
+        345460,
+        337357,
+        349355,
+        319118,
+        361093
+      ],
+      "speedup": 1.041
     },
     {
       "weights": 101,
       "edits": 1,
       "rows": 17,
+      "scenario": "miss",
       "branches": 101,
       "candidate_patches": 606,
-      "median_us": 549.75,
+      "median_us": 376.891,
       "peak_rss_kib": 384,
       "wall_ns": [
-        544948,
-        628601,
-        553947,
-        547451,
-        549750,
-        583022,
-        547216
-      ]
+        357627,
+        376891,
+        391568,
+        437335,
+        352177,
+        441222,
+        361330
+      ],
+      "baseline_median_us": 546.14,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        594663,
+        525907,
+        589182,
+        605745,
+        523916,
+        541594,
+        546140
+      ],
+      "speedup": 1.449
     },
     {
       "weights": 101,
       "edits": 1,
       "rows": 289,
+      "scenario": "miss",
       "branches": 101,
       "candidate_patches": 606,
-      "median_us": 4058.081,
+      "median_us": 1154.543,
       "peak_rss_kib": 384,
       "wall_ns": [
-        4617188,
-        4113551,
-        4263358,
-        3975525,
-        4058081,
-        4016252,
-        4029140
-      ]
+        1154543,
+        1128070,
+        1145544,
+        1159217,
+        1221000,
+        1207044,
+        1150711
+      ],
+      "baseline_median_us": 3993.626,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        4066414,
+        3967333,
+        3960300,
+        3957279,
+        4018505,
+        3993626,
+        4016959
+      ],
+      "speedup": 3.459
     },
     {
       "weights": 101,
       "edits": 2,
       "rows": 1,
+      "scenario": "miss",
       "branches": 30401,
       "candidate_patches": 182406,
-      "median_us": 7296.301,
+      "median_us": 2023.745,
       "peak_rss_kib": 384,
       "wall_ns": [
-        7626974,
-        7493162,
-        7362458,
-        7236770,
-        7264713,
-        7296301,
-        7238188
-      ]
+        1986593,
+        2014868,
+        2076500,
+        2023745,
+        2715235,
+        2028957,
+        2004681
+      ],
+      "baseline_median_us": 7268.839,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        7247982,
+        7207617,
+        7458809,
+        7421190,
+        7268839,
+        7261621,
+        7296903
+      ],
+      "speedup": 3.592
     },
     {
       "weights": 101,
       "edits": 2,
       "rows": 17,
+      "scenario": "miss",
       "branches": 30401,
       "candidate_patches": 182406,
-      "median_us": 71208.228,
+      "median_us": 17299.969,
       "peak_rss_kib": 384,
       "wall_ns": [
-        74612487,
-        75778811,
-        71511695,
-        70252763,
-        71208228,
-        70462347,
-        70494163
-      ]
+        16376965,
+        17722140,
+        17311131,
+        16250678,
+        17299969,
+        16553099,
+        17381330
+      ],
+      "baseline_median_us": 69958.306,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        72842495,
+        69952419,
+        69958306,
+        70851291,
+        69912955,
+        69658445,
+        72419015
+      ],
+      "speedup": 4.044
     },
     {
       "weights": 101,
       "edits": 2,
       "rows": 289,
+      "scenario": "miss",
       "branches": 30401,
       "candidate_patches": 182406,
-      "median_us": 1118816.111,
+      "median_us": 250220.399,
       "peak_rss_kib": 384,
       "wall_ns": [
-        1118816111,
-        1173245138,
-        1145756092,
-        1112771220,
-        1123104167,
-        1100065544,
-        1110254836
-      ]
+        250220399,
+        253581863,
+        248353215,
+        246594138,
+        252278902,
+        249362675,
+        261106124
+      ],
+      "baseline_median_us": 1124215.54,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        1131142569,
+        1134013829,
+        1127411140,
+        1124215540,
+        1103714457,
+        1110945474,
+        1118200117
+      ],
+      "speedup": 4.493
+    },
+    {
+      "weights": 101,
+      "edits": 2,
+      "rows": 289,
+      "scenario": "first",
+      "median_us": 429.131,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        418495,
+        487851,
+        441584,
+        421750,
+        423652,
+        429131,
+        482107
+      ],
+      "baseline_median_us": 442.594,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        442594,
+        536477,
+        447791,
+        442527,
+        508206,
+        428269,
+        430280
+      ],
+      "speedup": 1.031
+    },
+    {
+      "weights": 101,
+      "edits": 2,
+      "rows": 289,
+      "scenario": "last",
+      "median_us": 261750.136,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        278382408,
+        254908064,
+        270039584,
+        261078813,
+        255887936,
+        274795918,
+        261750136
+      ],
+      "baseline_median_us": 1130073.694,
+      "baseline_peak_rss_kib": 384,
+      "baseline_wall_ns": [
+        1137264509,
+        1130073694,
+        1111901389,
+        1118443938,
+        1115759899,
+        1137980391,
+        1161092365
+      ],
+      "speedup": 4.317
     }
-  ]
+  ],
+  "baseline_sha256": "bc69e295b7a7cf3dd0fb5ab62ec6be272d88647ceaa69cd32715d5fded0be6db"
 }

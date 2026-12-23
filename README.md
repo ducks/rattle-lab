@@ -152,8 +152,10 @@ the observations. Both the direct JSON and raw constraint interfaces matched
 search and patch writes on return. AnTT proves that a successful patch
 matches every supplied label and that a miss leaves the base unchanged.
 The JSON interface has differential tests. See docs/solver.md for the
-proof boundary and the 30-case scaling experiment. Run make solver-scale
-to reproduce it in the same compiler environment.
+proof boundary and paired benchmarks. On the 101-weight, 289-row full
+two-edit miss, caching reduced median time from 1.124 s to 0.250 s on
+the test host. Run make solver-scale for the 30 full misses or supply
+BASELINE with the path to the old binary to include paired hit tests.
 
 Run make solver-proof in the default Nix shell. With BOOTSTRAPPED_ROOT
 configured, run make solver-compare, then try the binary without Python.

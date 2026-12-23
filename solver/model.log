@@ -1,6 +1,3 @@
-time -p python3 -B -m solver.model
-project d65f7cb589dea13d104436bdf9ea6726b0753a6bcccef44c6e2313ba09e3dbc5
+python3 -B -m solver.model
+project 011a45b4afcfb9280346d45faa9aec860c8fa643c9e32dfb5f2bf29cd0fb2437
 Stream refinement passed AnTT and core replay
-real 8.92
-user 15.95
-sys 0.25

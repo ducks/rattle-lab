@@ -88,20 +88,6 @@ streamMarker w rows j =
   grind (prefixSize w rows j (length rows / 3), emitRead xs (64 + get_or w j 0) 0 0,
     emitSize xs (64 + get_or w j 0) 0 0)
 
--- Up to 25 units can each subtract 153. The skipped unit reserves its credit.
-credit : (w : List ℕ) (j x y n : ℕ) → bounded w → x ≤ 16 → y ≤ 16 →
-  4 * n < length w →
-  3825 + cond (ltb (j / 4) n) 153 0 ≤ offset w j x y n + 153 * n
-credit w j x y zero hw hx hy hn = grind (offsetStart w j x y)
-credit w j x y (suc n) hw hx hy hn =
-  let i = 4 * n in
-  let bound : drive w i x y - 128 ≤ 51 =
-    grind (driveBounds (get_or w i 0) (get_or w (i + 1) 0) (get_or w (i + 2) 0) x y
-      (hw i omega) (hw (i + 1) omega) (hw (i + 2) omega) hx hy) in
-  grind (credit w j x y n hw hx hy omega, offsetStep w j x y n,
-    contributionBounds (offset w j x y n) (get_or w (i + 3) 0) (drive w i x y - 128)
-      (hw (i + 3) omega) bound)
-
 abbrev rowFits : Row → Type 0
 rowFits r = (slope r < 64) × ((k : ℕ) → k < 7 → r.plus ≡ false → r.d * hidden r k ≤ r.e)
 

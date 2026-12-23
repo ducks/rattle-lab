@@ -1,8 +1,8 @@
 from RattleGenerated.Prelude use ThisTarget
 mod invariants ⦃this_target : ThisTarget⦄ where
 
-from Rattle.solver.crate.given use pairs-given, suffix-given, branch-given, run-given, validate-given, fixed-given
-from Rattle.solver.specs use firstPair, nextIndex, fold, offset, records, bounded
+from Rattle.solver.crate.given use prepare-given, pairs-given, suffix-given, branch-given, run-given, validate-given, fixed-given
+from Rattle.solver.specs use totals, firstPair, nextIndex, fold, offset, records, bounded
 from Prim.Native.Nat use ℕ, ◌<◌, ◌/◌, ◌-◌, ◌≤◌
 from native.List use length, get_or
 from std.Path use ◌≡◌
@@ -29,12 +29,15 @@ fixed = record {
 abbrev pub branch {𝓁} : branch-given {𝓁, _}
 branch = record {
   loop-n = λ now. (now.n ≤ length now.rows.now / 3) × (bounded now.w.now) ×
+    (now.cache.now ≡ totals now.w.now now.rows.now (length now.rows.now / 3)) ×
     (now.buf ≡ records now.w.now now.rows.now now.j now.n);
 }
 
 abbrev pub suffix {𝓁} : suffix-given {𝓁, _}
 suffix = record {
-  loop-j = λ now. (now.w.old ≡ now.args.w.old) × (now.start ≤ now.j) ×
+  loop-j = λ now. (bounded now.w.old) ×
+    (now.cache ≡ totals now.w.old now.rows.now (length now.rows.now / 3)) ×
+    (now.w.old ≡ now.args.w.old) × (now.start ≤ now.j) ×
     (now.j ≤ nextIndex now.w.old now.rows.now now.start);
 }
 
@@ -42,4 +45,10 @@ abbrev pub pairs {𝓁} : pairs-given {𝓁, _}
 pairs = record {
   loop-q = λ now. (now.w.old ≡ now.args.w.old) ×
     (now.q ≤ firstPair now.w.old now.rows.now);
+}
+
+abbrev pub prepare {𝓁} : prepare-given {𝓁, _}
+prepare = record {
+  loop-n = λ now. (now.n ≤ length now.rows.now / 3) ×
+    (now.cache ≡ totals now.w.now now.rows.now now.n);
 }
