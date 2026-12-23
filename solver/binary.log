@@ -1,19 +1,20 @@
 python3 -m solver.build --ollo "../ollo"
 compiler f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+goal returns, line 209 : ⟦result ≡ specs.threshold value⟧ where value = args.value, result = args.value % 65536
 goal returns, line 65 : ⟦result ≡ specs.run xs.now⟧ where xs = args.xs, result = 0
 goal returns, line 126 : ⟦result ≡ specs.drive w.now i x y⟧ where w = args.w, i = args.i, x = args.x, y = args.y, result = preact.result
 goal returns, line 178 : ⟦buf.new ≡ specs.emit buf.old a lo end⟧ where buf = args.buf, a = args.a, lo = args.lo, end = args.end
-goal returns, line 303 : ⟦result ≡ specs.run (specs.stream w.now rows.now j)⟧ where w = args.w, rows = args.rows, j = args.j, result = run.result
+goal returns, line 311 : ⟦result ≡ specs.run (specs.stream w.now rows.now j)⟧ where w = args.w, rows = args.rows, j = args.j, result = run.result
 19 | suffix-returns-then-k-lt7-clause-unnamed-2 it = grind (with_elements, suffixStep it.args.w.old it.args.rows.now it.args.start it.loop-j.j)
-goal returns-clause-unnamed-2, line 355 : ⟦w.new ≡ specs.pairAt w.old rows.now q⟧ where w = args.w, rows = args.rows, q = args.q
-goal returns-then-two, line 379 : ⟦result ≡ specs.searchOK w.old rows.now two⟧ where w = args.w, rows = args.rows, two = args.two, result = false
-goal loop-n-preserved, line 246 : prepare.loop-n { this-call = this-call; args = args; w = args.w; rows = args.rows; cache = borrow-push.new; n = n.result; cache-initial = with_capacity-cache.result; n-initial = 0; target = target; }
-goal returns-then-j-eq3, line 280 : ⟦buf.new ≡ specs.writeRow buf.old w.now j x y z⟧ where buf = args.buf, w = args.w, j = args.j, x = args.x, y = args.y, z = args.z
+goal returns-clause-unnamed-2, line 363 : ⟦w.new ≡ specs.pairAt w.old rows.now q⟧ where w = args.w, rows = args.rows, q = args.q
+goal returns-then-two, line 387 : ⟦result ≡ specs.searchOK w.old rows.now two⟧ where w = args.w, rows = args.rows, two = args.two, result = false
+goal loop-n-preserved, line 254 : prepare.loop-n { this-call = this-call; args = args; w = args.w; rows = args.rows; cache = borrow-push.new; n = n.result; cache-initial = with_capacity-cache.result; n-initial = 0; target = target; }
+goal returns-then-j-eq3, line 288 : ⟦buf.new ≡ specs.writeRow buf.old w.now j x y z⟧ where buf = args.buf, w = args.w, j = args.j, x = args.x, y = args.y, z = args.z
 goal returns, line 95 : ⟦result ≡ specs.intercept h old f⟧ where h = args.h, old = args.old, f = args.f, result = sub.result
 INFO: Analyzed target //solver:solver (0 packages loaded, 0 targets configured).
 INFO: Found 1 target...
 Target //solver:solver up-to-date:
   bazel-bin/solver/solver
-INFO: Elapsed time: 4.447s, Critical Path: 4.31s
+INFO: Elapsed time: 3.894s, Critical Path: 3.75s
 INFO: Build completed successfully, 4 total actions
-{"binary_guesses": 344, "binary_sha256": "4e8f7f3edb7971933adc8a0ca14c2c1254d067b7635531af3f23de3612e4eb2f", "impossible": 3, "invalid_rejected": 22, "mixed_grid_matches": 578, "mixed_initial_errors": 236, "solved": 240, "standalone_guesses": 344, "wide_grid_repairs": 2, "wide_misses": 6, "wide_repairs": 6}
+{"binary_guesses": 344, "binary_sha256": "b6cfce9a7c867dadb3e1e2b16c9be55b196d0f640473546641780126870d2418", "impossible": 3, "invalid_rejected": 24, "mixed_grid_matches": 578, "mixed_initial_errors": 236, "overflow_misses": 1, "solved": 240, "standalone_guesses": 344, "wide_grid_repairs": 2, "wide_misses": 8, "wide_repairs": 8}

@@ -133,7 +133,7 @@ searchFits w rows two hw hr ok =
 -- Each processed unit contributes at most 153 in either direction.
 -- The lower bound (credit) also reserves the skipped unit's share.
 ceiling : (w : List ℕ) (j x y n : ℕ) → legalBase w → x ≤ 16 → y ≤ 16 →
-  4 * n < length w → offset w j x y n ≤ 3831 + 153 * n
+  4 * n < length w → offset w j x y n ≤ 38256 + 153 * n
 ceiling w j x y zero hw hx hy hn =
   grind (offsetStart w j x y, hw.0 (length w - 1) omega)
 ceiling w j x y (suc n) hw hx hy hn =
@@ -143,13 +143,14 @@ ceiling w j x y (suc n) hw hx hy hn =
 
 prefixRange : (w : List ℕ) (j x y n : ℕ) → legalBase w → x ≤ 16 → y ≤ 16 →
   4 * n < length w →
-  (offset w j x y n ≤ 7656) × (n < length w / 4 → 153 ≤ offset w j x y n)
+  (offset w j x y n ≤ 76506) × (n < length w / 4 → 153 ≤ offset w j x y n)
 prefixRange w j x y n hw hx hy hn = grind (hw.2, ceiling w j x y n hw hx hy hn,
   credit w j x y n hw.0 hx hy hn)
 
--- Bounds on the words before serialization, including descending sections.
-wordsFit : (up : Bool) (a b c t : ℕ) → a ≤ 51 → b ≤ 1024 → c ≤ 1024 → t ≤ 7656 →
-  (lowerBand up b c t ≤ 65535) × (upperBand up a b c t ≤ 65535)
+-- The arithmetic can exceed u16. Only the serialized thresholds are capped.
+wordsFit : (up : Bool) (a b c t : ℕ) → a ≤ 51 → b ≤ 1024 → c ≤ 1024 → t ≤ 76506 →
+  (lowerBand up b c t ≤ 77530) × (upperBand up a b c t ≤ 77531) ×
+  (threshold (lowerBand up b c t) ≤ 65535) × (threshold (upperBand up a b c t) ≤ 65535)
 wordsFit up a b c t ha hb hc ht = grind
 
 scaledIntercept : (m h old f : ℕ) → m ≤ 3 → h ≤ 179 → old ≤ 6 →
@@ -159,7 +160,7 @@ scaledIntercept m h old f hm hh ho =
   omega (mul-le-mul hm upper)
 
 -- Both endpoints of the full signed range are reachable.
-extremeHigh : weighted 7503 6 51 ≡ 7656
+extremeHigh : weighted 76353 6 51 ≡ 76506
 extremeHigh = refl
 extremeLow : weighted 153 0 51 ≡ 0
 extremeLow = refl

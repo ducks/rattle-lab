@@ -122,3 +122,9 @@ order = 20
 spec = "cached-offsets"
 summary = "Reuse one full evaluation per observation and prefix. Prove identical offsets and benchmark against 86c726b."
 depends_on = ["wide-search"]
+
+[[steps]]
+order = 21
+spec = "thousand"
+summary = "Scale cached search to 250 hidden units and verify threshold encoding at 1,001 weights."
+depends_on = ["cached-offsets"]

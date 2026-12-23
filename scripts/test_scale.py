@@ -3,6 +3,7 @@ import unittest
 
 from ollo.forward import forward
 from repair.inverse import branches
+from solver.heldout import assess, fixture
 from solver.scale import WIDTHS, scenario, sizes, workload
 
 
@@ -24,6 +25,34 @@ class ScaleTests(unittest.TestCase):
             self.assertEqual(len(patches), sizes(width, budget)["candidate_patches"])
             self.assertLessEqual(max(abs(forward(p, x, y)) for p in patches), 72)
             self.assertEqual(label, 462)
+
+    def test_thousand_workload(self):
+        self.assertEqual(
+            sizes(1001, 2), {"branches": 3004001, "candidate_patches": 18024006}
+        )
+        request, answer = scenario(1001, 2, 289, "last")
+        self.assertEqual(request["rows"][-1], [8, 8, 38253])
+        self.assertEqual(answer["changed"], [999, 1000])
+        self.assertEqual(request["base"][:-2], answer["patch"][:-2])
+        with self.assertRaises(ValueError):
+            workload(1005, 1, 1)
+
+    def test_heldout(self):
+        target, request = fixture()
+        answer = {
+            "status": "fits_observations",
+            "observations": 17,
+            "changed": [817, 995],
+            "patch": target,
+        }
+        report = assess(target, request, answer)
+        self.assertEqual(report["held_out"], 272)
+        self.assertGreater(report["errors_before"], 0)
+        self.assertEqual(report["errors_after"], 0)
+        wrong = target.copy()
+        wrong[995] = -2
+        with self.assertRaises(ValueError):
+            assess(target, request, {**answer, "patch": wrong})
 
     def test_paired_cases(self):
         for kind in ("first", "last"):

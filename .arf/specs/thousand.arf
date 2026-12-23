@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Support 1,001 weights without changing the five-byte record protocol."
+why = "Output differences can now exceed u16. Wrapping would accept invalid replacements."
+how = "Prove that capping thresholds preserves cut, recheck the search, then measure full misses and late hits."
+backup = "Record failures and preserve old benchmark evidence."
+[context]
+scope = ["1..250 shallow units, 289 observations, at most two edits"]
+non_goals = ["Deep networks", "Unbounded arithmetic", "Verified I/O"]
+inputs = "Integer weights and signed observations"
+outputs = "First legal patch or no solution"
+acceptance = ["Prove threshold equivalence", "Reject overflow mutants", "Test signed extremes, 289 rows and previous examples"]
+tests = ["make solver-suite", "make solver-proof", "make solver-thousand"]
+evidence = ["docs/solver.md", "solver/binary.log", "solver/model.log", "solver/thousand.json", "solver/heldout.json"]
+risks = ["Quadratic runtime", "Large raw comparison streams"]
+open_questions = []

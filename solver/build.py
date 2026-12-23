@@ -42,6 +42,11 @@ def build(work):
     ]
     try:
         for function, original, mutant in [
+            (
+                "threshold",
+                "if value <= 65535 { value } else { 65535 }",
+                "value % 65536",
+            ),
             ("run", "\n    best\n", "\n    0\n"),
             ("drive", "let b = w[i + 1];", "let b = w[i];"),
             ("record", "buf.push((lo % 256) as u8);", "buf.push((lo / 256) as u8);"),

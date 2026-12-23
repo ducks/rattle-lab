@@ -22,6 +22,18 @@ class SolverTests(unittest.TestCase):
                         for k, label in enumerate(labels):
                             self.assertEqual(l <= a * k < h, label == z)
 
+    def test_saturation(self):
+        for value in (65534, 65535, 65536, 76506):
+            row = (True, True, 1, 0, 0, 1, 0, value)
+            self.assertEqual(constraint(row), (1, min(value, 65535), 65535))
+        base = (3, 3, 3, -3) * 250 + (-2,)
+        for label in (27283, 38253, -38253):
+            a, lo, end = constraint(normalize(base, 1000, (8, 8, label)))
+            for k in range(7):
+                self.assertEqual(
+                    lo <= a * k < end, forward(base[:-1] + (k - 3,), 8, 8) == label
+                )
+
     def test_encoding(self):
         data, supports = encode((0,) * 5, 1, [(0, 0, 1)])
         self.assertEqual(len(data), 50)
@@ -33,10 +45,10 @@ class SolverTests(unittest.TestCase):
 
     def test_extended_label_limits(self):
         self.assertEqual(
-            [label_limit(w) for w in (5, 9, 13, 17, 41, 101)],
-            [462, 462, 462, 615, 1533, 3828],
+            [label_limit(w) for w in (5, 9, 13, 17, 41, 101, 1001)],
+            [462, 462, 462, 615, 1533, 3828, 38253],
         )
-        for width in (1, 14, 100, 105):
+        for width in (1, 14, 100, 1005):
             with self.assertRaises(ValueError):
                 label_limit(width)
 

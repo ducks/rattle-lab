@@ -11,7 +11,7 @@ selected w j x y z =
         x y (j % 4) (get_or w (i + 3) 0) e z))
 
 abbrev put : List ℕ → Row → List ℕ
-put xs r = emit xs (slope r) (bandLo r) (bandEnd r)
+put xs r = emit xs (slope r) (threshold (bandLo r)) (threshold (bandEnd r))
 
 linearBytes : (xs : List ℕ) (e a z : ℕ) →
   straight xs a (e - 3 * a) z ≡ put xs (linearRow e a z)
@@ -54,7 +54,7 @@ prefixSize w rows j zero = refl
 prefixSize w rows j (suc n) =
   let r = observations w rows j n in
   grind (appendRow w rows j n, prefixSize w rows j n,
-    emitSize (records w rows j n) (slope r) (bandLo r) (bandEnd r))
+    emitSize (records w rows j n) (slope r) (threshold (bandLo r)) (threshold (bandEnd r)))
 
 preserveWire : (xs : List ℕ) (a l h i : ℕ) (r : Row) →
   5 * i + 4 < length xs → wire xs i r → wire (emit xs a l h) i r
@@ -70,9 +70,9 @@ prefixWire w rows j (suc n) i hi small =
   let r = observations w rows j n in
   let size = prefixSize w rows j n in
   let prev : i < n → wire (put xs r) i (observations w rows j i) =
-    λ lt. preserveWire xs (slope r) (bandLo r) (bandEnd r) i (observations w rows j i)
+    λ lt. preserveWire xs (slope r) (threshold (bandLo r)) (threshold (bandEnd r)) i (observations w rows j i)
       (omega (size)) (prefixWire w rows j n i lt small) in
-  grind (size, prev, appendRow w rows j n, emitRead xs (slope r) (bandLo r) (bandEnd r))
+  grind (size, prev, appendRow w rows j n, emitRead xs (slope r) (threshold (bandLo r)) (threshold (bandEnd r)))
 
 streamWire : (w rows : List ℕ) (j i : ℕ) → i < length rows / 3 →
   slope (observations w rows j i) < 64 → wire (stream w rows j) i (observations w rows j i)
@@ -108,7 +108,7 @@ linearFits : (e h z : ℕ) → h ≤ 51 → rowFits (linearRow e h z)
 linearFits e h z hh = (grind, λ k hk neg. grind)
 
 unitFits : (w : List ℕ) (j x y z : ℕ) → bounded w → x ≤ 16 → y ≤ 16 →
-  length w % 4 ≡ 1 → length w ≤ 101 → j + 1 < length w → rowFits (selected w j x y z)
+  length w % 4 ≡ 1 → length w ≤ 1001 → j + 1 < length w → rowFits (selected w j x y z)
 unitFits w j x y z hw hx hy width size pos =
   let i = 4 * (j / 4) in
   let a = get_or w i 0 in
@@ -124,7 +124,7 @@ unitFits w j x y z hw hx hy width size pos =
       (grind (driveBounds a b c x y ha hb hc hx hy)))
 
 selectedFits : (w : List ℕ) (j x y z : ℕ) → bounded w → x ≤ 16 → y ≤ 16 →
-  length w % 4 ≡ 1 → length w ≤ 101 → j < length w → rowFits (selected w j x y z)
+  length w % 4 ≡ 1 → length w ≤ 1001 → j < length w → rowFits (selected w j x y z)
 selectedFits w j x y z hw hx hy width size pos =
   let other : j + 1 < length w → rowFits (selected w j x y z) =
     unitFits w j x y z hw hx hy width size in
@@ -136,7 +136,7 @@ abbrev branchCode : ℕ → Rows → ℕ → ℕ
 branchCode n rs old = cond (good n rs old (choose n rs old)) (8 * n + choose n rs old + 1) 0
 
 branchLaw : (w rows : List ℕ) (j : ℕ) → bounded w →
-  length w % 4 ≡ 1 → length w ≤ 101 → j < length w →
+  length w % 4 ≡ 1 → length w ≤ 1001 → j < length w →
   ((i : ℕ) → i < length rows / 3 →
     (get_or rows (3 * i) 0 ≤ 16) × (get_or rows (3 * i + 1) 0 ≤ 16)) →
   run (stream w rows j) ≡ branchCode (length rows / 3) (observations w rows j) (get_or w j 0)
@@ -177,7 +177,7 @@ substituted w j x y k =
         (unitAt (get_or w i 0) (get_or w (i + 1) 0) (get_or w (i + 2) 0) x y (j % 4) k - 128)))
 
 unitHit : (w : List ℕ) (j x y z k : ℕ) → bounded w → x ≤ 16 → y ≤ 16 →
-  length w % 4 ≡ 1 → length w ≤ 101 → j + 1 < length w → k ≤ 6 →
+  length w % 4 ≡ 1 → length w ≤ 1001 → j + 1 < length w → k ≤ 6 →
   hit (selected w j x y z) k ≡ eqb (substituted w j x y k) z
 unitHit w j x y z k hw hx hy width size pos hk =
   let i = 4 * (j / 4) in
@@ -196,7 +196,7 @@ unitHit w j x y z k hw hx hy width size pos hk =
     linearLaw e (drive w i x y - 128) z k (grind (he, driveBounds a b c x y ha hb hc hx hy)) hk)
 
 selectedHit : (w : List ℕ) (j x y z k : ℕ) → bounded w → x ≤ 16 → y ≤ 16 →
-  length w % 4 ≡ 1 → length w ≤ 101 → j < length w → k ≤ 6 →
+  length w % 4 ≡ 1 → length w ≤ 1001 → j < length w → k ≤ 6 →
   hit (selected w j x y z) k ≡ eqb (substituted w j x y k) z
 selectedHit w j x y z k hw hx hy width size pos hk =
   let other : j + 1 < length w → hit (selected w j x y z) k ≡ eqb (substituted w j x y k) z =

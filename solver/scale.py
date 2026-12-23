@@ -16,12 +16,17 @@ from ollo.forward import forward
 from solver.run import BINARY
 
 WIDTHS = (5, 9, 13, 41, 101)
+LARGE_WIDTHS = (101, 401, 1001)
 GRID = tuple(itertools.product(range(-8, 9), repeat=2))
 
 
 def workload(weights, budget, count):
     """All-zero base. Even two edits give magnitude at most 72."""
-    if weights not in WIDTHS or budget not in (1, 2) or not 1 <= count <= len(GRID):
+    if (
+        weights not in WIDTHS + LARGE_WIDTHS
+        or budget not in (1, 2)
+        or not 1 <= count <= len(GRID)
+    ):
         raise ValueError("outside solver domain")
     return {
         "base": [0] * weights,
@@ -71,7 +76,7 @@ def observe(binary, path, expected, probe):
         cwd=path.parent,
         check=True,
         capture_output=True,
-        timeout=30,
+        timeout=180,
     )
     elapsed = time.perf_counter_ns() - start
     if json.loads(run.stdout) != expected or (not probe and run.stderr):
@@ -79,12 +84,14 @@ def observe(binary, path, expected, probe):
     return (int(run.stderr) or None) if probe else elapsed
 
 
-def measure(binary, repeats=7, baseline=None):
-    cases = list(itertools.product(WIDTHS, (1, 2), (1, 17, 289), ("miss",)))
+def measure(binary, repeats=7, baseline=None, thousand=False):
+    widths = LARGE_WIDTHS if thousand else WIDTHS
+    cases = list(itertools.product(widths, (1, 2), (1, 17, 289), ("miss",)))
     programs = {"current": binary}
     if baseline:
         programs["baseline"] = baseline
-        cases.extend((101, 2, len(GRID), kind) for kind in ("first", "last"))
+    if baseline or thousand:
+        cases.extend((widths[-1], 2, len(GRID), kind) for kind in ("first", "last"))
     samples = {(name, case): [] for name in programs for case in cases}
     peak = {}
     rng = random.Random(410)
@@ -132,11 +139,23 @@ def measure(binary, repeats=7, baseline=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--thousand", action="store_true")
+    group.add_argument(
         "--baseline",
         type=Path,
         help="Run both binaries on identical requests in shuffled order.",
     )
     args = parser.parse_args()
     before = args.baseline.resolve(strict=True) if args.baseline else None
-    print(json.dumps(measure(BINARY.resolve(), baseline=before), indent=2))
+    print(
+        json.dumps(
+            measure(
+                BINARY.resolve(),
+                repeats=3 if args.thousand else 7,
+                baseline=before,
+                thousand=args.thousand,
+            ),
+            indent=2,
+        )
+    )

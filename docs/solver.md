@@ -26,8 +26,8 @@ The first build can take several minutes and needs Bazel dependencies.
 The last command additionally needs the pinned Ollo commit available
 locally. The build uses a private external module under target/solver-build
 and reuses the large Bazel output cache. Use a trusted clean workspace.
-The build requires ten separate contract failures. The mutants
-return zero from search, read the wrong weight, duplicate a high byte
+The build requires eleven separate contract failures. One mutant wraps thresholds
+modulo 65,536. Others return zero from search, read the wrong weight, duplicate a high byte
 in place of a low byte, change the old-value marker and shift the
 intercept by 7 instead of 8. Three others write zero instead of the
 replacement, fail to restore a rejected edit and reverse the two-edit
@@ -37,7 +37,7 @@ function and contract. The harness restores the copied source and
 requires a successful proof-enabled build before comparisons.
 
 The example yields a patch of [-2, 2, -1, -3, 2], changing index 2.
-Supply a JSON file with base (one to 25 units with integer weights
+Supply a JSON file with base (one to 250 units with integer weights
 in [-3,3]), edits (one or two), and rows (1 to 289 triples of x, y and
 desired output). Inputs range from -8 to 8. For U units the label magnitude
 limit is max(462, 153U + 3), preserving the original range for U ≤ 3.
@@ -82,6 +82,19 @@ The signed Python reference uses a common shift of 462 for the label and
 offset, which cancels in their difference. Python permits negative offsets.
 The natural-number proof and the Rattle encoder use the larger shift below.
 
+A residual can exceed 65,535. The encoder computes the band in full
+precision, then caps each endpoint at 65,535 before writing it.
+For any slope a below 64 and shifted weight k in 0..6, a k ≤ 378.
+No legal product can reach either a capped endpoint or the original
+larger value. AnTT checks this as thresholdCut for arbitrary natural
+thresholds and uses it in wireLaw. Rattle checks the threshold function
+against that same definition.
+
+For example, use 250 copies of [3,3,3,-3] and bias -2. At (8,8) the
+units contribute -38,250. A label of 27,283 requires a shifted bias
+of 65,536. Wrapping the band [65,536, 65,537) would admit k = 0.
+Capping makes the band empty. Both interfaces rejected this repair.
+
 Rattle computes the first k reaching each threshold using three comparisons,
 with 7 for a missing crossing. It packs the resulting inclusive bounds in
 one byte. The loop maintains their maximum lower bound and minimum upper
@@ -94,9 +107,9 @@ submits one branch at a time, up to 1,450 bytes per call. It decodes k,
 applies the change and recomputes every label before reporting a patch.
 
 The direct encoder shifts weights by 3, inputs by 8, preactivations by
-128 and outputs by 3,828. Each hidden activation is at most 51. With
-25 units and an output bias, the maximum magnitude is 25 × 3 × 51 + 3.
-The shifted accumulator ranges from 0 to 7,656.
+128 and outputs by 38,253. Each hidden activation is at most 51. With
+250 units and an output bias, the maximum magnitude is 250 × 3 × 51 + 3.
+The shifted accumulator ranges from 0 to 76,506.
 For a free hidden coefficient, subtract its shifted contribution from
 the affine preactivation to get the intercept at k = 0. Factor the sign
 of the output multiplier into the residual and its magnitude into the
@@ -126,9 +139,9 @@ the activation or by three respectively and use a rising linear constraint.
   Both interfaces matched all 344 Python patches. Each final
   network matched the oracle at all 289 points. Three impossible problems
   returned no solution. The raw empty stream returned zero. The direct
-  driver rejected 22 malformed requests and matched the oracle on a
-  289-row impossible request with 13 weights. All ten mutants failed
-  their respective return contracts. Filtered command output and
+  driver rejected 24 malformed requests and matched the oracle on a
+  289-row impossible request with 13 weights. All eleven mutants failed
+  their respective proof obligations. Filtered command output and
   identities are in solver/model.log and solver/binary.log.
 
 ## Per-coordinate normalization
@@ -141,11 +154,11 @@ a background output e and a single affected unit.
 | Checked model | Claim |
 | --- | --- |
 | productIdentity, reluIdentity | The shifted affine expression followed by ReLU equals the positive and negative parts of the signed input products and bias. |
-| driveBounds, credit, ceiling, prefixRange | Preactivation lies in 77..179. Each unit consumes at most 153. Before each addition at least 153 remains, and the accumulator never exceeds 7,656. |
-| scaledIntercept, wordsFit | The scaled intercept fits the existing 1,024 bound. Both half-open bounds fit the 16-bit record fields. |
+| driveBounds, credit, ceiling, prefixRange | Preactivation lies in 77..179. Each unit consumes at most 153. Before each addition at least 153 remains, and the accumulator never exceeds 76,506. |
+| scaledIntercept, wordsFit | The scaled intercept fits the existing 1,024 bound. Both capped bounds fit the 16-bit record fields. |
 | activationLaw, incomingLaw | For j = 0, 1, 2 (x weight, y weight, bias), substitution gives exactly the interval test for any e ≥ 153 and any label. Both signs and zero slope are included. |
 | linearLaw | Free output multiplier with activation h needs 3h ≤ e, implied by the bounds above. |
-| balance, writtenOutput in Search.antt | Bias edits and hidden-unit edits agree with replaying the updated array for up to 25 units. The earlier background and biasLaw lemmas retain the three-unit example. |
+| balance, writtenOutput in Search.antt | Bias edits and hidden-unit edits agree with replaying the updated array for up to 250 units. The earlier background and biasLaw lemmas retain the three-unit example. |
 
 The total Rattle functions preact, intercept, distance and weighted implement
 the very definitions used by these proofs. In zeroSlope the original
@@ -159,7 +172,7 @@ that arithmetic, leaving the specification intact.
 The Rattle contract for attempt relates its return to unpackCode applied
 to run on stream. All three definitions in solver/specs/Lib.antt are
 also inputs to the AnTT replay. The weight slice contains 4U + 1 shifted weights
-for U in 1..25. Each complete observation occupies three entries in the
+for U in 1..250. Each complete observation occupies three entries in the
 row slice. The input reader bounds these to 289 triples.
 
 1. validate checks the shifted weights once per suffix. prepare calls
@@ -255,15 +268,20 @@ are development cases, not a held-out accuracy estimate.
 For a separate boundary control, solver/compare.py sets every unit to
 its maximal activation at (8,8). Achieving the extreme signed label
 forces all contributions and the bias to be extremal. With the final
-multiplier and bias erased, both interfaces must reject a one-edit
-budget and recover the exact pair with two edits. We exercise both
-signs at 17, 41 and 101 weights. Positive 41- and 101-weight requests
+multiplier and bias erased, one edit must fail and two edits must
+recover the exact pair. We exercise both
+signs at 17, 41, 101 and 1,001 weights. Positive 41- and 101-weight requests
 also run with all 289 rows in Rattle. The 41-weight raw comparison
-crosses the real file limit. One exploratory run timed out processing
-a malformed request during concurrent builds. The rerun with core dumps
-disabled rejected all 22 bad inputs. A timeout never counts as rejection.
+crosses the real file limit. At 1,001 weights the raw interface
+checks the one-edit misses. The direct executable also checks both
+two-edit repairs against the forced solution. Generating millions of
+branches with the Python encoder is outside this test.
 
-## Scaling experiment
+One exploratory run timed out processing
+a malformed request during concurrent builds. The rerun with core dumps
+disabled rejected the original 22 bad inputs. A timeout never counts as rejection.
+
+## Historical comparison through 101 weights
 
 Run make solver-scale in the compiler environment for the original 30
 full misses. With a trusted baseline executable from 86c726b, run
@@ -278,6 +296,7 @@ separate. After building both, the timing step alone is reproducible with
 python3 -B -m solver.scale --baseline /absolute/path/to/solver >target/solver-scale.json
 ```
 
+The cached build in this comparison came from fe2d212.
 solver/scale.json records the two binary digests, seed, raw samples,
 peak RSS and work counts. The harness shuffles requests and binary order,
 checks every output and records seven wall times per case per binary.
@@ -321,7 +340,7 @@ cost. The five-weight two-edit miss with one row took 0.334 ms cached
 versus 0.323 ms before. A separate GNU time probe reported 384 KiB peak
 RSS for both binaries on every case. This does not resolve small changes
 in memory use. The results describe this host and the supported widths.
-They do not establish performance or correctness beyond 25 units.
+This paired experiment stopped at 25 units.
 
 ## Remaining trust boundary
 
@@ -359,3 +378,59 @@ repair/run.py.
   witness (4,-3), where two individually preserving edits jointly change
   0 to 1, as a negative control for any future composition claim.
   The current shallow solver cannot execute the deep topology.
+
+## Repair with 1,001 weights
+
+Run make solver-thousand with the compiler environment above. It runs
+the public controls, a mixed-sign repair and 20 timing cases. After
+building the binary, run either experiment separately in the Nix shell.
+
+```sh
+python3 -B -m solver.heldout
+target/solver-build/bazel-bin/solver/solver repair target/heldout-request.json
+python3 -B -m solver.scale --thousand >target/solver-thousand.json
+```
+
+solver/heldout.py draws 1,001 integer weights uniformly from -3 through
+3 with Python seed 410. It zeros an input coefficient at index 817 and
+a multiplier at 995. The solver receives the damaged weights and 17
+randomly sampled labels. It restored -1 and -3 at the respective indices.
+The signed Python evaluator checked the returned edits and supplied rows.
+Of the remaining 272 grid points, 177 differed before repair and zero
+afterward. solver/heldout.json records the result. This synthetic fixture
+has exact parameter recovery. Other weights can compute identical outputs,
+and fitting 17 labels alone gives no general guarantee on unseen inputs.
+The harness reports held-out failures separately from contract violations.
+
+### Full search cost
+
+solver/thousand.json records three shuffled timed trials and a separate
+GNU time memory probe per case. Every invocation checks the exact response.
+The benchmark uses the same impossible, first-hit and last-hit constructions
+as the historical comparison. At larger widths the impossible case follows
+from the zero base. Two edits can create at most one nonzero product of
+a multiplier and an activation, bounded by 3 × 24. Spending either edit
+on the output bias leaves every product zero. Thus 462 is unreachable.
+
+At 1,001 weights a two-edit miss represents 18,024,006 distinct patches.
+The solver visits 3,004,001 branches and encodes 868,156,289 constraints
+for 289 rows. These counts follow from the loop bounds. The solver works
+on one branch at a time and never materializes that many patches.
+
+Median wall times on this host for 289 observations, including process
+startup and JSON handling, were as follows.
+
+| Weights | One-edit miss | Two-edit miss |
+| ---: | ---: | ---: |
+| 101 | 1.22 ms | 0.271 s |
+| 401 | 3.56 ms | 4.592 s |
+| 1,001 | 8.37 ms | 28.649 s |
+
+At 1,001 weights the first hit took 1.50 ms and the last hit took
+29.078 s. The three full misses ranged from 28.26 to 35.67 s.
+GNU time reported 384 KiB peak RSS throughout, too coarse to resolve
+differences. A roughly tenfold width increase cost about 106 times as
+much for a two-edit miss. These synthetic workloads illustrate why
+exhausting pairs remains expensive even when each branch solves for
+six possible replacements together. The results cover one hidden layer,
+integer arithmetic and at most two edits.

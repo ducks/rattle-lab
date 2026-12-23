@@ -104,7 +104,7 @@ fn distance(x: u32, y: u32) -> u32
 
 #[total]
 fn weighted(e: u32, d: u32, h: u32) -> u32
-    requires { e ≤ 7656 }
+    requires { e ≤ 76506 }
     requires { d ≤ 6 }
     requires { h ≤ 51 }
     ensures { result ≡ specs.weighted e d h }
@@ -137,7 +137,7 @@ fn validate(w: &[u32])
     }
 }
 
-// Return 3828 + output, omitting the group containing free.
+// Return 38253 + output, omitting the group containing free.
 // Passing w.len() includes every group for the final replay.
 #[unconfined]
 fn fixed(w: &[u32], free: usize, x: u32, y: u32) -> u32
@@ -146,19 +146,19 @@ fn fixed(w: &[u32], free: usize, x: u32, y: u32) -> u32
     requires { y ≤ 16 }
     ensures { result ≡ specs.offset w.now free x y (length w.now / 4) }
 {
-    assert!(w.len() > 0 && w.len() <= 101 && w.len()%4 == 1);
+    assert!(w.len() > 0 && w.len() <= 1001 && w.len()%4 == 1);
     let last = w.len() - 1;
     let bias = w[last];
     assert!(bias <= 6);
-    let mut out = if free == last { 3825 } else { 3825 + bias };
+    let mut out = if free == last { 38250 } else { 38250 + bias };
     let mut n: usize = 0;
     while n < w.len()/4 {
         let i = 4*n;
-        assert!(i <= 96 && i + 3 < w.len());
+        assert!(i <= 996 && i + 3 < w.len());
         if n != free / 4 {
             let h = sub(drive(w, i, x, y), 128);
             let d = w[i+3];
-            assert!(h <= 51 && d <= 6 && out <= 7656 && out >= 3*h);
+            assert!(h <= 51 && d <= 6 && out <= 76506 && out >= 3*h);
             out = weighted(out, d, h);
         }
         n = n + 1;
@@ -182,7 +182,7 @@ fn record(buf: &mut Vec<u8>, a: u32, lo: u32, end: u32)
 #[total]
 fn lower_band(up: bool, b: u32, c: u32, t: u32) -> u32
     requires { c ≤ 1024 }
-    requires { t ≤ 7656 }
+    requires { t ≤ 76506 }
     ensures { result ≡ specs.lowerBand up b c t }
 {
     if up { if t == 0 { 0 } else { sub(t+c, b) } }
@@ -194,19 +194,27 @@ fn upper_band(up: bool, a: u32, b: u32, c: u32, t: u32) -> u32
     requires { a ≤ 51 }
     requires { b ≤ 1024 }
     requires { c ≤ 1024 }
-    requires { t ≤ 7656 }
+    requires { t ≤ 76506 }
     ensures { result ≡ specs.upperBand up a b c t }
 {
     if up { sub(t+c+1, b) }
     else if t == 0 { 6*a+1 } else { sub(b+1, c+t) }
 }
 
+#[total]
+fn threshold(value: u32) -> u32
+    ensures { result ≡ specs.threshold value }
+    ensures { result ≤ 65535 }
+{
+    if value <= 65535 { value } else { 65535 }
+}
+
 #[unconfined]
 fn band(buf: &mut Vec<u8>, up: bool, a: u32, b: u32, c: u32, t: u32)
     ensures { buf.new ≡ specs.bandBytes buf.old up a b c t }
 {
-    assert!(a <= 51 && b <= 1024 && c <= 1024 && t <= 7656);
-    record(buf, a, lower_band(up, b, c, t), upper_band(up, a, b, c, t));
+    assert!(a <= 51 && b <= 1024 && c <= 1024 && t <= 76506);
+    record(buf, a, threshold(lower_band(up, b, c, t)), threshold(upper_band(up, a, b, c, t)));
 }
 
 #[unconfined]
@@ -260,8 +268,8 @@ fn normalize(buf: &mut Vec<u8>, w: &[u32], j: usize, x: u32, y: u32, z: u32, tot
     requires { total ≡ specs.offset w.now (length w.now) x y (length w.now / 4) }
     ensures { buf.new ≡ specs.writeRow buf.old w.now j x y z }
 {
-    assert!(x <= 16 && y <= 16 && z <= 7656 && total <= 7656);
-    assert!(j < w.len() && w.len() <= 101 && w.len()%4 == 1);
+    assert!(x <= 16 && y <= 16 && z <= 76506 && total <= 76506);
+    assert!(j < w.len() && w.len() <= 1001 && w.len()%4 == 1);
     if j + 1 == w.len() {
         straight(buf, 1, sub(total, w[j]), z);
         return;
@@ -360,7 +368,7 @@ fn pairs(w: &mut [u32], rows: &[u32]) -> bool
     ensures { result ≡ specs.hasPair w.old rows.now }
     ensures { w.new ≡ specs.pairPatch w.old rows.now }
 {
-    assert!(w.len() >= 1 && w.len() <= 101);
+    assert!(w.len() >= 1 && w.len() <= 1001);
     let limit = 7*(w.len()-1);
     let mut q: usize = 0;
     while q < limit {
@@ -382,7 +390,7 @@ fn search(w: &mut [u32], rows: &[u32], two: bool) -> bool
 
 #[unconfined]
 fn answer(w: &[u32], rows: &[u32], two: bool) {
-    let mut patch = Vec::with_capacity(101);
+    let mut patch = Vec::with_capacity(1001);
     let mut i: usize = 0;
     while i < w.len() {
         patch.push(w[i]);
@@ -447,7 +455,7 @@ fn expect(s: &[u8], i: &mut usize, word: &[u8]) {
 // Map [-limit,limit] to naturals before doing network arithmetic.
 #[unconfined]
 fn number(s: &[u8], i: &mut usize, limit: u32) -> u32 {
-    assert!(limit <= 3828);
+    assert!(limit <= 38253);
     let neg = peek(s, i) == 45;
     if neg { assert!(*i < s.len()); *i = *i + 1; }
     assert!(*i < s.len());
@@ -457,7 +465,7 @@ fn number(s: &[u8], i: &mut usize, limit: u32) -> u32 {
         let c = s[*i];
         if c < 48 || c > 57 { break; }
         assert!(*i == start || n != 0);
-        assert!(n <= 3828);
+        assert!(n <= 38253);
         n = n * 10 + (c as u32 - 48);
         *i = *i + 1;
     }
@@ -468,7 +476,7 @@ fn number(s: &[u8], i: &mut usize, limit: u32) -> u32 {
 #[unconfined]
 fn repair(s: &[u8]) {
     let mut i = 0;
-    let mut w = Vec::with_capacity(101);
+    let mut w = Vec::with_capacity(1001);
     let mut rows = Vec::with_capacity(867);
     let mut budget = 0;
     expect(s, &mut i, b"{");
@@ -482,7 +490,7 @@ fn repair(s: &[u8]) {
             expect(s, &mut i, b":");
             expect(s, &mut i, b"[");
             loop {
-                assert!(w.len() < 101);
+                assert!(w.len() < 1001);
                 w.push(number(s, &mut i, 3));
                 if peek(s, &mut i) != 44 { break; }
                 expect(s, &mut i, b",");
@@ -506,7 +514,7 @@ fn repair(s: &[u8]) {
                 expect(s, &mut i, b",");
                 rows.push(number(s, &mut i, 8));
                 expect(s, &mut i, b",");
-                rows.push(number(s, &mut i, 3828));
+                rows.push(number(s, &mut i, 38253));
                 expect(s, &mut i, b"]");
                 if peek(s, &mut i) != 44 { break; }
                 expect(s, &mut i, b",");
@@ -519,13 +527,13 @@ fn repair(s: &[u8]) {
     expect(s, &mut i, b"}");
     let _ = peek(s, &mut i);
     assert!(i == s.len() && rows.len() > 0 && budget >= 3);
-    assert!(w.len() >= 5 && w.len() <= 101 && w.len()%4 == 1);
+    assert!(w.len() >= 5 && w.len() <= 1001 && w.len()%4 == 1);
     // Retain the original three-unit label envelope for small requests.
     let units = w.len()/4;
     let cap = if units <= 3 { 462 } else { 153*(units as u32) + 3 };
     let mut r: usize = 2;
     while r < rows.len() {
-        assert!(distance(rows[r], 3828) <= cap);
+        assert!(distance(rows[r], 38253) <= cap);
         r = r + 3;
     }
     answer(&w, &rows, budget == 4);

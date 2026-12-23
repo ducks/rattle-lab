@@ -95,7 +95,7 @@ abbrev pub emit : List ℕ → ℕ → ℕ → ℕ → List ℕ
 emit xs a l h = ((((xs ++ (a ∷ [])) ++ (l % 256 ∷ [])) ++ (l / 256 ∷ [])) ++ (h % 256 ∷ [])) ++ (h / 256 ∷ [])
 
 abbrev pub bias : List ℕ → ℕ → ℕ
-bias w j = cond (eqb j (length w - 1)) 3825 (3825 + get_or w (length w - 1) 0)
+bias w j = cond (eqb j (length w - 1)) 38250 (38250 + get_or w (length w - 1) 0)
 
 abbrev pub offset : List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
 offset w j x y zero = bias w j
@@ -111,8 +111,15 @@ pub offsetStep : (w : List ℕ) (j x y n : ℕ) →
     (weighted (offset w j x y n) (get_or w (4 * n + 3) 0) (drive w (4 * n) x y - 128))
 offsetStep w j x y n = ap (offset w j x y) (inc n)
 
+-- Cap at the largest wire value. Even 6 * 63 is below this.
+abbrev pub threshold : ℕ → ℕ
+threshold x = cond (leb x 65535) x 65535
+
+pub thresholdCut : (a x : ℕ) → a < 64 → cut a (threshold x) ≡ cut a x
+thresholdCut a x small = grind
+
 abbrev pub bandBytes : List ℕ → Bool → ℕ → ℕ → ℕ → ℕ → List ℕ
-bandBytes xs up a b c t = emit xs a (lowerBand up b c t) (upperBand up a b c t)
+bandBytes xs up a b c t = emit xs a (threshold (lowerBand up b c t)) (threshold (upperBand up a b c t))
 
 abbrev pub straight : List ℕ → ℕ → ℕ → ℕ → List ℕ
 straight xs a base z = cond (ltb z base) (emit xs a 0 0)
@@ -256,10 +263,10 @@ contributionBounds : (e d h : ℕ) → d ≤ 6 → h ≤ 51 →
   (e ≤ weighted e d h + 153) × (weighted e d h ≤ e + 153)
 contributionBounds e d h hd hh = grind (mul-le-mul_right h hd)
 
--- Up to 25 units can each subtract 153. The skipped unit reserves its credit.
+-- Up to 250 units can each subtract 153. The skipped unit reserves its credit.
 credit : (w : List ℕ) (j x y n : ℕ) → bounded w → x ≤ 16 → y ≤ 16 →
   4 * n < length w →
-  3825 + cond (ltb (j / 4) n) 153 0 ≤ offset w j x y n + 153 * n
+  38250 + cond (ltb (j / 4) n) 153 0 ≤ offset w j x y n + 153 * n
 credit w j x y zero hw hx hy hn = grind (offsetStart w j x y)
 credit w j x y (suc n) hw hx hy hn =
   let i = 4 * n in
@@ -271,7 +278,7 @@ credit w j x y (suc n) hw hx hy hn =
       (hw (i + 3) omega) bound)
 
 abbrev legalBase : List ℕ → Type 0
-legalBase w = bounded w × (length w % 4 ≡ 1) × (length w ≤ 101)
+legalBase w = bounded w × (length w % 4 ≡ 1) × (length w ≤ 1001)
 
 -- Put the skipped contribution back into the fold at its actual index.
 abbrev activation : List ℕ → ℕ → ℕ → ℕ → ℕ
@@ -319,7 +326,7 @@ balance w j x y k (suc n) hw hj hx hy hk hn =
 -- Specialize balance to the unchanged value. The arithmetic equalities
 -- precede subtraction so clipping cannot make the two sides agree.
 pub cacheLaw : (w : List ℕ) (j x y : ℕ) → bounded w → length w % 4 ≡ 1 →
-  length w ≤ 101 → j < length w → x ≤ 16 → y ≤ 16 →
+  length w ≤ 1001 → j < length w → x ≤ 16 → y ≤ 16 →
   let n = length w / 4 in
   let e = offset w j x y n in
   let total = full w x y n in

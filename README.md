@@ -145,14 +145,14 @@ additional Ollo comparisons.
 
 ## Rattle repair executable
 
-The standalone Rattle solver accepts 5 to 101 weights and labeled rows,
-searches one- and two-weight repairs and checks each returned patch against
-the observations. Both the direct JSON and raw constraint interfaces matched
+The standalone Rattle solver accepts 1 to 250 units (5 to 1,001 weights).
+It searches one- and two-weight repairs and checks each returned patch
+against the observations. Both the direct JSON and raw constraint interfaces matched
 344 Python proposals over 240 Ollo networks. Rattle checks the in-memory
 search and patch writes on return. AnTT proves that a successful patch
 matches every supplied label and that a miss leaves the base unchanged.
 The JSON interface has differential tests. See docs/solver.md for the
-proof boundary and paired benchmarks. On the 101-weight, 289-row full
+proof boundary and paired benchmarks. In the earlier 101-weight, 289-row full
 two-edit miss, caching reduced median time from 1.124 s to 0.250 s on
 the test host. Run make solver-scale for the 30 full misses or supply
 BASELINE with the path to the old binary to include paired hit tests.
@@ -168,3 +168,9 @@ target/solver-build/bazel-bin/solver/solver repair solver/wide.json
 The 101-weight demo uses 17 observations. Its two edits at indices 17 and
 95 reduced mismatches on the full 289-point grid from 236 to zero. The
 extra grid checks are experimental evidence for this fixture.
+
+Run make solver-thousand to reproduce the 1,001-weight experiment.
+On one synthetic network, 17 supplied labels led to recovery of both
+damaged weights. Independent replay found 177 errors before repair and
+zero afterward on the other 272 inputs. The proof covers supplied rows.
+See docs/solver.md for the full-search costs and the 16-bit overflow control.

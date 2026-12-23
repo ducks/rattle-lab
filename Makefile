@@ -112,3 +112,9 @@ solver-suite: ## Run the Rattle search on all Ollo traces and negative controls
 solver-scale: solver-compare ## Measure full search at supported widths and budgets
 	python3 -m solver.scale $(if $(BASELINE),--baseline "$(BASELINE)") >target/solver-scale.json
 	@echo 'Timing samples and work counts in target/solver-scale.json'
+
+.PHONY: solver-thousand
+solver-thousand: solver-compare ## Measure searches through 1,001 weights
+	python3 -m solver.heldout >target/heldout.json
+	python3 -m solver.scale --thousand >target/solver-thousand.json
+	@echo 'Timing samples and work counts in target/solver-thousand.json'

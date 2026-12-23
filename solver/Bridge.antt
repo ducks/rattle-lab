@@ -159,11 +159,11 @@ noneFit = refl
 -- Conditions on the actual input bytes, before decoding or searching.
 abbrev wire : List ℕ → ℕ → Row → Type 0
 wire xs i r = (slope r < 64) × (get_or xs (5 * i) 0 ≡ slope r) ×
-  (word xs (5 * i + 1) ≡ bandLo r) × (word xs (5 * i + 3) ≡ bandEnd r)
+  (word xs (5 * i + 1) ≡ threshold (bandLo r)) × (word xs (5 * i + 3) ≡ threshold (bandEnd r))
 
 wireLaw : (xs : List ℕ) (i : ℕ) (r : Row) →
   wire xs i r → token xs i ≡ encoded r
-wireLaw xs i r h = grind
+wireLaw xs i r h = grind (thresholdCut (slope r) (bandLo r) h.0, thresholdCut (slope r) (bandEnd r) h.0)
 
 separator : (xs : List ℕ) (i old : ℕ) →
   get_or xs (5 * i) 0 ≡ 64 + old → token xs i ≡ 64 + old

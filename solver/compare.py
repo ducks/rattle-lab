@@ -19,6 +19,11 @@ RECORD = struct.Struct("<BHH")
 
 
 def constraint(row):
+    slope, lo, end = unbounded_constraint(row)
+    return slope, min(lo, 65535), min(end, 65535)
+
+
+def unbounded_constraint(row):
     """Reduce a normalized equality to low <= a*k < end, without solving for k."""
     up, plus, a, b, c, d, e, label = row
     slope = d * a
@@ -37,12 +42,12 @@ def constraint(row):
 
 
 MAX_RECORDS = 1_000_000
-MAX_UNITS = 25
+MAX_UNITS = 250
 
 
 def label_limit(weights):
     if weights < 5 or weights > 4 * MAX_UNITS + 1 or weights % 4 != 1:
-        raise ValueError("expected one to 25 units")
+        raise ValueError("expected one to 250 units")
     return max(462, 153 * (weights // 4) + 3)
 
 
@@ -129,7 +134,7 @@ def invalid_requests():
     yield good.replace("-2", "-02")
     for key, value in [
         ("base", [0] * 6),
-        ("base", [0] * 105),
+        ("base", [0] * 1005),
         ("base", [0] * 4 + [-4]),
         ("edits", 0),
         ("edits", 3),
@@ -184,7 +189,7 @@ def wide_replay(binary, path, totals):
     mixed_replay(binary, path, totals)
     # At (8,8) an extremal output requires every contribution and bias
     # to attain its bound. This forces the last multiplier and bias.
-    for units in (4, 10, 25):
+    for units in (4, 10, 25, 250):
         width = 4 * units + 1
         for sign in (-1, 1):
             target = (3, 3, 3, 3 * sign) * units + (3 * sign,)
@@ -195,7 +200,9 @@ def wide_replay(binary, path, totals):
             for budget in (1, 2):
                 expected = target if budget == 2 else None
                 # Exercise marker rebasing even on the small one-row fixtures.
-                if raw_search(binary, path, base, budget, rows, 4096) != expected:
+                if (units < 250 or budget == 1) and raw_search(
+                    binary, path, base, budget, rows, 4096
+                ) != expected:
                     raise ValueError("wide raw repair mismatch")
                 result = native(
                     binary,
@@ -228,6 +235,16 @@ def wide_replay(binary, path, totals):
             }
             native(binary, path, json.dumps(bad), valid=False)
             totals["invalid_rejected"] += 1
+
+    # The bias band starts at 65536. Wrapping would accept k=0.
+    base = (3, 3, 3, -3) * 250 + (-2,)
+    rows = [(8, 8, 27283)]
+    request = json.dumps({"base": base, "edits": 1, "rows": rows})
+    if raw_search(binary, path, base, 1, rows) is not None or native(
+        binary, path, request
+    ) != {"observations": 1, "status": "no_solution"}:
+        raise ValueError("wrapped threshold accepted")
+    totals["overflow_misses"] += 1
 
 
 def compare(binary, path, base, budget, rows):

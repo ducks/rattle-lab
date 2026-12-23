@@ -22,7 +22,7 @@ def solve_request(request, binary=BINARY):
         or budget not in (1, 2)
     ):
         raise ValueError(
-            "expected one to 25 units, integer weights in [-3,3] and one or two edits"
+            "expected one to 250 units, integer weights in [-3,3] and one or two edits"
         )
     if not 1 <= len(rows) <= 289 or any(
         len(row) != 3
