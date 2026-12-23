@@ -1,11 +1,14 @@
 python3 -m solver.build --ollo "../ollo"
 compiler f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
 goal returns, line 65 : ⟦result ≡ specs.run xs.now⟧ where xs = args.xs, result = 0
+goal returns, line 126 : ⟦result ≡ specs.drive w.now i x y⟧ where w = args.w, i = args.i, x = args.x, y = args.y, result = preact.result
+goal returns, line 178 : ⟦buf.new ≡ specs.emit buf.old a lo end⟧ where buf = args.buf, a = args.a, lo = args.lo, end = args.end
+goal returns, line 277 : ⟦result ≡ specs.run (specs.stream w.now rows.now j)⟧ where w = args.w, rows = args.rows, j = args.j, result = run.result
 goal returns, line 95 : ⟦result ≡ specs.intercept h old f⟧ where h = args.h, old = args.old, f = args.f, result = sub.result
 INFO: Analyzed target //solver:solver (0 packages loaded, 0 targets configured).
 INFO: Found 1 target...
 Target //solver:solver up-to-date:
   bazel-bin/solver/solver
-INFO: Elapsed time: 8.408s, Critical Path: 7.98s
-INFO: Build completed successfully, 7 total actions
-{"binary_guesses": 344, "binary_sha256": "4bef2ef438b4bf8dd4fee6b66f2a8ccd078e013c874493d896300cd957eccd33", "impossible": 3, "invalid_rejected": 15, "solved": 240, "standalone_guesses": 344}
+INFO: Elapsed time: 6.248s, Critical Path: 6.10s
+INFO: Build completed successfully, 5 total actions
+{"binary_guesses": 344, "binary_sha256": "3f9239009368ff085519f86ee504952789df37b4cf8544ed30e667ef3ad40762", "impossible": 3, "invalid_rejected": 15, "solved": 240, "standalone_guesses": 344}

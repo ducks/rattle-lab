@@ -1,7 +1,7 @@
 from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
 from native.Bool use eqb, ltb, leb
 from std.Bool use Bool, true, false, cond, ◌&&◌
-from std.List use List
+from std.List use List, ◌++◌, [], ◌∷◌
 from native.List use length, get_or
 from std.Path use ap, refl, ◌≡◌
 
@@ -83,3 +83,75 @@ distance x y = cond (leb y x) (x - y) (y - x)
 
 abbrev pub weighted : ℕ → ℕ → ℕ → ℕ
 weighted e d h = e + d * h - 3 * h
+
+abbrev pub bounded : List ℕ → Type 0
+bounded w = (i : ℕ) → i < length w → get_or w i 0 ≤ 6
+
+abbrev pub drive : List ℕ → ℕ → ℕ → ℕ → ℕ
+drive w i x y = preact (get_or w i 0) (get_or w (i + 1) 0) (get_or w (i + 2) 0) x y
+
+abbrev pub emit : List ℕ → ℕ → ℕ → ℕ → List ℕ
+emit xs a l h = ((((xs ++ (a ∷ [])) ++ (l % 256 ∷ [])) ++ (l / 256 ∷ [])) ++ (h % 256 ∷ [])) ++ (h / 256 ∷ [])
+
+abbrev pub bias : List ℕ → ℕ → ℕ
+bias w j = cond (eqb j (length w - 1)) 459 (459 + get_or w (length w - 1) 0)
+
+abbrev pub offset : List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+offset w j x y zero = bias w j
+offset w j x y (suc n) =
+  let e = offset w j x y n in
+  cond (eqb n (j / 4)) e (weighted e (get_or w (4 * n + 3) 0) (drive w (4 * n) x y - 128))
+
+pub offsetStart : (w : List ℕ) (j x y : ℕ) → offset w j x y 0 ≡ bias w j
+offsetStart w j x y = refl
+
+pub offsetStep : (w : List ℕ) (j x y n : ℕ) →
+  offset w j x y (n + 1) ≡ cond (eqb n (j / 4)) (offset w j x y n)
+    (weighted (offset w j x y n) (get_or w (4 * n + 3) 0) (drive w (4 * n) x y - 128))
+offsetStep w j x y n = ap (offset w j x y) (inc n)
+
+abbrev pub bandBytes : List ℕ → Bool → ℕ → ℕ → ℕ → ℕ → List ℕ
+bandBytes xs up a b c t = emit xs a (lowerBand up b c t) (upperBand up a b c t)
+
+abbrev pub straight : List ℕ → ℕ → ℕ → ℕ → List ℕ
+straight xs a base z = cond (ltb z base) (emit xs a 0 0)
+  (bandBytes xs true a 0 0 (z - base))
+
+abbrev pub signedBand : List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → List ℕ
+signedBand xs h old f d e z =
+  let m = distance d 3 in
+  let a = m * distance f 8 in
+  cond (cond (leb 3 d) (leb e z) (leb z e))
+    (bandBytes xs (leb 8 f) a (m * intercept h old f) (128 * m) (distance z e))
+    (emit xs a 0 0)
+
+abbrev pub factor : ℕ → ℕ → ℕ → ℕ
+factor j x y = cond (eqb (j % 4) 0) x (cond (eqb (j % 4) 1) y 9)
+
+abbrev pub writeRow : List ℕ → List ℕ → ℕ → ℕ → ℕ → ℕ → List ℕ
+writeRow xs w j x y z =
+  let e = offset w j x y (length w / 4) in
+  let i = 4 * (j / 4) in
+  let h = drive w i x y in
+  cond (eqb (j + 1) (length w)) (straight xs 1 e z)
+    (cond (eqb (j % 4) 3) (straight xs (h - 128) (e - 3 * (h - 128)) z)
+      (signedBand xs h (get_or w j 0) (factor j x y) (get_or w (i + 3) 0) e z))
+
+abbrev pub records : List ℕ → List ℕ → ℕ → ℕ → List ℕ
+records w rows j zero = []
+records w rows j (suc n) = writeRow (records w rows j n) w j (get_or rows (3 * n) 0)
+  (get_or rows (3 * n + 1) 0) (get_or rows (3 * n + 2) 0)
+
+abbrev pub stream : List ℕ → List ℕ → ℕ → List ℕ
+stream w rows j = emit (records w rows j (length rows / 3)) (64 + get_or w j 0) 0 0
+
+pub recordsStart : (w rows : List ℕ) (j : ℕ) → records w rows j 0 ≡ []
+recordsStart w rows j = refl
+
+pub recordsStep : (w rows : List ℕ) (j n : ℕ) →
+  records w rows j (n + 1) ≡ writeRow (records w rows j n) w j (get_or rows (3 * n) 0)
+    (get_or rows (3 * n + 1) 0) (get_or rows (3 * n + 2) 0)
+recordsStep w rows j n = ap (records w rows j) (inc n)
+
+abbrev pub unpackCode : ℕ → ℕ
+unpackCode code = cond (eqb code 0) 7 ((code - 1) % 8)

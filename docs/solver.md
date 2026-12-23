@@ -26,9 +26,12 @@ The first build can take several minutes and needs Bazel dependencies.
 The last command additionally needs the pinned Ollo commit available
 locally. The build uses a private external module under target/solver-build
 and reuses the large Bazel output cache. Use a trusted clean workspace.
-The build requires separate return-proof failures for a constant-zero
-search and a changed intercept shift (7 instead of 8). It then restores the copied source and requires a successful
-proof-enabled build before running any comparisons.
+The build requires five separate return-proof failures. The mutants
+return zero from search, read the wrong weight, duplicate a high byte
+in place of a low byte, change the old-value marker and shift the
+intercept by 7 instead of 8. Each diagnostic must name the affected
+function and contract. The harness restores the copied source and
+requires a successful proof-enabled build before comparisons.
 
 The example yields a patch of [-2, 2, -1, -3, 2], changing index 2.
 Supply a JSON file with base (one to three units with integer weights
@@ -100,20 +103,21 @@ the activation or by three respectively and use a rising linear constraint.
   upperBand for bounded coefficients and residuals. The AnTT bandLaw uses
   those same definitions. The total sub helper implements natural subtraction.
 - solver/model.py combines that exact specification, repair/Complete.antt
-  and the Bridge.antt and Normalize.antt lemmas into a fresh AnTT project.
+  and the Bridge.antt, Normalize.antt and Encoder.antt lemmas in a
+  fresh AnTT project.
   AnTT and antt-core with native nat check the connection to the earlier
   model. For correctly encoded rows whose shifted subtractions do not
   clip, encodingLaw proves membership equivalence. Starting with a fresh
   intersection, wireMiss proves reset after rejection and wireHit proves
   the final answer for a feasible branch even with an arbitrary suffix.
-  The branch sequence and its complete coverage remain encoder obligations.
+  The choice of which branches to try remains outside this proof.
 - The binary was exercised on 240 seed-410 networks. Python supplied the
   first three labels and then the first grid discrepancy after each miss.
   Both interfaces matched all 344 Python patches. Each final
   network matched the oracle at all 289 points. Three impossible problems
   returned no solution. The raw empty stream returned zero. The direct
   driver rejected 15 malformed requests and matched the oracle on a
-  289-row impossible request with 13 weights. Both mutants failed
+  289-row impossible request with 13 weights. All five mutants failed
   their respective return contracts. Filtered command output and
   identities are in solver/model.log and solver/binary.log.
 
@@ -139,17 +143,45 @@ preserves output 1. Subtracting one extra copy of the shifted old weight
 would instead silence the unit. The executable mutation changes only
 that arithmetic, leaving the specification intact.
 
+## From slices to a branch result
+
+The Rattle contract for attempt relates its return to unpackCode applied
+to run on stream. All three definitions in solver/specs/Lib.antt are
+also inputs to the AnTT replay. The weight slice contains 5, 9 or 13
+shifted weights. Each complete observation occupies three entries in the
+row slice. The input reader bounds these to 289 triples.
+
+1. validate checks the shifted weights. drive reads three consecutive
+   coefficients. The invariant of fixed relates its accumulator after n
+   units to offset, omitting the unit that contains the free coordinate.
+2. normalize appends exactly writeRow for the selected coordinate and
+   observation. For an impossible sign the encoder keeps the slope and
+   writes two zero bounds. This empty interval matches the Python encoder.
+3. The branch loop invariant equates the actual buffer after n triples
+   with records for that prefix. record appends the slope, both bounds
+   in little-endian order, or the marker with four zero bytes.
+4. In solver/Encoder.antt, selectLaw connects these reads to incoming
+   and linearRow. selectedHit relates each row test to direct substitution
+   with the unaffected terms collected in the background. credit accounts
+   for signed contributions, including the 153 reserved for an omitted
+   unit. selectedFits proves the slope bound and safe subtraction.
+5. emitRead and prefixWire establish that the decoder sees every record
+   at its intended index. streamMarker covers the final marker and length.
+   branchLaw then derives the search code without assuming a correct byte
+   stream. decodedBranch, hasReplacement and noReplacement establish
+   that a returned 0..6 is a legal changed weight fitting all observations,
+   and that 7 means no legal value fits this branch.
+
 ## Remaining trust boundary
 
-The unconfined normalize and fixed functions still select array elements,
-assemble coefficients and write records. Their correspondence to the model
-is tested. The proofs also exclude the Python encoder,
-JSON parsing, branch enumeration, patch reconstruction,
-the feedback loop in the harness, file I/O or the compiler. Python's
-comparison oracle is independent of the executable's interval search.
-The research compiler, native arithmetic, operating system and build
-tools remain trusted. No production guarantee is implied.
-
+The encoder and attempt have partial correctness contracts. An assertion
+can trap and allocation can fail. Only functions marked total carry
+termination guarantees. The outer suffix and search loops, patch writes,
+JSON parsing, file I/O, Python encoder, feedback harness and compilation
+are outside the proof. Python's comparison oracle independently checks
+the patches against the signed network evaluator. The research compiler,
+native arithmetic, operating system and build tools remain trusted.
+No production guarantee is implied.
 
 ## Overlap with Ollo and next experiments
 
@@ -170,8 +202,8 @@ repair/run.py.
   bounds using a multiplier of 9. The lab searches a replacement weight
   in [-3,3]. The E06 rule cannot directly serve as a repair fixture.
   Its two failed Alethe replays remain solver-only evidence.
-- First connect array selection and byte emission to incomingLaw and
-  linearLaw. Then compare solver cost and label fit on identical visible
+- Next prove that suffix and search try every permitted branch in order
+  and restore rejected edits. Compare solver cost and label fit on identical visible
   rows, isolating candidate order and recording held-out scores separately.
   Finally use E06's shallow pair as a preservation control. Keep the deep
   witness (4,-3), where two individually preserving edits jointly change

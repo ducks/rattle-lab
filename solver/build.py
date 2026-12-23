@@ -43,10 +43,14 @@ def build(work):
     try:
         for function, original, mutant in [
             ("run", "\n    best\n", "\n    0\n"),
+            ("drive", "let b = w[i + 1];", "let b = w[i];"),
+            ("record", "buf.push((lo % 256) as u8);", "buf.push((lo / 256) as u8);"),
+            ("branch", "64 + w[j]", "65 + w[j]"),
             ("intercept", "sub(h + 8*old, f*old)", "sub(h + 7*old, f*old)"),
         ]:
             if source.count(original) != 1:
                 raise ValueError(f"missing unique mutation site for {function}")
+            spec = {"record": "emit", "branch": "run"}.get(function, function)
             main.write_text(source.replace(original, mutant))
             bad = subprocess.run(
                 cmd, cwd=work, capture_output=True, text=True, check=False
@@ -56,7 +60,7 @@ def build(work):
                 (
                     line.strip()
                     for line in log.splitlines()
-                    if "goal returns," in line and f"specs.{function} " in line
+                    if "goal returns," in line and f"specs.{spec} " in line
                 ),
                 None,
             )

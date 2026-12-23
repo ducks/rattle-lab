@@ -2,7 +2,7 @@
   "schema_version": 1,
   "properties": [
     {
-      "source_behavior": "Return the earliest legal edit fitting all supplied observations in branch order, or report no solution.",
+      "source_behavior": "For a given free index and fixed prefix, compute a changed weight fitting all labels or report no replacement for this branch.",
       "source_evidence": "../repair/inverse.py, ../scripts/test_solver.py and compare.py",
       "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
       "trusted_assumptions": [
@@ -16,17 +16,17 @@
       "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Bridge.antt and the wrong-return diagnostic in binary.log",
       "id": "solver.model",
       "scope": "model",
-      "formal_specification": "../repair/Complete.antt good, choose and exact, Normalize.antt substitution against shifted forward evaluation",
-      "implementation": "specs/Lib.antt run",
-      "proof": "Bridge.antt wireHit, wireMiss, streamExact, sticky and closed examples and Normalize.antt incomingLaw, linearLaw, biasLaw, reluIdentity and background",
+      "formal_specification": "../repair/Complete.antt good, choose and exact, Normalize.antt substitution against shifted forward evaluation, Encoder.antt selectedHit and branchCode",
+      "implementation": "specs/Lib.antt stream, run and unpackCode",
+      "proof": "Bridge.antt wireHit, wireMiss, streamExact, sticky and closed examples and Normalize.antt incomingLaw, linearLaw, biasLaw, reluIdentity and background and Encoder.antt selectLaw, selectedHit, streamWire, branchLaw, decodedBranch, hasReplacement and noReplacement",
       "checker_command": "make solver-proof",
       "checker_log": "model.log",
       "limitations": [
-        "Per-coordinate theorem assumes correctly selected unit and background. Stream theorem assumes correctly ordered, encoded rows and fresh state."
+        "Bounded shifted inputs and one supplied branch. Branch enumeration and applying the returned edit remain outside this theorem."
       ]
     },
     {
-      "source_behavior": "Return the earliest legal edit fitting all supplied observations in branch order, or report no solution.",
+      "source_behavior": "For a given free index and fixed prefix, compute a changed weight fitting all labels or report no replacement for this branch.",
       "source_evidence": "../repair/inverse.py, ../scripts/test_solver.py and compare.py",
       "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
       "trusted_assumptions": [
@@ -37,16 +37,16 @@
       "parity": "passed",
       "parity_evidence": "binary.log records 344 exact patch comparisons and three impossible cases.",
       "adequacy": "passed",
-      "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Bridge.antt and the wrong-return diagnostic in binary.log, Normalize.antt zeroSlope and wrong-intercept diagnostic in binary.log",
+      "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Bridge.antt and the wrong-return diagnostic in binary.log, Normalize.antt zeroSlope and wrong-intercept diagnostic in binary.log, Encoder.antt and rejected weight-index, byte and marker mutations in binary.log",
       "id": "solver.impl",
       "scope": "implementation",
-      "formal_specification": "specs/Lib.antt run, token, pack and cut, lowerBand, upperBand and natural subtraction, preact, intercept, distance and weighted",
-      "implementation": "src/main.rt run, token, span and cut, lower_band, upper_band and sub, preact, intercept, distance and weighted",
+      "formal_specification": "specs/Lib.antt run, token, pack and cut, lowerBand, upperBand and natural subtraction, preact, intercept, distance and weighted, drive, offset, emit, writeRow, records, stream and unpackCode",
+      "implementation": "src/main.rt run, token, span and cut, lower_band, upper_band and sub, preact, intercept, distance and weighted, validate, drive, fixed, record, band, straight, signed_band, normalize, branch and attempt",
       "proof": "proofs/Invariants.antt, proofs/Lib.antt and generated Rattle obligations",
       "checker_command": "make solver-suite",
       "checker_log": "binary.log",
       "limitations": [
-        "Scalar arithmetic, endpoints and bounded search only. Array selection, record assembly, branch generation, patch decoding and compilation remain outside the implementation proof."
+        "Partial correctness of branch encoding and decoding on return. Assertions and allocation can abort. Branch generation, patch writes, I/O and compilation are outside this proof."
       ]
     },
     {

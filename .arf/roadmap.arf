@@ -98,3 +98,9 @@ order = 16
 spec = "normalization"
 summary = "Relate shifted parameter substitution to interval membership."
 depends_on = ["standalone"]
+
+[[steps]]
+order = 17
+spec = "encoder"
+summary = "Connect actual parameter reads and serialized constraints to the per-coordinate theorems."
+depends_on = ["normalization"]
