@@ -1,0 +1,116 @@
+from native.Nat use mul-le-mul
+
+-- Each signed input product lies in [-24,24].
+productBounds : (a x : ℕ) → a ≤ 6 → x ≤ 16 →
+  (8 * a + 3 * x ≤ a * x + 48) × (a * x ≤ 8 * a + 3 * x)
+productBounds a x ha hx = grind (mul-sub a 8 x, mul-sub a x 8,
+  mul-le-mul_right (8 - x) ha, mul-le-mul_right (x - 8) ha)
+
+driveBounds : (a b c x y : ℕ) → a ≤ 6 → b ≤ 6 → c ≤ 6 → x ≤ 16 → y ≤ 16 →
+  (77 ≤ preact a b c x y) × (preact a b c x y ≤ 179)
+driveBounds a b c x y ha hb hc hx hy = grind (productBounds a x ha hx, productBounds b y hb hy)
+
+abbrev section : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Row
+section h old f d e z = record { up = leb 8 f; plus = leb 3 d; a = distance f 8;
+  b = intercept h old f; c = 128; d = distance d 3; e = e; label = z }
+
+substitute : (h old f d e z k : ℕ) → f * old ≤ h + 8 * old →
+  hidden (section h old f d e z) k ≡ (intercept h old f + f * k - (128 + 8 * k))
+substitute h old f d e z k safe = grind (mul_comm (distance f 8) k,
+  mul-sub k f 8, mul-sub k 8 f, mul_comm k f)
+
+-- Activation after replacing one of the three incoming parameters.
+abbrev unitAt : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+unitAt a b c x y j k = cond (eqb j 0) (preact k b c x y)
+  (cond (eqb j 1) (preact a k c x y) (preact a b k x y))
+
+abbrev incoming : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Row
+incoming a b c x y j d e z = section (preact a b c x y)
+  (cond (eqb j 0) a (cond (eqb j 1) b c))
+  (cond (eqb j 0) x (cond (eqb j 1) y 9)) d e z
+
+activationLaw : (a b c x y j d e z k : ℕ) →
+  a ≤ 6 → b ≤ 6 → c ≤ 6 → x ≤ 16 → y ≤ 16 →
+  hidden (incoming a b c x y j d e z) k ≡ unitAt a b c x y j k - 128
+activationLaw a b c x y j d e z k ha hb hc hx hy =
+  let h = preact a b c x y in
+  let bounds = driveBounds a b c x y ha hb hc hx hy in
+  grind (bounds, mul_comm x a, mul_comm y b, mul_comm x k, mul_comm y k,
+    driveBounds 0 b c x y omega hb hc hx hy, driveBounds a 0 c x y ha omega hc hx hy,
+    substitute h a x d e z k (grind (bounds, mul_comm x a, driveBounds 0 b c x y omega hb hc hx hy)),
+    substitute h b y d e z k (grind (bounds, mul_comm y b, driveBounds a 0 c x y ha omega hc hx hy)),
+    substitute h c 9 d e z k (grind (bounds)))
+
+weightedLaw : (e d h : ℕ) → weighted e d h ≡
+  cond (leb 3 d) (e + distance d 3 * h) (e - distance d 3 * h)
+weightedLaw e d h = grind (mul_comm (distance d 3) h, mul-sub h d 3, mul-sub h 3 d, mul_comm h d)
+
+incomingLaw : (a b c x y j d e z k : ℕ) →
+  a ≤ 6 → b ≤ 6 → c ≤ 6 → x ≤ 16 → y ≤ 16 → d ≤ 6 → 153 ≤ e → k ≤ 6 →
+  inside (decode (encoded (incoming a b c x y j d e z))) k ≡
+    eqb (weighted e d (unitAt a b c x y j k - 128)) z
+incomingLaw a b c x y j d e z k ha hb hc hx hy hd he hk =
+  let r = incoming a b c x y j d e z in
+  let act = activationLaw a b c x y j d e z k ha hb hc hx hy in
+  let bound : hidden r k ≤ 51 = grind (act, driveBounds k b c x y hk hb hc hx hy,
+    driveBounds a k c x y ha hk hc hx hy, driveBounds a b k x y ha hb hk hx hy) in
+  let mag : r.d ≤ 3 = grind in
+  grind (act, weightedLaw e d (hidden r k),
+    encodingLaw r k omega (λ neg. grind (mul-le-mul mag bound)))
+
+-- The output multiplier uses h = activation. Output bias uses h = 1.
+abbrev linearRow : ℕ → ℕ → ℕ → Row
+linearRow e h z = record { up = true; plus = true; a = 1; b = 0; c = 0;
+  d = h; e = e - 3 * h; label = z }
+
+linearLaw : (e h z k : ℕ) → 3 * h ≤ e → k ≤ 6 →
+  inside (decode (encoded (linearRow e h z))) k ≡ eqb (weighted e k h) z
+linearLaw e h z k he hk = grind (mul_comm k h,
+  encodingLaw (linearRow e h z) k omega (λ neg. grind))
+
+-- The offset initially includes the shifted bias (459..465).
+-- Pad absent units with zero activation. Each unit spends at most 153.
+contributionBounds : (e d h : ℕ) → d ≤ 6 → h ≤ 51 →
+  (e ≤ weighted e d h + 153) × (weighted e d h ≤ e + 153)
+contributionBounds e d h hd hh = grind (mul-le-mul_right h hd)
+
+background : (bias d h g t : ℕ) → bias ≤ 6 → d ≤ 6 → h ≤ 51 → g ≤ 6 → t ≤ 51 →
+  (153 ≤ weighted (weighted (459 + bias) d h) g t) ×
+  (weighted (weighted (459 + bias) d h) g t ≤ 771)
+background bias d h g t hb hd hh hg ht = grind (contributionBounds (459 + bias) d h hd hh,
+  contributionBounds (weighted (459 + bias) d h) g t hg ht)
+
+-- Bias editing starts at 462 before contributions from up to three units.
+biasLaw : (d h g t v u z k : ℕ) → d ≤ 6 → h ≤ 51 → g ≤ 6 → t ≤ 51 →
+  v ≤ 6 → u ≤ 51 → k ≤ 6 →
+  inside (decode (encoded (linearRow (weighted (weighted (weighted 462 d h) g t) v u) 1 z))) k ≡
+    eqb (weighted (weighted (weighted (459 + k) d h) g t) v u) z
+biasLaw d h g t v u z k hd hh hg ht hv hu hk =
+  let e = weighted (weighted 462 d h) g t in
+  let b = background 3 d h g t omega hd hh hg ht in
+  let last = contributionBounds e v u hv hu in
+  grind (b, last, background k d h g t hk hd hh hg ht, contributionBounds (459 + k) d h hd hh,
+    contributionBounds 462 d h hd hh,
+    linearLaw (weighted e v u) 1 z k (grind (b, last)) hk)
+
+-- Independent signed-pair expansion of (a-3)*(x-8). Each product
+-- is represented by a positive and negative component, without clipping.
+abbrev posPart : ℕ → ℕ → ℕ
+posPart a x = (a - 3) * x + 8 * (3 - a)
+abbrev negPart : ℕ → ℕ → ℕ
+negPart a x = (3 - a) * x + 8 * (a - 3)
+
+productIdentity : (a x : ℕ) →
+  posPart a x + 8 * a + 3 * x ≡ negPart a x + a * x + 24
+productIdentity a x = grind (mul_comm (a - 3) x, mul_comm (3 - a) x,
+  mul-sub x a 3, mul-sub x 3 a, mul_comm x a)
+
+reluIdentity : (a b c x y : ℕ) →
+  preact a b c x y - 128 ≡
+    posPart a x + posPart b y + c - (negPart a x + negPart b y + 3)
+reluIdentity a b c x y = grind (productIdentity a x, productIdentity b y)
+
+-- At x = y = 0 the old x coefficient must cancel even with zero slope.
+-- Using 7 instead of 8 in intercept would kill the unit.
+zeroSlope : inside (decode (encoded (incoming 3 3 4 8 8 0 4 462 463))) 0 ≡ true
+zeroSlope = refl

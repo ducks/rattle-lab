@@ -1,6 +1,6 @@
 from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
 from native.Bool use eqb, ltb, leb
-from std.Bool use true, false, cond, ◌&&◌
+from std.Bool use Bool, true, false, cond, ◌&&◌
 from std.List use List
 from native.List use length, get_or
 from std.Path use ap, refl, ◌≡◌
@@ -62,3 +62,24 @@ pub step : (xs : List ℕ) (i : ℕ) →
   × ((fold xs (i + 1)).hi ≡ right (fold xs i).hi (token xs i))
   × ((fold xs (i + 1)).best ≡ answer i (fold xs i).lo (fold xs i).hi (fold xs i).best (token xs i))
 step xs i = (ap (λ n. (fold xs n).lo) (inc i), ap (λ n. (fold xs n).hi) (inc i), ap (λ n. (fold xs n).best) (inc i))
+
+-- Half-open preimage endpoints for a feasible residual t.
+abbrev pub lowerBand : Bool → ℕ → ℕ → ℕ → ℕ
+lowerBand up b c t = cond up (cond (eqb t 0) 0 (t + c - b)) (b - (c + t))
+
+abbrev pub upperBand : Bool → ℕ → ℕ → ℕ → ℕ → ℕ
+upperBand up a b c t = cond up (t + c + 1 - b)
+  (cond (eqb t 0) (6 * a + 1) (b + 1 - (c + t)))
+
+-- a,b,c are weights + 3, x,y are inputs + 8.
+abbrev pub preact : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+preact a b c x y = 173 + a * x + b * y + c - (8 * a + 8 * b + 3 * x + 3 * y)
+
+abbrev pub intercept : ℕ → ℕ → ℕ → ℕ
+intercept h old f = h + 8 * old - f * old
+
+abbrev pub distance : ℕ → ℕ → ℕ
+distance x y = cond (leb y x) (x - y) (y - x)
+
+abbrev pub weighted : ℕ → ℕ → ℕ → ℕ
+weighted e d h = e + d * h - 3 * h

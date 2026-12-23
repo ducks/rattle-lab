@@ -31,8 +31,6 @@ def build(work):
         shutil.copytree(Path("solver") / folder, package / folder, dirs_exist_ok=True)
     main = package / "src/main.rt"
     source = main.read_text()
-    if source.count("\n    best\n") != 1:
-        raise ValueError("missing unique mutation site")
     cmd = [
         "bazelisk",
         "--ignore_all_rc_files",
@@ -43,19 +41,32 @@ def build(work):
         "//solver:solver",
     ]
     try:
-        main.write_text(source.replace("\n    best\n", "\n    0\n"))
-        bad = subprocess.run(cmd, cwd=work, capture_output=True, text=True, check=False)
-        log = bad.stdout + bad.stderr
-        if (
-            bad.returncode != 1
-            or "error: `run` has goals" not in log
-            or "goal returns," not in log
-        ):
-            raise RuntimeError(log)
-        print(
-            next(line.strip() for line in log.splitlines() if "goal returns," in line),
-            flush=True,
-        )
+        for function, original, mutant in [
+            ("run", "\n    best\n", "\n    0\n"),
+            ("intercept", "sub(h + 8*old, f*old)", "sub(h + 7*old, f*old)"),
+        ]:
+            if source.count(original) != 1:
+                raise ValueError(f"missing unique mutation site for {function}")
+            main.write_text(source.replace(original, mutant))
+            bad = subprocess.run(
+                cmd, cwd=work, capture_output=True, text=True, check=False
+            )
+            log = bad.stdout + bad.stderr
+            goal = next(
+                (
+                    line.strip()
+                    for line in log.splitlines()
+                    if "goal returns," in line and f"specs.{function} " in line
+                ),
+                None,
+            )
+            if (
+                bad.returncode != 1
+                or f"error: `{function}` has goals" not in log
+                or not goal
+            ):
+                raise RuntimeError(log)
+            print(goal, flush=True)
     finally:
         main.write_text(source)
     subprocess.run(cmd, cwd=work, check=True)

@@ -18,7 +18,7 @@ nix develop
 make solver-proof
 export BOOTSTRAPPED_ROOT="$(nix build ../rewrite-in-rattle#compiler --no-link --print-out-paths)"
 make solver-compare
-python3 -m solver.run solver/example.json
+target/solver-build/bazel-bin/solver/solver repair solver/example.json
 make solver-suite OLLO=../ollo
 ```
 
@@ -26,8 +26,8 @@ The first build can take several minutes and needs Bazel dependencies.
 The last command additionally needs the pinned Ollo commit available
 locally. The build uses a private external module under target/solver-build
 and reuses the large Bazel output cache. Use a trusted clean workspace.
-The build first requires the wrong-return mutation to fail at the run
-return proof. It then restores the copied source and requires a successful
+The build requires separate return-proof failures for a constant-zero
+search and a changed intercept shift (7 instead of 8). It then restores the copied source and requires a successful
 proof-enabled build before running any comparisons.
 
 The example yields a patch of [-2, 2, -1, -3, 2], changing index 2.
@@ -36,11 +36,25 @@ in [-3,3]), edits (one or two), and rows (1 to 289 triples of x, y and
 desired output). Inputs range from -8 to 8 and labels from -462 to 462.
 The policy requires at least one change. A fits_observations response
 covers only the supplied rows. With conflicting observations the solver
-can report no_solution. No target weights are needed to use solver.run.
+can report no_solution. No target weights or Python interpreter are needed for repair.
+
+Use trusted local files. The reader accepts exactly the three literal keys
+above in any order, integer literals and ordinary JSON whitespace. Each key
+must appear once. Escaped keys, floats and extra fields are outside this
+format. Assertions trap on invalid input without a diagnostic. The driver
+reads the whole file before checking the shape. Keep inputs small.
+
+For comparison, python3 -m solver.run solver/example.json independently
+constructs the byte stream for the original single-argument interface.
+The harness runs the direct command in a temporary directory with an
+empty environment and compares its JSON output to repair/inverse.py.
 
 ## Data boundary
 
-Python enumerates the same ordered partial edits as repair/inverse.py.
+Rattle tries single edits first. For two edits it visits earlier indices
+in ascending order, tries each new value from -3 through 3 except the old
+one, and searches every later index before restoring the earlier weight.
+This is the branch order in repair/inverse.py.
 For each branch it leaves one shifted coordinate k free in 0 through 6.
 It translates each normalized ReLU equality to a half-open band
 low ≤ a k < end. This step uses the slope and offset before activation,
@@ -52,7 +66,7 @@ Each record is five bytes. The first is the unsigned slope, followed
 by two little-endian u16 bounds. Slope values below 64 cover the
 supported networks. A record starting with 64 plus the old shifted
 weight terminates a branch. Its four remaining bytes are ignored.
-The Python encoder emits only markers 64 through 70. The total function
+Both encoders emit only markers 64 through 70. The total function
 handles up to five million bytes, processing complete records only.
 The unconfined file driver rejects partial records and oversized files.
 
@@ -63,15 +77,30 @@ bound, along with the first answer and a decreasing record count. On a
 marker it skips the old weight, tests feasibility and resets the bounds.
 A hit is 8 times the zero-based marker position plus k plus one. This
 keeps zero distinct from every successful result. Python maps that position
-back to the branch and returns the signed weights.
+back to the branch and returns the signed weights. The direct driver
+submits one branch at a time, up to 1,450 bytes per call. It decodes k,
+applies the change and recomputes every label before reporting a patch.
+
+The direct encoder shifts weights by 3, inputs by 8, preactivations by
+128 and outputs by 462. Each hidden activation is at most 51, so three
+units and the output bias contribute at most 3 × 3 × 51 + 3 in magnitude.
+For a free hidden coefficient, subtract its shifted contribution from
+the affine preactivation to get the intercept at k = 0. Factor the sign
+of the output multiplier into the residual and its magnitude into the
+slope and intercept. The remaining equality is t = max(0, b ± a k − c).
+For a free output multiplier or bias, shift the offset down by three times
+the activation or by three respectively and use a rising linear constraint.
 
 ## Checked claims
 
 - Rattle checked the total functions cut, span, token and run against
   solver/specs/Lib.antt. The run contract relates every bounded input
   slice to a prefix fold. Its invariant and measure live in solver/proofs.
+- The total functions lower_band and upper_band implement lowerBand and
+  upperBand for bounded coefficients and residuals. The AnTT bandLaw uses
+  those same definitions. The total sub helper implements natural subtraction.
 - solver/model.py combines that exact specification, repair/Complete.antt
-  and solver/Bridge.antt into a fresh AnTT project, consolidating imports.
+  and the Bridge.antt and Normalize.antt lemmas into a fresh AnTT project.
   AnTT and antt-core with native nat check the connection to the earlier
   model. For correctly encoded rows whose shifted subtractions do not
   clip, encodingLaw proves membership equivalence. Starting with a fresh
@@ -80,14 +109,71 @@ back to the branch and returns the signed weights.
   The branch sequence and its complete coverage remain encoder obligations.
 - The binary was exercised on 240 seed-410 networks. Python supplied the
   first three labels and then the first grid discrepancy after each miss.
-  All 344 binary guesses matched the exact Python patches. Each final
+  Both interfaces matched all 344 Python patches. Each final
   network matched the oracle at all 289 points. Three impossible problems
-  and the empty byte stream returned zero. The deliberate return-zero
-  mutation failed its return contract. Filtered command output and
+  returned no solution. The raw empty stream returned zero. The direct
+  driver rejected 15 malformed requests and matched the oracle on a
+  289-row impossible request with 13 weights. Both mutants failed
+  their respective return contracts. Filtered command output and
   identities are in solver/model.log and solver/binary.log.
 
-The closed proofs do not certify the Python encoder, branch enumeration,
+## Per-coordinate normalization
+
+For any legal shifted replacement k, membership in the decoded interval
+equals the test that substituting k gives the requested output. The
+theorems in solver/Normalize.antt factor the surrounding network into
+a background output e and a single affected unit.
+
+| Checked model | Claim |
+| --- | --- |
+| productIdentity, reluIdentity | The shifted affine expression followed by ReLU equals the positive and negative parts of the signed input products and bias. |
+| driveBounds, background | Preactivation lies in 77..179. With up to two other units, e lies in 153..771. Pad missing units with zero activation. |
+| activationLaw, incomingLaw | For j = 0, 1, 2 (x weight, y weight, bias), substitution gives exactly the interval test for any e ≥ 153 and any label. Both signs and zero slope are included. |
+| linearLaw | Free output multiplier with activation h needs 3h ≤ e, implied by the bounds above. |
+| biasLaw | For up to three units, editing the output bias gives the same answer as starting the accumulation with that replacement. |
+
+The total Rattle functions preact, intercept, distance and weighted implement
+the very definitions used by these proofs. In zeroSlope the original
+weights are [0,0,1,1,0]. At (0,0) replacing the first weight by -3
+preserves output 1. Subtracting one extra copy of the shifted old weight
+would instead silence the unit. The executable mutation changes only
+that arithmetic, leaving the specification intact.
+
+## Remaining trust boundary
+
+The unconfined normalize and fixed functions still select array elements,
+assemble coefficients and write records. Their correspondence to the model
+is tested. The proofs also exclude the Python encoder,
+JSON parsing, branch enumeration, patch reconstruction,
 the feedback loop in the harness, file I/O or the compiler. Python's
 comparison oracle is independent of the executable's interval search.
 The research compiler, native arithmetic, operating system and build
 tools remain trusted. No production guarantee is implied.
+
+
+## Overlap with Ollo and next experiments
+
+Review of https://github.com/ducks/ollo at f151e020f3c19ea5b45ca294a199ef3eccb1d3af
+on feature/e06-bounded-verification. These are observations from the
+source and recorded reports. The lab still replays the earlier pin in
+repair/run.py.
+
+- tests/repair_lab.py is unchanged since the fixture pin. Both projects
+  use the same signed shallow evaluator and 289-point grid. Ollo's
+  tests/visible_solver.py supports mixed-radix candidate ranks and
+  reordering. Its canonical two-edit enumeration fixes both indices
+  before choosing values. This lab fixes the earlier value before the
+  second index. First matches can differ on underdetermined requests.
+- docs/research/results/e06.md reports two kernel replays for a mathematical
+  interval predicate and a specific shallow pair. E06 uses the same Rattle
+  revision. The predicate in tests/wsp.py classifies an input against
+  bounds using a multiplier of 9. The lab searches a replacement weight
+  in [-3,3]. The E06 rule cannot directly serve as a repair fixture.
+  Its two failed Alethe replays remain solver-only evidence.
+- First connect array selection and byte emission to incomingLaw and
+  linearLaw. Then compare solver cost and label fit on identical visible
+  rows, isolating candidate order and recording held-out scores separately.
+  Finally use E06's shallow pair as a preservation control. Keep the deep
+  witness (4,-3), where two individually preserving edits jointly change
+  0 to 1, as a negative control for any future composition claim.
+  The current shallow solver cannot execute the deep topology.

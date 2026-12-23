@@ -145,9 +145,17 @@ additional Ollo comparisons.
 
 ## Rattle repair executable
 
-The proof-enabled Rattle solver decodes linear constraints and finds
-the first feasible sparse repair. The binary matched 344 Python proposals
-over 240 Ollo networks. Python still normalizes networks and supplies
-feedback. See docs/solver.md for the proof boundary and the JSON demo.
+The standalone Rattle solver accepts damaged weights and labeled rows,
+searches one- and two-weight repairs and checks each returned patch against
+the observations. Both the direct JSON and raw constraint interfaces matched
+344 Python proposals over 240 Ollo networks. AnTT relates each free coordinate
+to interval membership. Rattle checks the scalar arithmetic, endpoints
+and search. Array traversal, record assembly and branch generation have
+differential tests. See docs/solver.md for the proof boundary.
+
 Run make solver-proof in the default Nix shell. With BOOTSTRAPPED_ROOT
-configured, run make solver-compare and python3 -m solver.run solver/example.json.
+configured, run make solver-compare, then try the binary without Python.
+
+```sh
+target/solver-build/bazel-bin/solver/solver repair solver/example.json
+```

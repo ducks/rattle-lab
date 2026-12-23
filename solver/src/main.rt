@@ -65,11 +65,372 @@ pub fn run(xs: &[u8]) -> usize
     best
 }
 
+#[total]
+fn sub(x: u32, y: u32) -> u32
+    ensures { result ≡ x - y }
+{
+    if x > y { x - y } else { 0 }
+}
+
+// Compute 128 + (a-3)(x-8) + (b-3)(y-8) + c-3.
+#[total]
+fn preact(a: u32, b: u32, c: u32, x: u32, y: u32) -> u32
+    requires { a ≤ 6 }
+    requires { b ≤ 6 }
+    requires { c ≤ 6 }
+    requires { x ≤ 16 }
+    requires { y ≤ 16 }
+    ensures { result ≡ specs.preact a b c x y }
+{
+    sub(173 + a*x + b*y + c, 8*a + 8*b + 3*x + 3*y)
+}
+
+#[total]
+fn intercept(h: u32, old: u32, f: u32) -> u32
+    requires { h ≤ 179 }
+    requires { old ≤ 6 }
+    requires { f ≤ 16 }
+    ensures { result ≡ specs.intercept h old f }
+{
+    sub(h + 8*old, f*old)
+}
+
+#[total]
+fn distance(x: u32, y: u32) -> u32
+    ensures { result ≡ specs.distance x y }
+{
+    if x >= y { x-y } else { y-x }
+}
+
+#[total]
+fn weighted(e: u32, d: u32, h: u32) -> u32
+    requires { e ≤ 924 }
+    requires { d ≤ 6 }
+    requires { h ≤ 51 }
+    ensures { result ≡ specs.weighted e d h }
+{
+    sub(e + d*h, 3*h)
+}
+
+#[unconfined]
+fn drive(w: &[u32], i: usize, x: u32, y: u32) -> u32 {
+    assert!(i <= 8 && i + 2 < w.len() && x <= 16 && y <= 16);
+    let a = w[i];
+    let b = w[i + 1];
+    let c = w[i + 2];
+    assert!(a <= 6 && b <= 6 && c <= 6);
+    preact(a, b, c, x, y)
+}
+
+// Return 462 + output, omitting the group containing free.
+// Passing w.len() includes every group for the final replay.
+#[unconfined]
+fn fixed(w: &[u32], free: usize, x: u32, y: u32) -> u32 {
+    assert!(w.len() > 0 && w.len() <= 13);
+    let last = w.len() - 1;
+    let bias = w[last];
+    assert!(bias <= 6);
+    let mut out = if free == last { 459 } else { 459 + bias };
+    let mut i: usize = 0;
+    while i < last {
+        assert!(i <= 8 && i + 3 < w.len());
+        if i / 4 != free / 4 {
+            let h = sub(drive(w, i, x, y), 128);
+            let d = w[i+3];
+            assert!(h <= 51 && d <= 6 && out <= 924 && out >= 3*h);
+            out = weighted(out, d, h);
+        }
+        i = i + 4;
+    }
+    out
+}
+
+#[unconfined]
+fn record(buf: &mut Vec<u8>, a: u32, lo: u32, end: u32) {
+    assert!(a <= 70 && lo <= 65535 && end <= 65535);
+    buf.push(a as u8);
+    buf.push((lo % 256) as u8);
+    buf.push((lo / 256) as u8);
+    buf.push((end % 256) as u8);
+    buf.push((end / 256) as u8);
+}
+
+// t = max(0, b +/- a*k - c), where k is the shifted replacement.
+#[total]
+fn lower_band(up: bool, b: u32, c: u32, t: u32) -> u32
+    requires { c ≤ 1024 }
+    requires { t ≤ 924 }
+    ensures { result ≡ specs.lowerBand up b c t }
+{
+    if up { if t == 0 { 0 } else { sub(t+c, b) } }
+    else { sub(b, c+t) }
+}
+
+#[total]
+fn upper_band(up: bool, a: u32, b: u32, c: u32, t: u32) -> u32
+    requires { a ≤ 51 }
+    requires { b ≤ 1024 }
+    requires { c ≤ 1024 }
+    requires { t ≤ 924 }
+    ensures { result ≡ specs.upperBand up a b c t }
+{
+    if up { sub(t+c+1, b) }
+    else if t == 0 { 6*a+1 } else { sub(b+1, c+t) }
+}
+
+#[unconfined]
+fn band(buf: &mut Vec<u8>, up: bool, a: u32, b: u32, c: u32, t: u32) {
+    assert!(a <= 51 && b <= 1024 && c <= 1024 && t <= 924);
+    record(buf, a, lower_band(up, b, c, t), upper_band(up, a, b, c, t));
+}
+
+#[unconfined]
+fn normalize(buf: &mut Vec<u8>, w: &[u32], j: usize, x: u32, y: u32, z: u32) {
+    assert!(j < w.len() && w.len() <= 13 && z <= 924);
+    let e = fixed(w, j, x, y);
+    if j + 1 == w.len() {
+        if z < e { record(buf, 0, 0, 0); }
+        else { band(buf, true, 1, 0, 0, z-e); }
+        return;
+    }
+    let i = 4*(j/4);
+    let h = drive(w, i, x, y);
+    if j % 4 == 3 {
+        let a = sub(h, 128);
+        assert!(a <= 51 && e >= 3*a);
+        let offset = e - 3*a;
+        if z < offset { record(buf, 0, 0, 0); }
+        else { band(buf, true, a, 0, 0, z-offset); }
+        return;
+    }
+    assert!(i+3 < w.len());
+    let d = w[i+3];
+    if (d >= 3 && z < e) || (d < 3 && z > e) {
+        record(buf, 0, 0, 0);
+        return;
+    }
+    let t = distance(z, e);
+    let m = distance(d, 3);
+    let f = if j%4 == 0 { x } else if j%4 == 1 { y } else { 9 };
+    let slope = distance(f, 8);
+    let old = w[j];
+    assert!(old <= 6 && h <= 179 && f <= 16 && slope <= 8 && m <= 3);
+    assert!(h + 8*old >= f*old);
+    let origin = intercept(h, old, f);
+    band(buf, f >= 8, m*slope, m*origin, 128*m, t);
+}
+
+#[unconfined]
+fn attempt(w: &[u32], rows: &[u32], j: usize) -> u32 {
+    let mut buf = Vec::with_capacity(1450);
+    let mut r: usize = 0;
+    while r < rows.len() {
+        assert!(r <= 864 && r+2 < rows.len());
+        normalize(&mut buf, w, j, rows[r], rows[r+1], rows[r+2]);
+        r = r + 3;
+    }
+    assert!(j < w.len());
+    let old = w[j];
+    assert!(old <= 6);
+    record(&mut buf, 64 + old, 0, 0);
+    assert!(buf.len() <= 1450);
+    let code = run(&buf);
+    if code == 0 { return 7; }
+    let k = ((code - 1) % 8) as u32;
+    assert!(k <= 6 && k != old);
+    k
+}
+
+#[unconfined]
+fn suffix(w: &mut [u32], rows: &[u32], start: usize) -> bool {
+    let mut j = start;
+    while j < w.len() {
+        let k = attempt(w, rows, j);
+        if k < 7 {
+            w[j] = k;
+            return true;
+        }
+        j = j + 1;
+    }
+    false
+}
+
+#[unconfined]
+fn search(w: &mut [u32], rows: &[u32], two: bool) -> bool {
+    if suffix(w, rows, 0) { return true; }
+    if !two { return false; }
+    let mut i: usize = 0;
+    while i < w.len() {
+        let old = w[i];
+        let mut v = 0u32;
+        while v <= 6 {
+            if v != old {
+                assert!(i < w.len());
+                w[i] = v;
+                if suffix(w, rows, i+1) { return true; }
+            }
+            v = v + 1;
+        }
+        assert!(i < w.len());
+        w[i] = old;
+        i = i + 1;
+    }
+    false
+}
+
+#[unconfined]
+fn answer(w: &[u32], rows: &[u32], two: bool) {
+    let mut patch = Vec::with_capacity(13);
+    let mut i: usize = 0;
+    while i < w.len() {
+        patch.push(w[i]);
+        i = i + 1;
+    }
+    if !search(&mut patch, rows, two) {
+        println!("{{\"observations\":{},\"status\":\"no_solution\"}}", rows.len()/3);
+        return;
+    }
+    let mut r: usize = 0;
+    while r < rows.len() {
+        assert!(r <= 864 && r+2 < rows.len());
+        assert!(fixed(&patch, patch.len(), rows[r], rows[r+1]) == rows[r+2]);
+        r = r + 3;
+    }
+    print!("{{\"observations\":{},\"status\":\"fits_observations\",\"patch\":[", rows.len()/3);
+    i = 0;
+    while i < patch.len() {
+        if i != 0 { print!(","); }
+        let k = patch[i];
+        if k < 3 { print!("-{}", 3-k); } else { print!("{}", k-3); }
+        i = i + 1;
+    }
+    print!("],\"changed\":[");
+    let mut seen = false;
+    i = 0;
+    while i < patch.len() {
+        assert!(i < w.len());
+        if patch[i] != w[i] {
+            if seen { print!(","); }
+            print!("{}", i);
+            seen = true;
+        }
+        i = i + 1;
+    }
+    println!("]}}");
+}
+
+#[unconfined]
+fn peek(s: &[u8], i: &mut usize) -> u8 {
+    while *i < s.len() {
+        let c = s[*i];
+        if c != 32 && c != 9 && c != 10 && c != 13 { return c; }
+        *i = *i + 1;
+    }
+    0
+}
+
+#[unconfined]
+fn expect(s: &[u8], i: &mut usize, word: &[u8]) {
+    let _ = peek(s, i);
+    let mut j = 0;
+    while j < word.len() {
+        assert!(*i < s.len() && s[*i] == word[j]);
+        *i = *i + 1;
+        j = j + 1;
+    }
+}
+
+// Map [-limit,limit] to naturals before doing network arithmetic.
+#[unconfined]
+fn number(s: &[u8], i: &mut usize, limit: u32) -> u32 {
+    assert!(limit <= 462);
+    let neg = peek(s, i) == 45;
+    if neg { assert!(*i < s.len()); *i = *i + 1; }
+    assert!(*i < s.len());
+    let mut n = 0u32;
+    let start = *i;
+    while *i < s.len() {
+        let c = s[*i];
+        if c < 48 || c > 57 { break; }
+        assert!(*i == start || n != 0);
+        assert!(n <= 462);
+        n = n * 10 + (c as u32 - 48);
+        *i = *i + 1;
+    }
+    assert!(*i > start && n <= limit);
+    if neg { limit - n } else { limit + n }
+}
+
+#[unconfined]
+fn repair(s: &[u8]) {
+    let mut i = 0;
+    let mut w = Vec::with_capacity(13);
+    let mut rows = Vec::with_capacity(867);
+    let mut budget = 0;
+    expect(s, &mut i, b"{");
+    loop {
+        expect(s, &mut i, b"\"");
+        assert!(i < s.len());
+        let key = s[i];
+        if key == 98 {
+            assert!(w.len() == 0);
+            expect(s, &mut i, b"base\"");
+            expect(s, &mut i, b":");
+            expect(s, &mut i, b"[");
+            loop {
+                assert!(w.len() < 13);
+                w.push(number(s, &mut i, 3));
+                if peek(s, &mut i) != 44 { break; }
+                expect(s, &mut i, b",");
+            }
+            expect(s, &mut i, b"]");
+        } else if key == 101 {
+            assert!(budget == 0);
+            expect(s, &mut i, b"edits\"");
+            expect(s, &mut i, b":");
+            budget = number(s, &mut i, 2);
+            assert!(budget >= 3);
+        } else {
+            assert!(rows.len() == 0);
+            expect(s, &mut i, b"rows\"");
+            expect(s, &mut i, b":");
+            expect(s, &mut i, b"[");
+            loop {
+                assert!(rows.len() < 867);
+                expect(s, &mut i, b"[");
+                rows.push(number(s, &mut i, 8));
+                expect(s, &mut i, b",");
+                rows.push(number(s, &mut i, 8));
+                expect(s, &mut i, b",");
+                rows.push(number(s, &mut i, 462));
+                expect(s, &mut i, b"]");
+                if peek(s, &mut i) != 44 { break; }
+                expect(s, &mut i, b",");
+            }
+            expect(s, &mut i, b"]");
+        }
+        if peek(s, &mut i) != 44 { break; }
+        expect(s, &mut i, b",");
+    }
+    expect(s, &mut i, b"}");
+    let _ = peek(s, &mut i);
+    assert!(i == s.len() && rows.len() > 0 && budget >= 3);
+    assert!(w.len() == 5 || w.len() == 9 || w.len() == 13);
+    answer(&w, &rows, budget == 4);
+}
+
 #[unconfined]
 fn main() {
-    let path = std::env::args().nth(1).unwrap();
+    let arg = std::env::args().nth(1).unwrap();
+    let direct = std::env::args().nth(2).is_some();
+    assert!(!direct || arg.as_bytes() == b"repair");
+    assert!(std::env::args().nth(3).is_none());
+    let path = if direct { std::env::args().nth(2).unwrap() } else { arg };
     let mut input = Vec::with_capacity(1024);
     File::open(&path).unwrap().read_to_end(&mut input).unwrap();
-    assert!(input.len() % 5 == 0 && input.len() <= 5000000);
-    println!("{}", run(&input));
+    if direct { repair(&input); }
+    else {
+        assert!(input.len() % 5 == 0 && input.len() <= 5000000);
+        println!("{}", run(&input));
+    }
 }
