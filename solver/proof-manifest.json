@@ -240,6 +240,54 @@
       "limitations": [
         "Two-edit guard can accept an incorrect result for a three-edit target. Full-grid mode requires exact labels."
       ]
+    },
+    {
+      "source_behavior": "Check whether all assignments of the bounded architecture that fit observed rows agree with a provisional legal repair on the grid.",
+      "source_evidence": "deep.py, structure.py and ../scripts/test_structure.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "Truthful labels, known 2-2-2-1 architecture and bounded integers. See ../docs/structure.md for the trusted search implementation."
+      ],
+      "checker_result": "passed",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "structure.log records the ternary transition check, a concrete ambiguity check and paired runs. structure.json records query traces.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/structure.md and structure.rs tests",
+      "id": "structure.model",
+      "scope": "model",
+      "formal_specification": "Structure.antt sameTranscript, differentOracle, factoredOutput, collapse, oneLabel and structure.py pair_claim",
+      "implementation": "Structure.antt and structure.py pair_claim",
+      "proof": "Model lemmas, forced parameters at the upper bound and a closed checked network pair.",
+      "checker_command": "make solver-proof structure-test",
+      "checker_log": "model.log",
+      "limitations": [
+        "No theorem of Rust exhaustiveness, signed parser correctness or compiled execution."
+      ]
+    },
+    {
+      "source_behavior": "Check whether all assignments of the bounded architecture that fit observed rows agree with a provisional legal repair on the grid.",
+      "source_evidence": "deep.py, structure.py and ../scripts/test_structure.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "Truthful labels, known 2-2-2-1 architecture and bounded integers. See ../docs/structure.md for the trusted search implementation."
+      ],
+      "checker_result": "passed",
+      "status": "tested",
+      "parity": "passed",
+      "parity_evidence": "structure.log records the ternary transition check, a concrete ambiguity check and paired runs. structure.json records query traces.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/structure.md and structure.rs tests",
+      "id": "structure.search",
+      "scope": "implementation",
+      "formal_specification": "No alternative matching all labels and differing anywhere in the grid as defined in ../docs/structure.md",
+      "implementation": "structure.rs search and adaptive.py decide",
+      "proof": "Differential tests, no implementation theorem.",
+      "checker_command": "make solver-structure",
+      "checker_log": "structure.json",
+      "limitations": [
+        "Small synthetic study. No proof of search completeness. Timeouts are inconclusive."
+      ]
     }
   ]
 }

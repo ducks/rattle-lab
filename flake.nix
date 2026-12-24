@@ -11,7 +11,10 @@
     in {
       devShells.${system}.default = pkgs.mkShell (env // { packages = deps; });
       checks.${system}.lab = pkgs.runCommand "lab" (env // { nativeBuildInputs = deps; }) ''
-        cd ${self}
+        # The structure tests build local binaries under target/.
+        cp -R ${self} lab
+        chmod u+w lab
+        cd lab
         make check
         touch $out
       '';

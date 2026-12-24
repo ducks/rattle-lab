@@ -1,0 +1,76 @@
+-- An arbitrary oracle can change a single unseen label. The challenge
+-- preserves the shifted output range and differs even when f i is zero.
+abbrev changeOne : (ℕ → ℕ) → ℕ → ℕ → ℕ
+changeOne f i j = cond (eqb i j) (cond (eqb (f i) 0) 1 0) (f j)
+
+sameTranscript : (f : ℕ → ℕ) (i j : ℕ) → eqb i j ≡ false →
+  changeOne f i j ≡ f j
+sameTranscript f i j different = grind
+
+differentOracle : (f : ℕ → ℕ) (i : ℕ) →
+  (eqb (changeOne f i i) (f i) ≡ false) × (changeOne f i i ≤ 3714)
+differentOracle f i = grind
+
+-- Separate the positive and negative terms of the shifted output.
+-- A natural subtraction must not clip before the contributions meet.
+abbrev positive : List ℕ → ℕ → ℕ → ℕ
+positive w a b = 1857 + get_or w 12 0 * a + get_or w 13 0 * b + get_or w 14 0
+
+abbrev debit : ℕ → ℕ → ℕ
+debit a b = 3 * a + 3 * b + 3
+
+factoredOutput : (w : List ℕ) (x y : ℕ) → bounded w → length w ≡ 15 → x ≤ 16 → y ≤ 16 →
+  let h = drive w 0 x y - 128 in
+  let g = drive w 3 x y - 128 in
+  let a = dense w 6 h g 0 in
+  let b = dense w 9 h g 0 in
+  deep w x y + debit a b ≡ positive w a b
+factoredOutput w x y hw size hx hy = grind (deepRange w x y hw size hx hy)
+
+-- Equal hidden pairs cannot explain different observations.
+abbrev hiddenPairSame : List ℕ → ℕ → ℕ → ℕ → ℕ → Type 0
+hiddenPairSame w x y u v = (drive w 0 x y - 128 ≡ drive w 0 u v - 128) ×
+  (drive w 3 x y - 128 ≡ drive w 3 u v - 128)
+
+collapse : (w : List ℕ) (x y u v : ℕ) → hiddenPairSame w x y u v →
+  deep w x y ≡ deep w u v
+collapse w x y u v h = grind
+
+-- Equality at the upper output bound forces every node to its maximum.
+abbrev maxTriple : List ℕ → ℕ → Type 0
+maxTriple w i = (get_or w i 0 ≡ 6) × (get_or w (i + 1) 0 ≡ 6) × (get_or w (i + 2) 0 ≡ 6)
+
+forceFinal : (w : List ℕ) (a b : ℕ) → bounded w → length w ≡ 15 →
+  a ≤ 309 → b ≤ 309 → dense w 12 a b 1857 ≡ 3714 →
+  (a ≡ 309) × (b ≡ 309) × maxTriple w 12
+forceFinal w a b hw size ha hb top =
+  let bounds = denseRange w 12 a b 1857 hw omega in
+  let fixed : dense w 12 309 309 1857 ≡ 3714 = grind (bounds) in
+  grind (bounds, fixed, hw 12 omega, hw 13 omega, hw 14 omega)
+
+forceMiddle : (w : List ℕ) (i a b : ℕ) → bounded w → i + 2 < length w →
+  a ≤ 51 → b ≤ 51 → dense w i a b 0 ≡ 309 →
+  (a ≡ 51) × (b ≡ 51) × maxTriple w i
+forceMiddle w i a b hw pos ha hb top =
+  let bounds = denseRange w i a b 0 hw pos in
+  let fixed : dense w i 51 51 0 ≡ 309 = grind (bounds) in
+  grind (bounds, fixed, hw i omega, hw (i + 1) omega, hw (i + 2) omega)
+
+forceInput : (w : List ℕ) (i : ℕ) → bounded w → i + 2 < length w →
+  drive w i 16 16 - 128 ≡ 51 → maxTriple w i
+forceInput w i hw pos top = grind (hw i omega, hw (i + 1) omega, hw (i + 2) omega)
+
+oneLabel : (w : List ℕ) → bounded w → length w ≡ 15 → deep w 16 16 ≡ 3714 →
+  maxTriple w 0 × maxTriple w 3 × maxTriple w 6 × maxTriple w 9 × maxTriple w 12
+oneLabel w legal size top =
+  let h = drive w 0 16 16 - 128 in
+  let g = drive w 3 16 16 - 128 in
+  let ranges = deepRange w 16 16 legal size omega omega in
+  let last = forceFinal w (dense w 6 h g 0) (dense w 9 h g 0) legal size ranges.0 ranges.1 top in
+  let hh : h ≤ 51 = grind (driveBounds (get_or w 0 0) (get_or w 1 0) (get_or w 2 0) 16 16
+    (legal 0 omega) (legal 1 omega) (legal 2 omega) omega omega) in
+  let hg : g ≤ 51 = grind (driveBounds (get_or w 3 0) (get_or w 4 0) (get_or w 5 0) 16 16
+    (legal 3 omega) (legal 4 omega) (legal 5 omega) omega omega) in
+  let mid = forceMiddle w 6 h g legal omega hh hg last.0 in
+  (forceInput w 0 legal omega mid.0, forceInput w 3 legal omega mid.1, mid.2,
+    (forceMiddle w 9 h g legal omega hh hg last.1).2, last.2)

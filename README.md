@@ -209,3 +209,17 @@ grid for complete coverage of the bounded input domain.
 ```sh
 python3 -m solver.adaptive --guard two --check solver/refusal-example.json
 ```
+
+### Unknown number of damaged weights
+
+The [architecture guard](docs/structure.md) allows every weight in the
+reference to differ while keeping a one-edit repair budget. In a paired
+15-case pilot, planner questions resolved nine cases within 32 labels.
+Random sampling resolved three. AnTT checks individual disagreement
+witnesses and a special one-label uniqueness theorem. Exhaustion of the
+general Rust search remains a trusted computational result.
+
+```sh
+make structure-test
+python3 -m solver.adaptive --guard architecture --check solver/structure-example.json
+```

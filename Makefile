@@ -21,7 +21,7 @@ proofs: ## Check model proofs and require failure of negative controls
 audit: ## Validate ledgers, input snapshots and CLI workspace creation
 	sha256sum -c evidence.sha256 --quiet
 	python3 scripts/audit.py
-check: setup lint test audit proofs feedback ambiguity-smoke queries-smoke sufficiency-smoke depth-smoke inverse-smoke completeness solver-proof adaptive-proof refusal-proof ## Offline verification in the pinned shell
+check: setup lint test audit proofs feedback ambiguity-smoke queries-smoke sufficiency-smoke depth-smoke inverse-smoke completeness solver-proof adaptive-proof refusal-proof structure-test ## Offline verification in the pinned shell
 plan: ## Analyze Bazel configuration only
 	python3 scripts/lab.py plan
 compare: ## Require the separately bootstrapped compiler
@@ -137,3 +137,15 @@ refusal-proof: ## Check an impossible repair and reject a premature refusal
 solver-refusal: solver-compare refusal-proof ## Check two-fault challenges against a one-edit budget
 	python3 -m solver.refusal >target/refusal.json
 	@echo 'Refusal evidence in target/refusal.json'
+
+.PHONY: structure-test solver-structure
+target/structure: solver/structure.rs
+	mkdir -p target
+	rustc --edition 2021 -O $< -o $@
+structure-test: target/structure ## Check architecture search and competing-network proof
+	rustc --edition 2021 -O --test solver/structure.rs -o target/test-structure
+	target/test-structure --nocapture
+	python3 -m solver.structure
+solver-structure: solver-compare structure-test ## Compare full-architecture challenges to random sampling
+	python3 -m solver.structure_trials >target/structure.json
+	@echo 'Structural search report in target/structure.json'

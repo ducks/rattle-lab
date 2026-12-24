@@ -54,6 +54,7 @@ def source():
         "solver/Adaptive.antt",
         "solver/Refusal.antt",
         "solver/Corner.antt",
+        "solver/Structure.antt",
     ):
         if file == "solver/Adaptive.antt":
             bodies.append(regression())

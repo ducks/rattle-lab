@@ -31,11 +31,12 @@ All modes require exact labels and the input domain in docs/deep.md.
 | --- | --- |
 | Default | All remaining legal options have the same grid behavior. Requires a target representable within one edit. |
 | --guard two | Also require agreement with every fitting two-edit alternative. Requires a target representable within two edits. |
+| [--guard architecture](structure.md) | Allow every reference weight to differ within this architecture. |
 | --guard grid | Require a legal option that matches all 289 supplied labels. No bound on target edits is needed for this grid. |
 
 When the solver returns query, ask the oracle and append the answer.
 If the budget runs out, abstain. No mode applies changes automatically.
-All three can refuse early if no legal candidate remains.
+All modes can refuse early if no legal candidate remains.
 
 ## How the safeguard works
 

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -75,7 +76,14 @@ def decide(base, rows, guard=None):
     if not pool:
         return {"status": "inconsistent"}
     if len(pool) == 1:
-        if guard is not None:
+        if guard == "architecture":
+            from solver.structure import alternative
+
+            question = alternative(pool[0], rows)
+            if question is not None:
+                question["provisional"] = groups[pool[0]]
+                return question
+        elif guard is not None:
             question = next(challenges(base, rows, pool[0], guard), None)
             if question is not None:
                 return {
@@ -118,18 +126,23 @@ if __name__ == "__main__":
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Check one-edit agreement or inconsistency with AnTT and antt-core",
+        help="Check a competing pair, one-edit agreement or inconsistency in AnTT and antt-core",
     )
     parser.add_argument(
         "--guard",
-        choices=["two", "grid"],
-        help="Challenge a provisional decision against two edits or every unobserved point",
+        choices=["two", "grid", "architecture"],
+        help="Check two edits, all remaining inputs, or the entire architecture",
     )
     args = parser.parse_args()
     try:
         request = json.loads(args.request.read_text())
         base, rows = request["base"], request["rows"]
         result = decide(base, rows, args.guard)
+        if args.check and "alternative" in result:
+            from solver.structure import certify_pair
+
+            result["checked_project_sha256"] = certify_pair(rows, result)
+            result["proof_scope"] = "two_fitting_networks_disagree"
         if args.check and "weights" in result:
             from solver.certificate import certify
 
@@ -142,5 +155,7 @@ if __name__ == "__main__":
             result["checked_project_sha256"] = certify_refusals([(base, rows)])
             result["proof_scope"] = "no_zero_or_one_edit_fits"
         print(json.dumps(result))
+    except (OSError, subprocess.SubprocessError) as error:
+        parser.error(f"no decision, tool failed: {error}")
     except (KeyError, ValueError, TypeError) as error:
         parser.error(str(error))
