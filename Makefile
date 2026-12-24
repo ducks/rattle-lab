@@ -149,3 +149,9 @@ structure-test: target/structure ## Check architecture search and competing-netw
 solver-structure: solver-compare structure-test ## Compare full-architecture challenges to random sampling
 	python3 -m solver.structure_trials >target/structure.json
 	@echo 'Structural search report in target/structure.json'
+
+.PHONY: verus-setup exhaustion-test
+verus-setup: ## Fetch the pinned Linux verifier and check the Rust source
+	python3 -B -m solver.exhaustion --fetch
+exhaustion-test: ## Verify the second search, mutations and frozen pilot (requires verus-setup)
+	python3 -B -m solver.exhaustion_trials

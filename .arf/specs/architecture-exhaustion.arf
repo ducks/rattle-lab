@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Require a source-verified second search before certifying a Rust architecture miss."
+why = "Absence of a witness in an optimized implementation is insufficient evidence."
+how = "Prove by Verus that an affirmative exhaustion verdict covers every legal signed network, then replay prior acceptances."
+backup = "Fail closed on timeout, checker disagreement or missing proof tools."
+[context]
+scope = ["Integer 2-2-2-1 architecture", "289 expected labels", "at least one observation"]
+non_goals = ["Verified compilation", "Proof of the original fast path", "Noisy labels"]
+inputs = "Candidate grid and observed positions"
+outputs = "Checked exhaustion or abstention"
+acceptance = ["Quantify over all 15 signed coefficients", "Reject unsound search mutations", "Replay earlier pilot successes and known ambiguity"]
+tests = ["make exhaustion-test"]
+evidence = ["docs/exhaustion.md", "solver/exhaustion.log"]
+risks = ["Verifier availability", "Checking cost"]
+open_questions = []

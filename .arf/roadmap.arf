@@ -152,3 +152,9 @@ order = 25
 spec = "architecture-only"
 summary = "Search for disagreement anywhere in the architecture without an edit bound on the target."
 depends_on = ["repair-refusal"]
+
+[[steps]]
+order = 26
+spec = "architecture-exhaustion"
+summary = "Independently check architecture exhaustion with source-verified Rust."
+depends_on = ["architecture-only"]

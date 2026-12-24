@@ -1,0 +1,31 @@
+python3 -B -m solver.exhaustion_trials
+Verus 0.2026.12.20.7c69201 eadaef1792343e7bb8c220d63411d228d898085f5a66bca79e15754cf443b365
+Rust 1.100.1-x86_64-unknown-linux-gnu
+solver/exhaustion.rs e0b68592d8e97d84082e91ee7e8292f6866d58d206aec2aaf970e458c5def443
+verification results:: 43 verified, 0 errors
+rejected while i < 343 error: assertion failed assert(!counter(c, w))
+rejected bins[pos].push(i); error: assertion failed assert(bins@[s][j as int] == arm_id(w.l))
+rejected need - key(c, h, g, r) error: assertion failed assert(stored(table@, pos as int, arm_id(w.l)))
+rejected while j < 289 error: assertion failed assert(same ==> agrees(c, w))
+rejected || labels[k] != c.grid[c.obs[k]] error: invariant not satisfied at end of loop body labels[j] == c.grid[c.obs[j] as int]
+rejected if !exhausted(c) error: assertion failed assert(agrees(c, n))
+rejected 18 * (x + y) + 21 error: postcondition not satisfied target(c, h, g, w) ==> ok
+both signed extrema accepted, eight corruptions rejected
+rejected the ambiguous corner transcript
+trial 0 labels 24 exhausted True 5e2424ccc8de067eb8fae7af018b1ffb5fdb8ca9b35bbd303ffff7aae958299f
+trial 1 labels 32 exhausted False b25c9b315fcac76c2dd68ccd927533b11009c3f7c8b3a067c4bfa46055221eb7
+trial 2 labels 32 exhausted False 231005a3cf6c806228c4bd54ecb73f1a114078e43c80546a5fbbf7a0afedab72
+trial 3 labels 19 exhausted True aac9db2ea7ed753ab0d4fd37723d244fd0b1b698ea449e5eca67a0c44f623640
+trial 4 labels 20 exhausted True 308079e968de9399feeeb7d9348870dcfbd1429408b4869476b2e4d6b79b0911
+trial 5 labels 26 exhausted True 681a3374f04e3c420e100fe562b0ce00ce6f49be5432ffa53579ecf73694cac7
+trial 6 labels 32 exhausted False 5561765f84e5b513eefcb78d1f5893253ad7000a3373d318dec0666e467270ba
+trial 7 labels 17 exhausted True 39c5c14a106cc8297691807b2a271e8de798647467583b226e07c1b554d39406
+trial 8 labels 21 exhausted True bc81b41270d11a1341d8c6066efdf36dcd7f1c32c17bd259577fdcb3f78acbc0
+trial 9 labels 32 exhausted False 9393da030f9b1ee6add563d51284351c76d6f7e95829d0f663bdbbee4590db8e
+trial 10 labels 32 exhausted False 3f7b41dbaf5378a3ed481055532c9b8f1279f3a110479c58a483f2a2d38a812d
+trial 11 labels 32 exhausted False 86e04550f5acdeadc869519192c3f4a83d479ce7cc83b6562aedb69a01a693c9
+trial 12 labels 17 exhausted True adcde4437c7a04016794f1ab2e8aee70c9e0c3818adf66f27a5bd13c7b33d61a
+trial 13 labels 17 exhausted True 60c6df358ff86f20a8ae0c3abaa3e3ab5c66476692fd2aa693addad7135e9e03
+trial 14 labels 23 exhausted True 5aa9e8e136f26fbb94f4e55d162ab81691f053b82d9c7ee867d7d4de8e9831ad
+python3 -B -m solver.adaptive --guard architecture --check solver/exhaustion-example.json
+{"status": "repair", "weights": [-1, -1, -3, -1, -2, -1, 2, 1, -2, -1, 3, -3, -2, 0, -1], "checked_project_sha256": "f8523d2c59774c99b9a8e08016fda3e107f3c49e36766ef1a6beaf4d02059ffa", "exhaustion": {"verus": "0.2026.12.20.7c69201", "source_sha256": "e0b68592d8e97d84082e91ee7e8292f6866d58d206aec2aaf970e458c5def443", "input_sha256": "5e2424ccc8de067eb8fae7af018b1ffb5fdb8ca9b35bbd303ffff7aae958299f"}, "proof_scope": "all_bounded_2_2_2_1_networks"}

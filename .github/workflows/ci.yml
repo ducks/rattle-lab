@@ -15,3 +15,11 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - run: nix flake check --cores 3
       - run: nix develop -c make release-check
+  exhaustion:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.100.1 --profile minimal
+      - run: make verus-setup exhaustion-test

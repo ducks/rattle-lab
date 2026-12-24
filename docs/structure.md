@@ -117,10 +117,11 @@ AnTT checks the black-box construction, shifted output decomposition,
 hidden-pair implication, one-label theorem and a concrete competing
 pair. The negative control asks about an input where both networks
 agree and must fail at result0. The pinned compiler and tool trust
-from docs/deep.md applies. The Rust enumeration, symmetry reductions,
-Python encoding, orchestration and compilation are trusted. A negative
-search result is computational evidence, with no end-to-end proof of
-exhaustiveness. For keep and repair, --check covers legal one-edit
-agreement only. See proof_scope in the result. The architecture guard
+from docs/deep.md applies. The fast Rust search is tested. For a keep
+or repair with --guard architecture --check, the CLI additionally
+requires the [source-verified exhaustion checker](exhaustion.md).
+Run make verus-setup first for those decisions. The competing-pair
+example above requires only AnTT and the ordinary Rust build.
+The architecture guard
 requires an exact integer 2-2-2-1 reference with coefficients in −3..3,
 or equivalent grid behavior. For an unknown architecture use --guard grid.

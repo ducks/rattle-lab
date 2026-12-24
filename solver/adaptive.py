@@ -120,13 +120,40 @@ def regression():
         rows.append(row)
 
 
+def check_result(base, rows, guard, decision):
+    """Publish a checked decision only after all required checks succeed."""
+    result = decision.copy()
+    if "alternative" in result:
+        from solver.structure import certify_pair
+
+        result["checked_project_sha256"] = certify_pair(rows, result)
+        result["proof_scope"] = "two_fitting_networks_disagree"
+    if "weights" in result:
+        from solver.certificate import certify
+
+        result["checked_project_sha256"] = certify(base, rows, result["weights"])
+        if guard == "architecture":
+            from solver.exhaustion import certify_architecture
+
+            result["exhaustion"] = certify_architecture(result["weights"], rows)
+            result["proof_scope"] = "all_bounded_2_2_2_1_networks"
+        elif guard:
+            result["proof_scope"] = "zero_or_one_edit_agreement"
+    if result["status"] == "inconsistent":
+        from solver.certificate import certify_refusals
+
+        result["checked_project_sha256"] = certify_refusals([(base, rows)])
+        result["proof_scope"] = "no_zero_or_one_edit_fits"
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("request", type=Path)
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Check a competing pair, one-edit agreement or inconsistency in AnTT and antt-core",
+        help="Replay model proofs and independently verify architecture acceptance with Verus",
     )
     parser.add_argument(
         "--guard",
@@ -138,22 +165,8 @@ if __name__ == "__main__":
         request = json.loads(args.request.read_text())
         base, rows = request["base"], request["rows"]
         result = decide(base, rows, args.guard)
-        if args.check and "alternative" in result:
-            from solver.structure import certify_pair
-
-            result["checked_project_sha256"] = certify_pair(rows, result)
-            result["proof_scope"] = "two_fitting_networks_disagree"
-        if args.check and "weights" in result:
-            from solver.certificate import certify
-
-            result["checked_project_sha256"] = certify(base, rows, result["weights"])
-            if args.guard:
-                result["proof_scope"] = "zero_or_one_edit_agreement"
-        if args.check and result["status"] == "inconsistent":
-            from solver.certificate import certify_refusals
-
-            result["checked_project_sha256"] = certify_refusals([(base, rows)])
-            result["proof_scope"] = "no_zero_or_one_edit_fits"
+        if args.check:
+            result = check_result(base, rows, args.guard, result)
         print(json.dumps(result))
     except (OSError, subprocess.SubprocessError) as error:
         parser.error(f"no decision, tool failed: {error}")

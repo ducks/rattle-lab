@@ -216,10 +216,20 @@ The [architecture guard](docs/structure.md) allows every weight in the
 reference to differ while keeping a one-edit repair budget. In a paired
 15-case pilot, planner questions resolved nine cases within 32 labels.
 Random sampling resolved three. AnTT checks individual disagreement
-witnesses and a special one-label uniqueness theorem. Exhaustion of the
-general Rust search remains a trusted computational result.
+witnesses and a special one-label uniqueness theorem. For checked acceptance an independent
+[Rust checker verified with Verus](docs/exhaustion.md) establishes that
+every fitting network in the architecture agrees across the grid.
 
 ```sh
 make structure-test
 python3 -m solver.adaptive --guard architecture --check solver/structure-example.json
+```
+
+To check a repair on x86-64 Linux with rustup and the lab Nix shell,
+build the fast search above and run the independent proof replay.
+
+```sh
+rustup toolchain install 1.100.1 --profile minimal
+make verus-setup exhaustion-test
+python3 -m solver.adaptive --guard architecture --check solver/exhaustion-example.json
 ```
