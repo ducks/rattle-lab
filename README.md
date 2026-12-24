@@ -196,3 +196,16 @@ assumptions and the optional AnTT check of an individual decision.
 ```sh
 python3 -m solver.adaptive --check solver/adaptive-example.json
 ```
+
+### When no legal repair exists
+
+The [refusal experiment](docs/refusal.md) challenges a one-edit decision
+with two-edit alternatives. On 230 synthetic targets outside the repair
+budget, the original policy made 87 wrong recommendations. The challenge
+policy detected all 230, and AnTT checked each refusal. A three-edit
+counterexample shows why the assumed fault bound matters. Use --guard
+grid for complete coverage of the bounded input domain.
+
+```sh
+python3 -m solver.adaptive --guard two --check solver/refusal-example.json
+```

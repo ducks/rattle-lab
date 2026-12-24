@@ -21,7 +21,7 @@ proofs: ## Check model proofs and require failure of negative controls
 audit: ## Validate ledgers, input snapshots and CLI workspace creation
 	sha256sum -c evidence.sha256 --quiet
 	python3 scripts/audit.py
-check: setup lint test audit proofs feedback ambiguity-smoke queries-smoke sufficiency-smoke depth-smoke inverse-smoke completeness solver-proof adaptive-proof ## Offline verification in the pinned shell
+check: setup lint test audit proofs feedback ambiguity-smoke queries-smoke sufficiency-smoke depth-smoke inverse-smoke completeness solver-proof adaptive-proof refusal-proof ## Offline verification in the pinned shell
 plan: ## Analyze Bazel configuration only
 	python3 scripts/lab.py plan
 compare: ## Require the separately bootstrapped compiler
@@ -130,3 +130,10 @@ adaptive-proof: ## Check a resolved repair and reject two false claims
 solver-adaptive: solver-compare adaptive-proof ## Compare adaptive and random labels on fresh networks
 	python3 -m solver.adaptive_trials >target/adaptive.json
 	@echo 'Paired evidence in target/adaptive.json'
+
+.PHONY: refusal-proof solver-refusal
+refusal-proof: ## Check an impossible repair and reject a premature refusal
+	python3 -m solver.refusal_proof
+solver-refusal: solver-compare refusal-proof ## Check two-fault challenges against a one-edit budget
+	python3 -m solver.refusal >target/refusal.json
+	@echo 'Refusal evidence in target/refusal.json'

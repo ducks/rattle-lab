@@ -35,7 +35,7 @@ Pass a trusted local JSON file with the 15 signed base weights and zero
 to 289 distinct input rows. Bounds and ordering follow docs/deep.md.
 The planner writes no weights. With --check a resolved result is printed
 only after AnTT and antt-core replay succeed. A request for evidence or
-an inconsistency carries no proof digest.
+a pending challenge carries no proof digest. An inconsistency can now be checked with --check. See [refusals](refusal.md).
 
 ## How it works
 

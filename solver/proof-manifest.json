@@ -192,6 +192,54 @@
       "limitations": [
         "Synthetic single-edit trials only. No universal label bound or optimality claim."
       ]
+    },
+    {
+      "source_behavior": "Reject when no unchanged or singly edited network fits. With guard two, challenge the provisional decision with all fitting two-edit alternatives.",
+      "source_evidence": "refusal.py, challenge.py and ../scripts/test_refusal.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "Trusted labels and bounded signed encoding. See ../docs/refusal.md for the edit assumptions and trusted tools."
+      ],
+      "checker_result": "passed",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "refusal.json records 315 trials, 230 Rattle misses plus separate identity checks and 62 Rattle repairs.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/refusal.md, Corner.antt and refusal.log",
+      "id": "refusal.no_single",
+      "scope": "model",
+      "formal_specification": "Refusal.antt noSingle over 15 positions and seven values",
+      "implementation": "certificate.py refusals",
+      "proof": "Closed claims for 230 refusal transcripts plus the corner witness. See refusal.json proof_sha256 and model.log.",
+      "checker_command": "make solver-proof solver-refusal",
+      "checker_log": "refusal.json",
+      "limitations": [
+        "No proof of oracle truth, executable search or acceptance beyond the trusted repair class."
+      ]
+    },
+    {
+      "source_behavior": "Reject when no unchanged or singly edited network fits. With guard two, challenge the provisional decision with all fitting two-edit alternatives.",
+      "source_evidence": "refusal.py, challenge.py and ../scripts/test_refusal.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "Trusted labels and bounded signed encoding. See ../docs/refusal.md for the edit assumptions and trusted tools."
+      ],
+      "checker_result": "passed",
+      "status": "tested",
+      "parity": "passed",
+      "parity_evidence": "refusal.json records 315 trials, 230 Rattle misses plus separate identity checks and 62 Rattle repairs.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/refusal.md, Corner.antt and refusal.log",
+      "id": "refusal.challenge",
+      "scope": "implementation",
+      "formal_specification": "Challenge disagreement until resolved or contradicted as described in ../docs/refusal.md",
+      "implementation": "adaptive.py decide and challenge.py challenges",
+      "proof": "Paired trials and three-edit counterexample, no implementation theorem.",
+      "checker_command": "make solver-refusal",
+      "checker_log": "refusal.json",
+      "limitations": [
+        "Two-edit guard can accept an incorrect result for a three-edit target. Full-grid mode requires exact labels."
+      ]
     }
   ]
 }

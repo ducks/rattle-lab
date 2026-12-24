@@ -5,6 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from solver.challenge import challenges
 from solver.deep import candidates, evaluate
 from solver.scale import GRID
 
@@ -65,7 +66,7 @@ def validate_rows(rows):
         seen.add((x, y))
 
 
-def decide(base, rows):
+def decide(base, rows, guard=None):
     validate_rows(rows)
     groups = behaviors(base)
     pool = list(groups)
@@ -74,6 +75,14 @@ def decide(base, rows):
     if not pool:
         return {"status": "inconsistent"}
     if len(pool) == 1:
+        if guard is not None:
+            question = next(challenges(base, rows, pool[0], guard), None)
+            if question is not None:
+                return {
+                    "status": "query",
+                    "input": list(GRID[question]),
+                    "challenge": guard,
+                }
         patch = groups[pool[0]]
         return {"status": "keep" if patch == base else "repair", "weights": patch}
     i = distinguish(pool)
@@ -109,17 +118,29 @@ if __name__ == "__main__":
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Replay resolved decisions with AnTT and antt-core",
+        help="Check one-edit agreement or inconsistency with AnTT and antt-core",
+    )
+    parser.add_argument(
+        "--guard",
+        choices=["two", "grid"],
+        help="Challenge a provisional decision against two edits or every unobserved point",
     )
     args = parser.parse_args()
     try:
         request = json.loads(args.request.read_text())
         base, rows = request["base"], request["rows"]
-        result = decide(base, rows)
+        result = decide(base, rows, args.guard)
         if args.check and "weights" in result:
             from solver.certificate import certify
 
             result["checked_project_sha256"] = certify(base, rows, result["weights"])
+            if args.guard:
+                result["proof_scope"] = "zero_or_one_edit_agreement"
+        if args.check and result["status"] == "inconsistent":
+            from solver.certificate import certify_refusals
+
+            result["checked_project_sha256"] = certify_refusals([(base, rows)])
+            result["proof_scope"] = "no_zero_or_one_edit_fits"
         print(json.dumps(result))
     except (KeyError, ValueError, TypeError) as error:
         parser.error(str(error))

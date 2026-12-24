@@ -38,6 +38,30 @@ result0 = refl
 """
 
 
+def refusals(cases):
+    if not cases:
+        raise ValueError("empty refusal batch")
+    body = [
+        "from native.Bool use all_below",
+        Path("solver/specs/Lib.antt").read_text(),
+        Path("solver/Refusal.antt").read_text(),
+    ]
+    for i, (base, rows) in enumerate(cases):
+        validate_base(base)
+        validate_rows(rows)
+        weights = vector(w + 3 for w in base)
+        observations = vector(v for x, y, z in rows for v in (x + 8, y + 8, z + 38253))
+        body.append(f"""result{i} : noSingle ({weights}) ({observations}) {len(rows)} ≡ true
+result{i} = refl""")
+    return "\n".join(body) + "\n"
+
+
+def certify_refusals(cases):
+    project = refusals(cases)
+    check(project, header="")
+    return hashlib.sha256(project.encode()).hexdigest()
+
+
 def certify(base, rows, patch):
     project = claim(base, rows, patch)
     check(project, header="")

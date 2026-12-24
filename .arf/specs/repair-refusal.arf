@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Detect an invalid one-edit assumption without expanding the repair budget."
+why = "Agreement among legal repairs does not establish that a legal repair exists for the true target."
+how = "Compare early decisions, uniform extra checks and challenges that eliminate the most remaining two-edit alternatives. Separate representable behaviors by full-grid replay."
+backup = "Abstain on ambiguity. Use the complete grid if no edit bound is trusted."
+[context]
+scope = ["2-2-2-1 networks with two distinct planted changes", "trusted labels", "one legal edit or identity"]
+non_goals = ["Training", "Guaranteed detection from an arbitrary partial sample"]
+inputs = "Base and oracle labels only"
+outputs = "Query, inconsistency, keep or one repair"
+acceptance = ["Seeds 414..416, one trial per unordered pair per seed", "Count wrong decisions and refusals at 5,17,64,289 labels", "Replay outside transcripts in Rattle", "Prove an indistinguishable prefix and a refusal"]
+tests = ["make solver-refusal", "make refusal-proof"]
+evidence = ["docs/refusal.md", "solver/refusal.json"]
+risks = ["Invisible damage", "Computational cost of the wider challenge set"]
+open_questions = []

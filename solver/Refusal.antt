@@ -1,0 +1,4 @@
+-- Include identity through the old value at any coordinate.
+abbrev noSingle : List ℕ → List ℕ → ℕ → Bool
+noSingle base rows n = all_below 15 (λ i. all_below 7 (λ k.
+  cond (fitsDeep (set base i k) rows n) false true))
