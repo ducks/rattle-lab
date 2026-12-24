@@ -75,8 +75,8 @@ def invalid(binary, path):
             raise ValueError("accepted invalid request")
 
 
-def trials():
-    rng = random.Random(410)
+def trials(seed=410):
+    rng = random.Random(seed)
     for _ in range(20):
         for index in range(15):
             target = [rng.randint(-3, 3) for _ in range(15)]

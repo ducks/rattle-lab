@@ -21,7 +21,7 @@ proofs: ## Check model proofs and require failure of negative controls
 audit: ## Validate ledgers, input snapshots and CLI workspace creation
 	sha256sum -c evidence.sha256 --quiet
 	python3 scripts/audit.py
-check: setup lint test audit proofs feedback ambiguity-smoke queries-smoke sufficiency-smoke depth-smoke inverse-smoke completeness solver-proof ## Offline verification in the pinned shell
+check: setup lint test audit proofs feedback ambiguity-smoke queries-smoke sufficiency-smoke depth-smoke inverse-smoke completeness solver-proof adaptive-proof ## Offline verification in the pinned shell
 plan: ## Analyze Bazel configuration only
 	python3 scripts/lab.py plan
 compare: ## Require the separately bootstrapped compiler
@@ -123,3 +123,10 @@ solver-thousand: solver-compare ## Measure searches through 1,001 weights
 solver-deep: solver-proof solver-compare ## Replay the 2-2-2-1 single-edit experiment
 	ulimit -c 0 && python3 -m solver.deep >target/deep.json
 	@echo 'Recovery and grid comparisons in target/deep.json'
+
+.PHONY: adaptive-proof solver-adaptive
+adaptive-proof: ## Check a resolved repair and reject two false claims
+	python3 -m solver.certificate
+solver-adaptive: solver-compare adaptive-proof ## Compare adaptive and random labels on fresh networks
+	python3 -m solver.adaptive_trials >target/adaptive.json
+	@echo 'Paired evidence in target/adaptive.json'

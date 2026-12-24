@@ -184,3 +184,15 @@ signed oracle on 900 trials across 300 synthetic networks. With 17 labels
 it recovered grid behavior in 220 of 235 visible faults, but forcing an
 edit also broke 9 of 65 already equivalent networks. See docs/deep.md
 for the checked counterexample, protocol and paired policy comparison.
+
+### Adaptive verification
+
+With up to one edit, ask for a distinguishing label until all remaining
+networks agree on the grid. At five labels, adaptive queries resolved
+891 of 900 fresh synthetic cases compared with 628 for random queries.
+Unresolved cases abstain. See [the experiment](docs/adaptive.md) for
+assumptions and the optional AnTT check of an individual decision.
+
+```sh
+python3 -m solver.adaptive --check solver/adaptive-example.json
+```

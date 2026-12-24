@@ -134,3 +134,9 @@ order = 22
 spec = "two-hidden"
 summary = "Test disconnected repair sets and check a two-hidden-layer evaluator."
 depends_on = ["thousand"]
+
+[[steps]]
+order = 23
+spec = "adaptive-deep"
+summary = "Resolve one-edit ambiguity by requesting distinguishing labels before committing."
+depends_on = ["two-hidden"]

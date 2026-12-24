@@ -50,7 +50,11 @@ def source():
         "solver/Encoder.antt",
         "solver/Search.antt",
         "solver/Deep.antt",
+        "solver/Agreement.antt",
+        "solver/Adaptive.antt",
     ):
+        if file == "solver/Adaptive.antt":
+            bodies.append(regression())
         for line in Path(file).read_text().splitlines():
             if line.startswith("from "):
                 module, names = line.split(" use ")
@@ -58,7 +62,7 @@ def source():
             else:
                 bodies.append(line)
     lines = [f"{module} use {', '.join(names)}" for module, names in imports.items()]
-    return "\n".join([*lines, *bodies, regression()])
+    return "\n".join([*lines, *bodies, ""])
 
 
 if __name__ == "__main__":

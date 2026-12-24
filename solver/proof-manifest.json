@@ -144,6 +144,54 @@
       "limitations": [
         "One required edit. No verified search, parsing or I/O."
       ]
+    },
+    {
+      "source_behavior": "Only keep or repair when every consistent zero- or one-edit candidate agrees on the grid.",
+      "source_evidence": "adaptive.py, ../scripts/test_adaptive.py and ../docs/adaptive.md",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "Truthful labels from this finite class, signed encoding, AnTT with native naturals and the host tools in ../docs/adaptive.md."
+      ],
+      "checker_result": "passed",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "adaptive.json reports 900 paired trials and 1510 Rattle comparisons.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/adaptive.md, adaptive-example.json and ../scripts/test_adaptive.py",
+      "id": "adaptive.agreement",
+      "scope": "model",
+      "formal_specification": "Agreement.antt consistentGrid",
+      "implementation": "certificate.py and Adaptive.antt",
+      "proof": "Closed checks of a two-label repair and the earlier regression after one and two extra labels.",
+      "checker_command": "make solver-proof adaptive-proof",
+      "checker_log": "adaptive.log",
+      "limitations": [
+        "Concrete model checks only. No proof of target membership or planner correctness."
+      ]
+    },
+    {
+      "source_behavior": "Only keep or repair when every consistent zero- or one-edit candidate agrees on the grid.",
+      "source_evidence": "adaptive.py, ../scripts/test_adaptive.py and ../docs/adaptive.md",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "Truthful labels from this finite class, signed encoding, AnTT with native naturals and the host tools in ../docs/adaptive.md."
+      ],
+      "checker_result": "passed",
+      "status": "tested",
+      "parity": "passed",
+      "parity_evidence": "adaptive.json reports 900 paired trials and 1510 Rattle comparisons.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/adaptive.md, adaptive-example.json and ../scripts/test_adaptive.py",
+      "id": "adaptive.policy",
+      "scope": "implementation",
+      "formal_specification": "Agreement.antt consistentGrid",
+      "implementation": "adaptive.py decide and adaptive_trials.py query",
+      "proof": "Paired finite experiments. No search implementation proof.",
+      "checker_command": "make solver-adaptive",
+      "checker_log": "adaptive.json",
+      "limitations": [
+        "Synthetic single-edit trials only. No universal label bound or optimality claim."
+      ]
     }
   ]
 }
