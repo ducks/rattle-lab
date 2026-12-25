@@ -126,3 +126,68 @@ trusted. No proof establishes compiler correctness, successful allocation,
 runtime bounds, equivalence of the Verus and AnTT semantics or behavior
 off the grid. The research compiler and proof tools provide experimental
 evidence. No production security guarantee follows.
+
+## How many answers matter?
+
+After the setup above, run these commands from the lab root.
+
+```sh
+make minimum-test
+python3 -B -m solver.adaptive --guard architecture --check target/minimum-case.json
+```
+
+This is a retrospective experiment on trial 0 of seed 418. The repair
+changes the first weight from 0 to −1. Assume truthful observations and
+the same bounded architecture as above. We ask for the fewest answers
+**from this recorded trace** that force the repaired behavior everywhere
+on the grid. Different parameters can still implement the same behavior.
+
+- **Sufficiency.** Rows 3, 4, 6, 13, 18, 19, 21, 22, 23 and 24
+  (one-based) suffice. The independent Verus-checked Rust search returned
+  true on just these ten. The final six in this list were adaptive queries.
+  Removing any one of those six even from the full trace permits a rival.
+- **Lower bound.** Each legal rival disagrees on some of the 24 rows.
+  Any sufficient subset must include a disagreement for every rival.
+  The search starts with greedy deletions, then repeatedly finds a smallest
+  set covering the known disagreements and asks for another rival.
+  A separate Python enumeration re-evaluated 26 rival networks and found
+  at least one fitting rival for each of the 1,307,504 nine-row subsets.
+  Smaller subsets inherit a rival from any nine-row superset.
+  This finite check trusts Python and the evaluator. Verus covers the
+  sufficiency checker only.
+
+`target/minimum.json` contains zero-based indices and rival parameters.
+`target/minimum-case.json` contains the reduced request. The second command
+replays AnTT agreement for permitted repairs and the independent architecture
+check. The experiment leaves open whether choosing freely from all 289 inputs
+would require fewer answers or how to discover the right ten in advance.
+
+The reduced replay returned `repair` with AnTT project digest
+`71e384246817dbc954835b26e14990a22551a9d38c6bfc1a1bfc27a953084878`.
+A separate comparison with the existing local Rattle executable returned
+the same edit. To repeat that comparison after building the binary with
+`make solver-compare`, run the following in the same shell. The negative
+control asks the enumeration to support a false minimum of eleven.
+
+```sh
+python3 -B - <<'PY'
+import json
+from pathlib import Path
+from solver.deep import compare
+from solver.minimum import check_lower_bound
+from solver.run import BINARY
+
+case = json.loads(Path("target/minimum-case.json").read_text())
+patch = compare(BINARY.resolve(), Path("target/minimum-request.json").resolve(),
+                case["base"], case["rows"])
+assert patch == [-1] + case["base"][1:]
+rows = json.loads(Path("solver/exhaustion-example.json").read_text())["rows"]
+witnesses = json.loads(Path("target/minimum.json").read_text())["witnesses"]
+try:
+    check_lower_bound(rows, witnesses, 11)
+except ValueError as error:
+    assert str(error) == "missing rival for smaller subset"
+else:
+    raise AssertionError("accepted false lower bound")
+PY
+```

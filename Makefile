@@ -155,3 +155,11 @@ verus-setup: ## Fetch the pinned Linux verifier and check the Rust source
 	python3 -B -m solver.exhaustion --fetch
 exhaustion-test: ## Verify the second search, mutations and frozen pilot (requires verus-setup)
 	python3 -B -m solver.exhaustion_trials
+
+.PHONY: minimum-test
+minimum-test: target/structure ## Minimize the frozen repair trace (requires verus-setup)
+	python3 -B -u -m solver.minimum
+
+.PHONY: question-test
+question-test: target/structure ## Check online and global question budgets (requires verus-setup)
+	python3 -B -u -m solver.questions

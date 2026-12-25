@@ -233,3 +233,10 @@ rustup toolchain install 1.100.1 --profile minimal
 make verus-setup exhaustion-test
 python3 -m solver.adaptive --guard architecture --check solver/exhaustion-example.json
 ```
+
+For the first pilot repair, [ten of the 24 answers suffice](docs/exhaustion.md#how-many-answers-matter).
+Run `make minimum-test` in the same environment to reproduce the subset search.
+
+[Planning questions from scratch](docs/questions.md) reduced this trial from
+16 queries to 10. With the target known, nine is the smallest possible
+set across the full grid. Run `make question-test` after Verus setup.

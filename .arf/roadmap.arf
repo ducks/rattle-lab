@@ -158,3 +158,9 @@ order = 26
 spec = "architecture-exhaustion"
 summary = "Independently check architecture exhaustion with source-verified Rust."
 depends_on = ["architecture-only"]
+
+[[steps]]
+order = 27
+spec = "question-budget"
+summary = "Compare the minimum teaching set over the full grid with an online repair from zero labels."
+depends_on = ["architecture-exhaustion"]

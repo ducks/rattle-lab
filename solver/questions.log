@@ -1,0 +1,12 @@
+python3 -B -u -m solver.questions
+online indices [102, 6, 44, 11, 28, 12, 93, 209, 256, 13] fixed [102, 6] rivals 21
+Lower bound passed, rejected inflated minimum
+{"status": "repair", "weights": [-1, -1, -3, -1, -2, -1, 2, 1, -2, -1, 3, -3, -2, 0, -1], "checked_project_sha256": "57fe3c45402627f288746e93371c8d606d3e58a194b06e4228bb9d070e8d9fd6", "exhaustion": {"verus": "0.2026.12.20.7c69201", "source_sha256": "e0b68592d8e97d84082e91ee7e8292f6866d58d206aec2aaf970e458c5def443", "input_sha256": "1ccaa3247a42a69804590ba2035c5e9a874c76bf3f2dc91e3a212da7d8d3b4dc"}, "proof_scope": "all_bounded_2_2_2_1_networks"}
+global indices [44, 11, 28, 12, 93, 209, 256, 0, 13] fixed [] rivals 26
+Lower bound passed, rejected inflated minimum
+{"status": "repair", "weights": [-1, -1, -3, -1, -2, -1, 2, 1, -2, -1, 3, -3, -2, 0, -1], "checked_project_sha256": "9c33ed6a6ff3b615c5a976117a2827476ea8d1c6c7eaf1db5c2dfe5d385f4ede", "exhaustion": {"verus": "0.2026.12.20.7c69201", "source_sha256": "e0b68592d8e97d84082e91ee7e8292f6866d58d206aec2aaf970e458c5def443", "input_sha256": "5a08309b878a017f1275a67008acb7b3d0894a86937a387220fbec35004bbb17"}, "proof_scope": "all_bounded_2_2_2_1_networks"}
+Rattle online 10 [-1, -1, -3, -1, -2, -1, 2, 1, -2, -1, 3, -3, -2, 0, -1]
+Rattle global 9 [-1, -1, -3, -1, -2, -1, 2, 1, -2, -1, 3, -3, -2, 0, -1]
+Existing policy from zero observations 16
+Stopped on contradictory third answer
+a15cc3547b2ebc9444e4634ac306150cf9325cfcdcece13233243ee0906b162c  target/solver-build/bazel-bin/solver/solver

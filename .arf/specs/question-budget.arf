@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Separate retrospective question minimization from learning by asking."
+why = "An identifying subset need not be discoverable without knowing the answers."
+how = "Construct rival networks, cover their disagreements, then independently replay both bounds."
+backup = "Report only bounds when search cannot finish."
+[context]
+scope = ["Seed 418 trial zero", "All 289 inputs", "All bounded 2-2-2-1 networks"]
+non_goals = ["Verified compilation", "Optimal decision tree", "New held-out benchmark"]
+inputs = "Damaged network and truthful oracle"
+outputs = "Query traces, rival witnesses and checked repairs"
+acceptance = ["Count every actual query", "Reject a false minimum", "Verify sufficiency independently"]
+tests = ["make question-test"]
+evidence = ["docs/questions.md", "solver/questions.log"]
+risks = ["Search cost", "Selection bias"]
+open_questions = []
