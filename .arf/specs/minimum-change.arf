@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Minimize additions among minimum-size final suites for the ten shrinking transfers."
+why = "A smaller suite may require asking new questions even if the original suite still works."
+how = "Search in increasing edit cost using rival witnesses and exhaustive endpoint queries."
+backup = "Report bounds if a case exceeds the declared query limit."
+[context]
+scope = ["Ten recorded shrinking transfers", "Fixed 17 by 17 endpoint"]
+non_goals = ["New holdout", "Certified executable"]
+inputs = "docs/minimum-change-protocol.md"
+outputs = "Per-case lower and upper bounds on new inputs"
+acceptance = ["Replay selected suites", "Validate every returned rival", "Compare with exhaustive small controls"]
+tests = ["make minimum-change", "make check"]
+evidence = ["solver/minimum-change.json", "docs/minimum-change.md"]
+risks = ["Trusted enumeration", "Cost of candidate refinement"]
+open_questions = []

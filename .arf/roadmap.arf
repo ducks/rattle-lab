@@ -230,3 +230,9 @@ order = 38
 spec = "interval"
 summary = "Check the interval argument and separate suite reuse from minimum-count stability."
 depends_on = ["plateau"]
+
+[[steps]]
+order = 39
+spec = "minimum-change"
+summary = "Measure how many new questions a shortest final suite requires."
+depends_on = ["interval"]
