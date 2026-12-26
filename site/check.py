@@ -74,3 +74,16 @@ for study in studies:
             assert any(a.endswith(artifact) for a in study["artifacts"])
         assert "prove" in study["command"]
 print(len(urls), "pages checked,", len(manifest["files"]), "files hashed")
+
+series = [s for s in studies if s["id"] in {"RL-008", "RL-009", "RL-010"}]
+assert len(series) == 3
+for route in ("", "experiments", "notes"):
+    markup = (ROOT / route / "index.html").read_text()
+    assert "Negative Result" in markup
+    for s in series:
+        assert markup.count(f'experiments/{s["slug"]}/"') == 1
+for s in series:
+    markup = (ROOT / "experiments" / s["slug"] / "index.html").read_text()
+    assert '<figure class="comparison">' in markup
+    if s["id"] == "RL-010":
+        assert '<p class="stamp">Negative Result · Tested</p>' in markup
