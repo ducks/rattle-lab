@@ -236,3 +236,9 @@ order = 39
 spec = "minimum-change"
 summary = "Measure how many new questions a shortest final suite requires."
 depends_on = ["interval"]
+
+[[steps]]
+order = 40
+spec = "boundary"
+summary = "Separate forced use of the larger domain from replacement of old tests."
+depends_on = ["minimum-change"]

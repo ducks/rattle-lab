@@ -1,0 +1,15 @@
+-- Appended to Interval.antt. Even a completely different suite drawn
+-- from a must pay the old minimum if it suffices on the larger domain.
+oldFloor : (f : ℕ → ℕ) (g : ℕ → ℕ → ℕ) (a b : ℕ → Bool) (k : ℕ) →
+  inside a b → floorCost f g a a k →
+  (n : ℕ) (t : ℕ → ℕ) → legal a n t → forces f g b n t → k ≤ n
+oldFloor f g a b k ab lower n t valid resolves =
+  lower n t valid (λ r agree x hx. resolves r agree x (ab x hx))
+
+-- A single transferring old suite suffices to show that every suite
+-- resolving a also resolves b, for the same target and rival family.
+allTransfer : (f : ℕ → ℕ) (g : ℕ → ℕ → ℕ) (a b : ℕ → Bool)
+  (k : ℕ) (s : ℕ → ℕ) → legal a k s → forces f g b k s →
+  (n : ℕ) (t : ℕ → ℕ) → forces f g a n t → forces f g b n t
+allTransfer f g a b k s valid upper n t early r agree =
+  upper r (λ i bound. early r agree (s i) (valid i bound))

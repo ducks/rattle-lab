@@ -299,3 +299,8 @@ Run `make interval` and `make interval-swap`.
 ten suites could shrink by one through deletion alone. All ten needed
 new questions. Run `make minimum-change` to replay the search and check
 every cheaper edit against the recorded rivals.
+
+[When one question catches two mistakes](docs/boundary.md) explains why
+shrinking forces a move outside the original grid. Among 4,824 possible
+starts across ten cases, hindsight saved one more question in total.
+Run `make boundary` to check the rule and replay the two-rival example.

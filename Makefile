@@ -289,3 +289,9 @@ minimum-change: plateau-inputs target/plateau ## Replay the minimum number of ne
 	sha256sum -c solver/minimum-change-frozen.sha256
 	python3 -m solver.minimum_change
 	python3 -m solver.minimum_audit
+
+.PHONY: boundary
+boundary: plateau-inputs target/plateau ## Separate outside inputs from choice of early tests
+	sha256sum -c solver/minimum-change-frozen.sha256
+	python3 -m solver.boundary
+	python3 -m solver.boundary_pair
