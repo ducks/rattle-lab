@@ -993,3 +993,42 @@ output {
   stroke: currentColor;
   stroke-width: 2;
 }
+
+.comparison {
+  margin: 2em 0;
+  border-block: 1px solid var(--green);
+  padding: 1.25em 0;
+}
+.comparison figcaption {
+  font-weight: bold;
+}
+.comparison dl > div {
+  display: grid;
+  grid-template-columns: 8em 1fr;
+  align-items: center;
+  gap: 0.5em;
+  margin-block: 0.5em;
+}
+.comparison dd {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 5ch;
+  align-items: center;
+  gap: 1ch;
+  font: 16px var(--mono);
+  text-align: right;
+}
+.comparison i {
+  height: 0.85em;
+  background: var(--green);
+}
+.comparison p {
+  font-size: 16px;
+  margin-bottom: 0;
+}
+@media (max-width: 540px) {
+  .comparison dl > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

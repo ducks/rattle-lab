@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When to Trust the Group Forecast · Rattle Labs — Moist Research</title><meta name="description" content="Switching strategies led in both groups of 24 networks when we averaged over tied choices. On the actual picks, two strategies tied.">
+<link rel="canonical" href="https://research.getmoist.dev/rattle/experiments/switch-forecast/">
+<meta property="og:title" content="When to Trust the Group Forecast · Rattle Labs — Moist Research"><meta property="og:description" content="Switching strategies led in both groups of 24 networks when we averaged over tied choices. On the actual picks, two strategies tied.">
+<meta property="og:url" content="https://research.getmoist.dev/rattle/experiments/switch-forecast/"><meta property="og:type" content="website">
+<meta property="og:image" content="https://research.getmoist.dev/rattle/assets/rattle-hero.png">
+<script src="../../theme.js"></script><link rel="stylesheet" href="../../style.css"><script defer src="../../lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="https://research.getmoist.dev/" class="parent"><img width="230" height="62" src="../../assets/moist-research.png" alt="Moist Research"></a>
+<span class="slash" aria-hidden="true">/</span><a href="../../" class="brand">Rattle Labs</a>
+<nav aria-label="Research"><a href="../../experiments/" aria-current="location">Experiments</a><a href="../../examples/">Examples</a><a href="../../notes/">Notes</a><a href="../../papers/">Papers</a><a href="../../about/">About</a><a class="terminal" href="https://github.com/ducks/rattle-lab" aria-label="Rattle Lab source on GitHub">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="m4 6 6 6-6 6M15 6v12"/>
+</svg></a></nav>
+<button class="theme" hidden aria-label="Dark mode" aria-pressed="false">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+<g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+</svg></button></header>
+<main id="main"><article class="sheet"><div class="heading"><p class="eyebrow">RL-008 / Weight space</p><h1>When to Trust the Group Forecast</h1><p>Can a small sample tell us which method will find a better test?</p></div><div class="paper"><p class="stamp">Exploratory · Tested</p>
+    <h2>Contract</h2><p>Start with the fewest questions needed to identify a network’s answers on a 7 × 7 grid. Pick one of 240 points outside it. Count a success only if asking that question and rearranging the old tests brings the total down.</p><figure class="comparison"><figcaption>Suites shortened across 48 targets</figcaption>
+    <dl><div><dt>Switch</dt><dd><i aria-hidden="true" style="width:89.116%"></i>17.82</dd></div><div><dt>Group</dt><dd><i aria-hidden="true" style="width:75.869%"></i>15.17</dd></div><div><dt>Pair</dt><dd><i aria-hidden="true" style="width:79.726%"></i>15.95</dd></div><div><dt>Single</dt><dd><i aria-hidden="true" style="width:78.983%"></i>15.80</dd></div></dl><p>Each method can give several questions its highest score. We average their outcomes for each network, then add those averages.</p></figure>
+    <h2>Implementation</h2><p>We tried 450 nearby networks first. The group method looks for a shorter suite across all of them. If it predicts a saving, we use its choice. Otherwise we ask the question that catches the most individual error patterns. The pair method looks for two mistakes that never overlap on the original grid.</p>
+    <pre><code><b>def</b> branch(gain):
+    <b>return</b> &quot;group&quot; <b>if</b> gain &gt; <b>0</b> <b>else</b> &quot;single&quot;</code></pre>
+    <h2>Evidence</h2><p>The switch led on both batches when we averaged over equally rated questions. The actual picks tied the pair method at 16 successes each. In one case the switch cut 24 tests to seven. AnTT checked why each old perimeter point was necessary and why six old questions were still needed alongside the new one.</p><ul><li><a href="../../records/solver/switch_predict.py.txt">solver/switch_predict.py</a> <small>SHA256 8d8d8583eadf</small></li><li><a href="../../records/docs/switch-forecast.md.txt">docs/switch-forecast.md</a> <small>SHA256 548d22e37269</small></li><li><a href="../../records/docs/switch-forecast-protocol.md.txt">docs/switch-forecast-protocol.md</a> <small>SHA256 b204010ab444</small></li><li><a href="../../records/solver/switch-choices.json.txt">solver/switch-choices.json</a> <small>SHA256 8ca02d956d9e</small></li><li><a href="../../records/solver/switch-results.json.txt">solver/switch-results.json</a> <small>SHA256 9607486f0cc6</small></li><li><a href="../../records/solver/switch-forecast.log.txt">solver/switch-forecast.log</a> <small>SHA256 09cadaa5f80c</small></li><li><a href="../../records/solver/switch_score.py.txt">solver/switch_score.py</a> <small>SHA256 8833a2a61730</small></li><li><a href="../../records/solver/switch_audit.py.txt">solver/switch_audit.py</a> <small>SHA256 7b2b3f680a3d</small></li><li><a href="../../records/solver/switch-frozen.sha256.txt">solver/switch-frozen.sha256</a> <small>SHA256 fb80ef0804c8</small></li></ul>
+    <h2>What we trust</h2><p>Each of 15 network parameters can be −1, 0 or 1. We checked successful picks against all 14,348,907 settings. We trust the search code and its correspondence with the mathematical model.</p>
+    <h2>Limits</h2><p>The switch chose the group method only eight times. Its lead in the second batch was 0.28 expected successes. The pair method found a six-test solution in the example where the switch needed seven. Both counted as one success.</p>
+    <h2>Reproduce the check</h2><p>From the <a href="https://github.com/ducks/rattle-lab">rattle-lab repository</a> on x86-64 Linux, use the pinned Nix shell. Match the local files to the linked records first.</p>
+    <pre class="commands"><code>nix develop . -c bash -ec 'make switch-forecast'</code></pre>
+
+    <p class="meta">Lab snapshot · see file hashes below<br>Rattle / AnTT 3237c1496bb7566637d2bacf51c67d8c984d4e56<br>Reviewed 2026-12-26</p>
+    <h2>Related experiments</h2><a class="row" href="../../experiments/net-savings/"><span class="eyebrow">RL-009 / Weight space</span>
+    <strong>How Many Tests Can One Question Save? →</strong><span>We counted every test saved or added. Sampling led after averaging ties, while the pair method saved one more test on the actual picks.</span>
+    <small>Exploratory · Tested</small></a><a class="row" href="../../experiments/abstention/"><span class="eyebrow">RL-010 / Weight space</span>
+    <strong>When Should We Leave the Tests Alone? →</strong><span>Skipping 25 questions avoided four extra tests and missed five chances to save one. The other 16 skips made no difference.</span>
+    <small>Negative Result · Tested</small></a></div></article></main>
+<footer><a href="https://research.getmoist.dev/">← Moist Research</a><p>Rattle Labs is an independent Moist Research project and is not affiliated with Anthropic. Third-party project names are used descriptively.</p><a href="https://github.com/ducks/rattle-lab">Source ↗</a></footer></body></html>
