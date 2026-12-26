@@ -306,3 +306,10 @@ pair-forecast: target/pair-layers target/plateau ## Score frozen outside questio
 	python3 -m solver.pair_predict
 	python3 -m solver.pair_score
 	python3 -m solver.pair_audit
+
+.PHONY: group-forecast
+group-forecast: target/pair-layers ## Score group, pair and individual rules on two frozen panels
+	sha256sum -c solver/group-frozen.sha256
+	python3 -m solver.group_predict
+	python3 -m solver.group_score
+	python3 -m solver.group_audit

@@ -309,3 +309,7 @@ Run `make boundary` to check the rule and replay the two-rival example.
 guesses from 450 neighbors before searching the ternary family. Two
 rules each saved tests on eight of 24 targets. One case defeated the
 pair metric on every successful point. Run `make pair-forecast`.
+
+[When does the whole group help?](docs/group-forecast.md) compares
+three rules on 48 fresh targets. The group rule led on frozen guesses
+and trailed the pair rule after averaging ties. Run `make group-forecast`.
