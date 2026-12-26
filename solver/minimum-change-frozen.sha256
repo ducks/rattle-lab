@@ -1,0 +1,4 @@
+9d89adbf46589d9feefdee80bfbb9526238439b4b2ba5801f689e7d7ae735ac8  docs/minimum-change-protocol.md
+e9b7f4e49cd06f7dac1a1a9924b71cd94c1a8a401af8b6f1819c88cb85d36823  solver/interval.json
+c445b83b5164e9a96073c85d08d1b88054653174297b2fe3da2f753445146ab8  solver/plateau-second.json
+6568b474f362c177d99651b74324812aab8bb5770e8ea6071eeb4428948411db  solver/plateau-stress.json

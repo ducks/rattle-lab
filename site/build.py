@@ -22,6 +22,7 @@ BASE = "https://research.getmoist.dev/rattle/"
 REV = (ROOT / "repair/revision").read_text().strip()
 DATA = tomllib.loads((SITE / "catalog.toml").read_text())
 STUDIES = {s["id"]: s for s in DATA["study"]}
+SERIES = [STUDIES[key] for key in ("RL-008", "RL-009", "RL-010")]
 LEAD = "Proof-first experiments in programming, verification and agent-assisted engineering."
 NAV = ["Experiments", "Examples", "Notes", "Papers", "About"]
 DISCLOSURE = "Rattle Labs is an independent Moist Research project and is not affiliated with Anthropic. Third-party project names are used descriptively."
@@ -137,7 +138,9 @@ def home():
     <section class="experiments"><div class="section-head"><div><p class="eyebrow">EXPERIMENTS</p>
     <h2>Current Experiments</h2></div><a href="@/experiments/">View All Experiments →</a></div>
     {cards(studies[:4])}</section>
-    <section class="sheet"><h2>How many tests are enough?</h2>{rows(reversed(studies[4:]))}
+    <section class="sheet"><p class="eyebrow">FORECASTING SERIES</p>
+    <h2>Is one more question worth asking?</h2>{rows(SERIES)}
+    <h2>How many tests are enough?</h2>{rows(reversed([s for s in studies[4:] if s not in SERIES]))}
     <a class="button primary" href="@/examples/">Try the grid experiment →</a></section>""",
     )
 
@@ -194,6 +197,46 @@ def swap_figure():
     <details><summary>Show the solution</summary>Move (0, −2) to (1, −3). Keep the other six tests.</details></figcaption></figure>"""
 
 
+def comparison(study):
+    """Read the same 48 archived outcomes that accompany the page."""
+    from solver import abstain_score, net_score, switch_score
+
+    choices, results = (
+        json.loads((ROOT / file).read_text()) for file in study["artifacts"][3:5]
+    )
+    cases = list(zip(choices, results, strict=True))
+    assert len(cases) == 48 and all(c["code"] == r["code"] for c, r in cases)
+    if study["id"] == "RL-008":
+        values = switch_score.panel(choices, results)[2:6]
+        labels = ["Switch", "Group", "Pair", "Single"]
+        unit = "Suites shortened"
+        expected = ["17.82", "15.17", "15.95", "15.80"]
+    elif study["id"] == "RL-009":
+        values = [
+            sum(net_score.expected(c, r, key) for c, r in cases)
+            for key in ("sample", "pair", "switch", "single", "group")
+        ]
+        labels = ["Sampling", "Pair", "Switch", "Single", "Group"]
+        unit = "Tests saved"
+        expected = ["12.74", "10.48", "6.19", "6.19", "5.73"]
+    else:
+        a, b = (
+            abstain_score.metrics(batch, "positive", False)
+            for batch in (cases[:24], cases[24:])
+        )
+        values = [a[i] + b[i] for i in (2, 1, 3)]
+        labels = ["Always ask", "Ask if positive", "Random subset"]
+        unit = "Tests saved"
+        expected = ["15.52", "11.80", "7.79"]
+    assert [f"{float(v):.2f}" for v in values] == expected
+    bars = "".join(
+        f'<div><dt>{label}</dt><dd><i aria-hidden="true" style="width:{float(value) * 5:.3f}%"></i>{float(value):.2f}</dd></div>'
+        for label, value in zip(labels, values, strict=True)
+    )
+    return f"""<figure class="comparison"><figcaption>{unit} across 48 targets</figcaption>
+    <dl>{bars}</dl><p>Each method can give several questions its highest score. We average their outcomes for each network, then add those averages.</p></figure>"""
+
+
 def detail(s):
     artifacts = ""
     for name in s["artifacts"]:
@@ -209,6 +252,8 @@ def detail(s):
         .splitlines()[first - 1 : last]
     )
     extra = swap_figure() if s["id"] == "RL-007" else ""
+    if s in SERIES:
+        extra = comparison(s)
     if s["id"] == "RL-005":
         extra = '<p><a href="https://arxiv.org/abs/1502.04340">Zamaraeva, Example 5 ↗</a> · <a href="@/examples/">Play the grid →</a></p>'
     source = s.get("source", LAB)
@@ -224,7 +269,7 @@ def detail(s):
     <h2>Limits</h2><p>{e(s["limits"])}</p>
     <h2>Reproduce the check</h2><p>From the <a href="{source}">{source.split("/")[-1]} repository</a> on x86-64 Linux, use the pinned Nix shell. Match the local files to the linked records first.</p>
     <pre class="commands"><code>nix develop {s.get("shell", ".")} -c bash -ec '{e(s["command"])}'</code></pre>
-    {"<p>Executable comparisons require a separate compiler bootstrap. See the linked toolchain instructions before running <code>make compare</code>.</p>" if "docs/toolchain.md" in s["artifacts"] else ""}
+{"<p>Executable comparisons require a separate compiler bootstrap. See the linked toolchain instructions before running <code>make compare</code>.</p>" if "docs/toolchain.md" in s["artifacts"] else ""}
     <p class="meta">{version}<br>Rattle / AnTT {REV}<br>Reviewed {DATA["reviewed"]}</p>
     <h2>Related experiments</h2>{rows(STUDIES[i] for i in s["related"])}</div>"""
     page(
@@ -302,7 +347,7 @@ def build():
         (
             "Experiments",
             "Follow a claim from its original question to the evidence and the limits of the result.",
-            rows(STUDIES.values()),
+            rows(SERIES) + rows(s for s in STUDIES.values() if s not in SERIES),
         ),
         (
             "Examples",
@@ -312,7 +357,7 @@ def build():
         (
             "Notes",
             "Observations from the lab notebook, newest first.",
-            f"<h2>26 December 2026</h2>{rows([STUDIES['RL-007']], 'result')}<h2>25 December 2026</h2>{rows([STUDIES['RL-006'], STUDIES['RL-005']], 'result')}<h2>20 December 2026</h2>{rows([STUDIES['RL-003'], STUDIES['RL-002']], 'result')}",
+            f"<h2>26 December 2026</h2>{rows([*SERIES, STUDIES['RL-007']], 'result')}<h2>25 December 2026</h2>{rows([STUDIES['RL-006'], STUDIES['RL-005']], 'result')}<h2>20 December 2026</h2>{rows([STUDIES['RL-003'], STUDIES['RL-002']], 'result')}",
         ),
         (
             "Papers",
@@ -324,7 +369,7 @@ def build():
             "Proof first. Implementation second.",
             f"""<h2>What counts as evidence?</h2><p>First record what the original program does. Then write down what the replacement must guarantee. A test compares answers on chosen inputs. A proof checks a claim about a precise model. We also try to get a deliberately wrong claim past the checker.</p>
     <h2>Four research tracks</h2><p><strong>Rewrite</strong> captures behavior before migration. <strong>Verify</strong> asks which guarantees a checker can establish. <strong>Weight space</strong> studies how changing numbers in a network changes its answers. <strong>Engineering²</strong> studies the engineering process itself, including how people and agents repair failed proofs.</p>
-    <h2>Reading the records</h2><p>Proposed work awaits a run. Tested results cover the stated cases. Mechanically proven refers only to the cited model property. Blocked work retains its unresolved obligation.</p><p>Rattle is a research preview. A correct theorem can still describe the wrong program. We trust the toolchain and report compiler acceptance separately. These results offer no production security guarantee.</p><p>{DISCLOSURE} The flag is concept artwork.</p>""",
+    <h2>Reading the records</h2><p>Proposed work awaits a run. Tested results cover the stated cases. Mechanically proven refers only to the cited model property. Blocked work retains its unresolved obligation. Negative Result means the hypothesis failed its stated comparison.</p><p>Rattle is a research preview. A correct theorem can still describe the wrong program. We trust the toolchain and report compiler acceptance separately. These results offer no production security guarantee.</p><p>{DISCLOSURE} The flag is concept artwork.</p>""",
         ),
     ]
     for title, description, content in pages:

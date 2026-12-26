@@ -1,0 +1,39 @@
+sha256sum -c solver/plateau-frozen.sha256
+docs/plateau-protocol.md: OK
+solver/plateau_predict.py: OK
+solver/plateau-forecast.json: OK
+sha256sum -c solver/plateau-second.sha256
+docs/plateau-followup.md: OK
+solver/plateau_filter.py: OK
+sha256sum -c solver/plateau-stress.sha256
+docs/plateau-stress.md: OK
+solver/plateau_stress.py: OK
+sha256sum -c solver/minimum-change-frozen.sha256
+docs/minimum-change-protocol.md: OK
+solver/interval.json: OK
+solver/plateau-second.json: OK
+solver/plateau-stress.json: OK
+python3 -m solver.boundary
+AnTT and core checked oldFloor and allTransfer ce5547a75dd1ed9caab7e1bbb0525688dde6a0683b3f8f2250955b7b72f2331c
+Rejected TypeMismatch: expected type `legal a n t`, but this has type `legal b n t` (in `oldFloor`)
+batch index side starts fixed outside flexible
+fresh 2 7 8 3 2 3
+fresh 4 5 20 2 1 2
+fresh 6 7 8 3 2 3
+fresh 10 9 1954 2 2 2
+fresh 18 9 60 2 2 2
+fresh 22 7 919 2 1 1
+fresh 23 5 45 2 2 2
+stress 6 7 6 1 1 1
+stress 19 9 1786 2 2 2
+stress 23 5 18 1 1 1
+Boundary records matched
+python3 -m solver.boundary_pair
+(0, 0) [1, 0, 1]
+(-3, -3) [0, 0, -2]
+(0, -1) [2, 2, 2]
+(1, 2) [1, 1, 1]
+(2, -3) [7, 7, 7]
+(-4, -5) [0, 1, -2]
+AnTT and core checked disjoint errors and six triples f520ac95d8b204b887c2708da1b08f1b10872a1fb8c9830be7dddebba332eb3c
+Rejected disjointness on 11x11

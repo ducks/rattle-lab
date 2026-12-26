@@ -1,0 +1,99 @@
+sha256sum -c solver/abstain-frozen.sha256
+docs/abstention-protocol.md: OK
+solver/abstain_predict.py: OK
+solver/abstain_score.py: OK
+solver/abstain-choices.json: OK
+solver/net_predict.py: OK
+solver/net_score.py: OK
+solver/switch_predict.py: OK
+solver/group_predict.py: OK
+solver/pair_predict.py: OK
+solver/pair_score.py: OK
+solver/pair_layers.rs: OK
+solver/plateau_predict.py: OK
+solver/plateau.py: OK
+solver/plateau_stress.py: OK
+solver/plateau_filter.py: OK
+solver/deep.py: OK
+solver/plateau.rs: OK
+python3 -m solver.abstain_predict
+Both panels matched
+python3 -m solver.abstain_score
+index local_sum old_count selected_id signed_gain
+0 5 6 205 0
+1 0 4 131 0
+2 0 10 130 0
+3 9 8 235 4
+4 2 8 245 0
+5 3 4 200 0
+6 1 11 202 1
+7 0 5 254 0
+8 0 7 248 1
+9 6 8 238 1
+10 4 4 274 0
+11 0 4 57 -1
+12 0 11 95 1
+13 5 8 152 0
+14 0 5 271 0
+15 0 8 270 0
+16 0 5 180 0
+17 1 4 277 0
+18 0 6 210 0
+19 13 7 262 1
+20 11 4 244 0
+21 1 4 234 0
+22 0 8 159 1
+23 2 11 153 1
+24 2 8 180 -1
+25 0 10 69 -1
+26 0 10 182 1
+27 0 4 153 -1
+28 13 6 206 1
+29 16 4 208 0
+30 13 4 189 -1
+31 0 4 191 0
+32 0 10 95 1
+33 2 10 130 0
+34 0 8 266 0
+35 7 11 207 1
+36 5 5 238 1
+37 0 4 90 0
+38 0 8 171 0
+39 0 6 107 0
+40 0 5 86 0
+41 0 3 204 0
+42 6 7 213 1
+43 2 7 61 0
+44 0 8 87 0
+45 0 10 139 0
+46 -5 4 107 -1
+47 12 8 235 2
+panel rule buys net always matched avoided retainedLoss missed ceiling
+Tie average
+A positive 13 7.83333 10.59309 5.73792 0.8094 0.16667 3.56916 11.56916
+B positive 10 3.96667 4.93018 2.05424 1.38688 1.4 2.3504 7.71707
+Total positive 23 11.8 15.52327 7.79217 2.19629 1.56667 5.91956 19.28623
+Consistent improvement False
+A nonnegative 24 10.59309 10.59309 10.59309 0.0 0.97607 0.0 11.56916
+B nonnegative 23 4.96352 4.93018 4.72476 0.03333 2.75355 0.0 7.71707
+Total nonnegative 47 15.55661 15.52327 15.31785 0.03333 3.72962 0.0 19.28623
+A quarter 7 5.83333 10.59309 3.08965 0.8094 0.16667 5.56916 11.56916
+B quarter 7 4.9 4.93018 1.43797 2.38688 0.4 2.41707 7.71707
+Total quarter 14 10.73333 15.52327 4.52762 3.19629 0.56667 7.98623 19.28623
+Frozen
+A positive 13 8.0 10.0 5.41667 1.0 0.0 3.0 11.0
+B positive 10 4.0 3.0 1.25 3.0 2.0 2.0 8.0
+Total positive 23 12.0 13.0 6.66667 4.0 2.0 5.0 19.0
+A nonnegative 24 10.0 10.0 10.0 0.0 1.0 0.0 11.0
+B nonnegative 23 4.0 3.0 2.875 1.0 4.0 0.0 8.0
+Total nonnegative 47 14.0 13.0 12.875 1.0 5.0 0.0 19.0
+A quarter 7 6.0 10.0 2.91667 1.0 0.0 5.0 11.0
+B quarter 7 5.0 3.0 0.875 4.0 1.0 2.0 8.0
+Total quarter 14 11.0 13.0 3.79167 5.0 1.0 7.0 19.0
+48 unique selected and best suites checked against all vectors
+48 old suites checked against all vectors
+python3 -m solver.abstain_audit
+25 14241706 (2, 4) AnTT and core checked ten disjoint rivals and outside hit count 0 61d415acf0f0cb7fa48006228b33e9f88295a79b1e6d7a981f60f6100db8cbdf
+Rejected one hit
+26 11193817 (-7, 6) AnTT and core checked ten disjoint rivals and outside hit count 2 52fe26bf0efa998b913d89162facc8778edbe894951bca23eb28b496a80e5984
+Rejected one hit

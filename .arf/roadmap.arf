@@ -230,3 +230,45 @@ order = 38
 spec = "interval"
 summary = "Check the interval argument and separate suite reuse from minimum-count stability."
 depends_on = ["plateau"]
+
+[[steps]]
+order = 39
+spec = "minimum-change"
+summary = "Measure how many new questions a shortest final suite requires."
+depends_on = ["interval"]
+
+[[steps]]
+order = 40
+spec = "boundary"
+summary = "Separate forced use of the larger domain from replacement of old tests."
+depends_on = ["minimum-change"]
+
+[[steps]]
+order = 41
+spec = "pair-forecast"
+summary = "Forecast a question that catches previously separate errors before enumerating the family."
+depends_on = ["boundary"]
+
+[[steps]]
+order = 42
+spec = "group-forecast"
+summary = "Predict suite savings by solving the whole local cover problem."
+depends_on = ["pair-forecast"]
+
+[[steps]]
+order = 43
+spec = "switch-forecast"
+summary = "Use group forecasts only for positive local gains, falling back to individual errors."
+depends_on = ["group-forecast"]
+
+[[steps]]
+order = 44
+spec = "net-savings"
+summary = "Optimize signed tests saved and measure the gap to the best outside question."
+depends_on = ["switch-forecast"]
+
+[[steps]]
+order = 45
+spec = "abstention"
+summary = "Test whether predicted savings justify paying for an outside question."
+depends_on = ["net-savings"]

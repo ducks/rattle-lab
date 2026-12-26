@@ -1,0 +1,338 @@
+[
+ {
+  "code": 1974837,
+  "sets": 33,
+  "single": {
+   "point": 135,
+   "peak": 31,
+   "ties": 10
+  },
+  "pair": {
+   "point": 150,
+   "peak": 2,
+   "ties": 15
+  }
+ },
+ {
+  "code": 9986749,
+  "sets": 10,
+  "single": {
+   "point": 86,
+   "peak": 5,
+   "ties": 5
+  },
+  "pair": {
+   "point": 265,
+   "peak": 2,
+   "ties": 10
+  }
+ },
+ {
+  "code": 13627467,
+  "sets": 8,
+  "single": {
+   "point": 220,
+   "peak": 6,
+   "ties": 15
+  },
+  "pair": {
+   "point": 130,
+   "peak": 1,
+   "ties": 18
+  }
+ },
+ {
+  "code": 4192854,
+  "sets": 10,
+  "single": {
+   "point": 120,
+   "peak": 4,
+   "ties": 80
+  },
+  "pair": {
+   "point": 94,
+   "peak": 1,
+   "ties": 30
+  }
+ },
+ {
+  "code": 7965591,
+  "sets": 6,
+  "single": {
+   "point": 78,
+   "peak": 3,
+   "ties": 15
+  },
+  "pair": {
+   "point": 78,
+   "peak": 1,
+   "ties": 15
+  }
+ },
+ {
+  "code": 9875196,
+  "sets": 15,
+  "single": {
+   "point": 201,
+   "peak": 9,
+   "ties": 46
+  },
+  "pair": {
+   "point": 175,
+   "peak": 2,
+   "ties": 6
+  }
+ },
+ {
+  "code": 14079657,
+  "sets": 31,
+  "single": {
+   "point": 189,
+   "peak": 27,
+   "ties": 2
+  },
+  "pair": {
+   "point": 198,
+   "peak": 1,
+   "ties": 15
+  }
+ },
+ {
+  "code": 9693291,
+  "sets": 11,
+  "single": {
+   "point": 96,
+   "peak": 7,
+   "ties": 42
+  },
+  "pair": {
+   "point": 274,
+   "peak": 1,
+   "ties": 30
+  }
+ },
+ {
+  "code": 9343436,
+  "sets": 31,
+  "single": {
+   "point": 250,
+   "peak": 23,
+   "ties": 36
+  },
+  "pair": {
+   "point": 260,
+   "peak": 6,
+   "ties": 12
+  }
+ },
+ {
+  "code": 12632228,
+  "sets": 6,
+  "single": {
+   "point": 185,
+   "peak": 3,
+   "ties": 10
+  },
+  "pair": {
+   "point": 185,
+   "peak": 0,
+   "ties": 240
+  }
+ },
+ {
+  "code": 1745444,
+  "sets": 18,
+  "single": {
+   "point": 143,
+   "peak": 8,
+   "ties": 4
+  },
+  "pair": {
+   "point": 139,
+   "peak": 1,
+   "ties": 26
+  }
+ },
+ {
+  "code": 12329802,
+  "sets": 9,
+  "single": {
+   "point": 148,
+   "peak": 6,
+   "ties": 10
+  },
+  "pair": {
+   "point": 148,
+   "peak": 2,
+   "ties": 30
+  }
+ },
+ {
+  "code": 8454772,
+  "sets": 27,
+  "single": {
+   "point": 278,
+   "peak": 24,
+   "ties": 15
+  },
+  "pair": {
+   "point": 190,
+   "peak": 0,
+   "ties": 240
+  }
+ },
+ {
+  "code": 13666667,
+  "sets": 17,
+  "single": {
+   "point": 206,
+   "peak": 9,
+   "ties": 26
+  },
+  "pair": {
+   "point": 206,
+   "peak": 1,
+   "ties": 30
+  }
+ },
+ {
+  "code": 1816440,
+  "sets": 8,
+  "single": {
+   "point": 247,
+   "peak": 7,
+   "ties": 19
+  },
+  "pair": {
+   "point": 247,
+   "peak": 2,
+   "ties": 10
+  }
+ },
+ {
+  "code": 2665681,
+  "sets": 19,
+  "single": {
+   "point": 89,
+   "peak": 16,
+   "ties": 34
+  },
+  "pair": {
+   "point": 258,
+   "peak": 0,
+   "ties": 240
+  }
+ },
+ {
+  "code": 10257380,
+  "sets": 33,
+  "single": {
+   "point": 135,
+   "peak": 29,
+   "ties": 6
+  },
+  "pair": {
+   "point": 135,
+   "peak": 1,
+   "ties": 6
+  }
+ },
+ {
+  "code": 1288562,
+  "sets": 7,
+  "single": {
+   "point": 167,
+   "peak": 3,
+   "ties": 36
+  },
+  "pair": {
+   "point": 176,
+   "peak": 0,
+   "ties": 240
+  }
+ },
+ {
+  "code": 3582391,
+  "sets": 26,
+  "single": {
+   "point": 98,
+   "peak": 14,
+   "ties": 10
+  },
+  "pair": {
+   "point": 248,
+   "peak": 11,
+   "ties": 2
+  }
+ },
+ {
+  "code": 3603945,
+  "sets": 13,
+  "single": {
+   "point": 188,
+   "peak": 8,
+   "ties": 20
+  },
+  "pair": {
+   "point": 95,
+   "peak": 2,
+   "ties": 10
+  }
+ },
+ {
+  "code": 14317129,
+  "sets": 14,
+  "single": {
+   "point": 158,
+   "peak": 10,
+   "ties": 54
+  },
+  "pair": {
+   "point": 248,
+   "peak": 7,
+   "ties": 6
+  }
+ },
+ {
+  "code": 11568237,
+  "sets": 8,
+  "single": {
+   "point": 104,
+   "peak": 5,
+   "ties": 20
+  },
+  "pair": {
+   "point": 89,
+   "peak": 1,
+   "ties": 30
+  }
+ },
+ {
+  "code": 2945104,
+  "sets": 6,
+  "single": {
+   "point": 168,
+   "peak": 4,
+   "ties": 27
+  },
+  "pair": {
+   "point": 188,
+   "peak": 0,
+   "ties": 240
+  }
+ },
+ {
+  "code": 9442281,
+  "sets": 16,
+  "single": {
+   "point": 125,
+   "peak": 13,
+   "ties": 20
+  },
+  "pair": {
+   "point": 131,
+   "peak": 0,
+   "ties": 240
+  }
+ }
+]

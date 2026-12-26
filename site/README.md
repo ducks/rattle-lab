@@ -75,12 +75,18 @@ detail pages. Review logs for private paths before publishing.
   docs/plateau.md and solver/plateau.log.
 * RL-007 replays the seven moves from solver/interval-swap.log against the
   stored test coordinates. The site displays the archived counterexamples.
-  The website build alone does not run the original sweeps or proofs.
+* RL-008 through RL-010 form the forecasting series. Each record lists
+  the frozen choices and results as its fourth and fifth artifacts.
+  The build recomputes the chart from those records and checks the
+  published values. The Negative Result label on RL-010 describes the
+  predeclared hypothesis. Its evidence status remains Tested.
+
+The website build alone does not run the original sweeps or proofs.
 
 The routes include /rattle/, experiments/, examples/, notes/, papers/ and
 about/ beneath that root. Experiment slugs are rewrite-in-rattle,
-binary-search, weight-patches, proof-first-engineering, seven-tests and
-last-change and one-swap. Notes use the dates of the source records. Only the parent
+binary-search, weight-patches, proof-first-engineering, seven-tests,
+last-change, one-swap, switch-forecast, net-savings and abstention. Notes use the dates of the source records. Only the parent
 archive generates publication feeds.
 
 ## Checks and design

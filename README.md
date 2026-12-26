@@ -294,3 +294,34 @@ Two networks agree on all 25 old inputs and disagree on just one of
 the 49 inputs on the larger grid. AnTT checks the blind spot and seven disjoint rivals.
 Exhaustive search finds the one swap that keeps this suite useful.
 Run `make interval` and `make interval-swap`.
+
+[When shrinking means replacing](docs/minimum-change.md) asks whether
+ten suites could shrink by one through deletion alone. All ten needed
+new questions. Run `make minimum-change` to replay the search and check
+every cheaper edit against the recorded rivals.
+
+[When one question catches two mistakes](docs/boundary.md) explains why
+shrinking forces a move outside the original grid. Among 4,824 possible
+starts across ten cases, hindsight saved one more question in total.
+Run `make boundary` to check the rule and replay the two-rival example.
+
+[Can we predict a useful question?](docs/pair-forecast.md) freezes
+guesses from 450 neighbors before searching the ternary family. Two
+rules each saved tests on eight of 24 targets. One case defeated the
+pair metric on every successful point. Run `make pair-forecast`.
+
+[When does the whole group help?](docs/group-forecast.md) compares
+three rules on 48 fresh targets. The group rule led on frozen guesses
+and trailed the pair rule after averaging ties. Run `make group-forecast`.
+
+[When to trust the group forecast](docs/switch-forecast.md) tests a
+switch on 48 fresh targets. It led on both panels after averaging ties.
+The report includes a 24-to-seven example. Run `make switch-forecast`.
+
+[How many tests can one question save?](docs/net-savings.md) scores
+signed savings over 11,520 choices. Sampling led after averaging ties.
+The frozen pair picks saved one more test. Run `make net-savings`.
+
+[When should we leave the tests alone?](docs/abstention.md) tests an
+optional purchase on 48 new targets. Skipping zero forecasts missed
+real savings. Run `make abstention` to replay both outcomes.

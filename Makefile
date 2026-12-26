@@ -283,3 +283,54 @@ interval: plateau-inputs target/plateau ## Prove the interval rule and replay fi
 .PHONY: interval-swap
 interval-swap: plateau-inputs target/plateau ## Check the seven-rival packing and every single swap on stress 0
 	python3 -m solver.interval_swap
+
+.PHONY: minimum-change
+minimum-change: plateau-inputs target/plateau ## Replay the minimum number of new questions for shrinking suites
+	sha256sum -c solver/minimum-change-frozen.sha256
+	python3 -m solver.minimum_change
+	python3 -m solver.minimum_audit
+
+.PHONY: boundary
+boundary: plateau-inputs target/plateau ## Separate outside inputs from choice of early tests
+	sha256sum -c solver/minimum-change-frozen.sha256
+	python3 -m solver.boundary
+	python3 -m solver.boundary_pair
+
+target/pair-layers: solver/pair_layers.rs solver/plateau.rs
+	mkdir -p target
+	rustc --edition 2021 -O $< -o $@
+
+.PHONY: pair-forecast
+pair-forecast: target/pair-layers target/plateau ## Score frozen outside questions and replay successful shorter suites
+	sha256sum -c solver/pair-frozen.sha256
+	python3 -m solver.pair_predict
+	python3 -m solver.pair_score
+	python3 -m solver.pair_audit
+
+.PHONY: group-forecast
+group-forecast: target/pair-layers ## Score group, pair and individual rules on two frozen panels
+	sha256sum -c solver/group-frozen.sha256
+	python3 -m solver.group_predict
+	python3 -m solver.group_score
+	python3 -m solver.group_audit
+
+.PHONY: switch-forecast
+switch-forecast: target/pair-layers target/plateau ## Replay the strict-positive switch and matched random routing control
+	sha256sum -c solver/switch-frozen.sha256
+	python3 -m solver.switch_predict
+	python3 -m solver.switch_score
+	python3 -m solver.switch_audit
+
+.PHONY: net-savings
+net-savings: target/pair-layers target/plateau ## Recompute signed savings for 240 points per target and replay selections
+	sha256sum -c solver/net-frozen.sha256
+	python3 -m solver.net_predict
+	python3 -m solver.net_score
+	python3 -m solver.net_audit
+
+.PHONY: abstention
+abstention: target/pair-layers target/plateau ## Compare skipping with paying for the same guess on two panels
+	sha256sum -c solver/abstain-frozen.sha256
+	python3 -m solver.abstain_predict
+	python3 -m solver.abstain_score
+	python3 -m solver.abstain_audit

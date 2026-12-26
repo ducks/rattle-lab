@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Find the least number of outside points among shortest final suites."
+why = "Deletion failure follows from early minimality. Extra replacements may depend on the starting suite."
+how = "Check the old-domain lower bound in AnTT, then optimize against the full early grid."
+backup = "Keep any gap explicit."
+[context]
+scope = ["Ten minimum-change rows", "Fixed family", "17 by 17 endpoint"]
+non_goals = ["Statistical generalization", "Verified enumerator"]
+inputs = "solver/minimum-change.json"
+outputs = "Per-case outside counts"
+acceptance = ["Core replay and negative control", "Validate each upper bound by exhaustive search"]
+tests = ["make boundary", "make check"]
+evidence = ["solver/Boundary.antt", "solver/boundary.json", "docs/boundary.md"]
+risks = ["Retrospective data", "Trusted search"]
+open_questions = []
