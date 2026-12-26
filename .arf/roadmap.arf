@@ -254,3 +254,9 @@ order = 42
 spec = "group-forecast"
 summary = "Predict suite savings by solving the whole local cover problem."
 depends_on = ["pair-forecast"]
+
+[[steps]]
+order = 43
+spec = "switch-forecast"
+summary = "Use group forecasts only for positive local gains, falling back to individual errors."
+depends_on = ["group-forecast"]

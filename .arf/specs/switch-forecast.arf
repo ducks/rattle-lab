@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Test a fixed switch between the group and single rules on unseen behaviors."
+why = "The previous group rule appeared informative mainly when it predicted strict savings."
+how = "Freeze the rule, selections, controls and scoring for two new panels."
+backup = "Report panel disagreements and negative outcomes."
+[context]
+scope = ["Two 24-target panels", "450 neighbors", "7 by 7 plus one input"]
+non_goals = ["Tuning", "Generalization guarantee", "Verified enumeration"]
+inputs = "docs/switch-forecast-protocol.md"
+outputs = "Frozen predictions, outcomes, suite witnesses and comparison"
+acceptance = ["Compare prior rules and uniform choice", "Directly replay selected shorter suites", "Check the zero-gain boundary"]
+tests = ["make switch-forecast", "make check"]
+evidence = ["solver/switch-choices.json", "solver/switch-results.json", "docs/switch-forecast.md"]
+risks = ["Selection effects", "Tie sensitivity", "Shared evaluator"]
+open_questions = []
