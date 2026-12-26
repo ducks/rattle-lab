@@ -248,3 +248,9 @@ order = 41
 spec = "pair-forecast"
 summary = "Forecast a question that catches previously separate errors before enumerating the family."
 depends_on = ["boundary"]
+
+[[steps]]
+order = 42
+spec = "group-forecast"
+summary = "Predict suite savings by solving the whole local cover problem."
+depends_on = ["pair-forecast"]

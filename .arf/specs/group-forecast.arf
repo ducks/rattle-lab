@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Test whether optimizing the local test count identifies useful outside questions."
+why = "Pairwise overlaps can miss collective savings."
+how = "Freeze two fresh panels and all tied choices, then replay with the full family."
+backup = "Keep null and negative results. Report ties."
+[context]
+scope = ["Two 24-target panels", "450 neighbors", "7 by 7 plus one input"]
+non_goals = ["Speedup claim", "Verified compiler", "Unbounded prediction"]
+inputs = "docs/group-forecast-protocol.md"
+outputs = "Frozen local scores, endpoint outcomes and replay witnesses"
+acceptance = ["Compare both prior rules and uniform choice", "Replay successful guesses directly", "Test collective overlap"]
+tests = ["make group-forecast", "make check"]
+evidence = ["solver/group-choices.json", "solver/group-results.json", "docs/group-forecast.md"]
+risks = ["Local mismatch", "Ties", "Trusted search"]
+open_questions = []
