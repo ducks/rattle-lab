@@ -272,3 +272,9 @@ order = 45
 spec = "abstention"
 summary = "Test whether predicted savings justify paying for an outside question."
 depends_on = ["net-savings"]
+
+[[steps]]
+order = 46
+spec = "disagreement"
+summary = "Test whether disagreement among local samples identifies costly questions."
+depends_on = ["abstention"]

@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Rank the risk of paying for a question that increases test count."
+why = "A zero mean local gain mixed harmless, helpful and costly questions."
+how = "Freeze the distribution of 16 votes for every tied choice before discovery."
+backup = "Report undefined rankings and missed savings explicitly."
+[context]
+scope = ["Two new 24-target panels", "Fixed sample predictor", "Signed test counts"]
+non_goals = ["Tuning", "General risk calibration", "Verified executable"]
+inputs = "docs/disagreement-protocol.md"
+outputs = "Frozen votes, paired ranking and policy comparisons"
+acceptance = ["Replay selected points", "Check tie weighting and threshold", "Separate risk from net savings"]
+tests = ["make disagreement", "make check"]
+evidence = ["solver/disagreement-choices.json", "solver/disagreement-results.json", "docs/disagreement.md"]
+risks = ["Rare losses", "Correlated local samples", "Selection on the same votes"]
+open_questions = []
