@@ -313,3 +313,7 @@ pair metric on every successful point. Run `make pair-forecast`.
 [When does the whole group help?](docs/group-forecast.md) compares
 three rules on 48 fresh targets. The group rule led on frozen guesses
 and trailed the pair rule after averaging ties. Run `make group-forecast`.
+
+[When to trust the group forecast](docs/switch-forecast.md) tests a
+switch on 48 fresh targets. It led on both panels after averaging ties.
+The report includes a 24-to-seven example. Run `make switch-forecast`.

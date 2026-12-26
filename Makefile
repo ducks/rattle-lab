@@ -313,3 +313,10 @@ group-forecast: target/pair-layers ## Score group, pair and individual rules on 
 	python3 -m solver.group_predict
 	python3 -m solver.group_score
 	python3 -m solver.group_audit
+
+.PHONY: switch-forecast
+switch-forecast: target/pair-layers target/plateau ## Replay the strict-positive switch and matched random routing control
+	sha256sum -c solver/switch-frozen.sha256
+	python3 -m solver.switch_predict
+	python3 -m solver.switch_score
+	python3 -m solver.switch_audit
