@@ -304,3 +304,8 @@ every cheaper edit against the recorded rivals.
 shrinking forces a move outside the original grid. Among 4,824 possible
 starts across ten cases, hindsight saved one more question in total.
 Run `make boundary` to check the rule and replay the two-rival example.
+
+[Can we predict a useful question?](docs/pair-forecast.md) freezes
+guesses from 450 neighbors before searching the ternary family. Two
+rules each saved tests on eight of 24 targets. One case defeated the
+pair metric on every successful point. Run `make pair-forecast`.

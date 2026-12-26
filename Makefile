@@ -295,3 +295,14 @@ boundary: plateau-inputs target/plateau ## Separate outside inputs from choice o
 	sha256sum -c solver/minimum-change-frozen.sha256
 	python3 -m solver.boundary
 	python3 -m solver.boundary_pair
+
+target/pair-layers: solver/pair_layers.rs solver/plateau.rs
+	mkdir -p target
+	rustc --edition 2021 -O $< -o $@
+
+.PHONY: pair-forecast
+pair-forecast: target/pair-layers target/plateau ## Score frozen outside questions and replay successful shorter suites
+	sha256sum -c solver/pair-frozen.sha256
+	python3 -m solver.pair_predict
+	python3 -m solver.pair_score
+	python3 -m solver.pair_audit
