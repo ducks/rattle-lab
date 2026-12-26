@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Predict a high-value outside point from local weight edits."
+why = "A larger domain can expose two previously separate errors in one question."
+how = "Freeze predictions before discovery. Compare with uniform and single-error baselines."
+backup = "Report ties and impossible cases explicitly."
+[context]
+scope = ["New 24-target ternary cohort", "7x7 to one extra question within 17x17"]
+non_goals = ["Verified search", "Generalization outside the family"]
+inputs = "docs/pair-forecast-protocol.md"
+outputs = "Frozen choices and exact scores"
+acceptance = ["Recompute predictions", "Cross-check pair counts with small brute force", "Separate pair coverage and suite savings"]
+tests = ["make pair-forecast", "make check"]
+evidence = ["solver/pair-choices.json", "solver/pair-scores.json", "docs/pair-forecast.md"]
+risks = ["Sparse local pairs", "Discovery trust", "Conditioning on minimal differences"]
+open_questions = []

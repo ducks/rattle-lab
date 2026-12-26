@@ -242,3 +242,9 @@ order = 40
 spec = "boundary"
 summary = "Separate forced use of the larger domain from replacement of old tests."
 depends_on = ["minimum-change"]
+
+[[steps]]
+order = 41
+spec = "pair-forecast"
+summary = "Forecast a question that catches previously separate errors before enumerating the family."
+depends_on = ["boundary"]
