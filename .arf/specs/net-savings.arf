@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Predict the number of tests saved using repeated local subsamples."
+why = "Binary success treats a one-test saving like an eighteen-test saving."
+how = "Freeze two new panels and all tie sets before computing signed cost curves."
+backup = "Report losses, zero savings and inconsistent performance."
+[context]
+scope = ["48 distinct behaviors", "450 neighbors", "One paid outside point"]
+non_goals = ["Generalization guarantee", "Verified search", "Speedup"]
+inputs = "docs/net-savings-protocol.md"
+outputs = "Frozen guesses, signed gains, replay suites and opportunity gaps"
+acceptance = ["Compute all 240 gains", "Cross-check positive gains with prior oracle", "Replay selected suites directly"]
+tests = ["make net-savings", "make check"]
+evidence = ["solver/net-choices.json", "solver/net-results.json", "docs/net-savings.md"]
+risks = ["Large isolated gains", "Many ties", "Shared evaluator"]
+open_questions = []

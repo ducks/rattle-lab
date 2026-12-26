@@ -260,3 +260,9 @@ order = 43
 spec = "switch-forecast"
 summary = "Use group forecasts only for positive local gains, falling back to individual errors."
 depends_on = ["group-forecast"]
+
+[[steps]]
+order = 44
+spec = "net-savings"
+summary = "Optimize signed tests saved and measure the gap to the best outside question."
+depends_on = ["switch-forecast"]
