@@ -327,3 +327,10 @@ net-savings: target/pair-layers target/plateau ## Recompute signed savings for 2
 	python3 -m solver.net_predict
 	python3 -m solver.net_score
 	python3 -m solver.net_audit
+
+.PHONY: abstention
+abstention: target/pair-layers target/plateau ## Compare skipping with paying for the same guess on two panels
+	sha256sum -c solver/abstain-frozen.sha256
+	python3 -m solver.abstain_predict
+	python3 -m solver.abstain_score
+	python3 -m solver.abstain_audit
