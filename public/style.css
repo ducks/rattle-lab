@@ -951,3 +951,45 @@ output {
     padding: 4px;
   }
 }
+
+.swap {
+  margin: 1.5em 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1em;
+  padding: 1em;
+  border: 1px solid var(--green);
+}
+.swap svg {
+  width: min(100%, 260px);
+  margin: auto;
+}
+.swap figcaption {
+  flex: 1 1 230px;
+  min-width: 0;
+}
+.swap label,
+.swap output,
+.swap details {
+  display: block;
+  margin-top: 1em;
+}
+.swap select {
+  width: 100%;
+  padding: 0.5em;
+  margin-top: 0.5em;
+  font: 16px var(--mono);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid;
+}
+.swap summary {
+  cursor: pointer;
+  color: var(--green);
+}
+.swap .removed {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}

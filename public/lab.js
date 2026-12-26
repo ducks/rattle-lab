@@ -54,3 +54,17 @@ if (navigator.clipboard)
     };
     pre.after(button);
   }
+
+const swap = document.querySelector(".swap");
+if (swap) {
+  const choice = swap.querySelector("select");
+  const result = swap.querySelector("output");
+  const initial = result.textContent;
+  swap.querySelector("div").hidden = false;
+  choice.onchange = () => {
+    for (const dot of swap.querySelectorAll("[data-test]"))
+      dot.classList.toggle("removed", dot.dataset.test === choice.value);
+    result.textContent = choice.selectedOptions[0].dataset.result || initial;
+  };
+  choice.onchange();
+}

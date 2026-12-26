@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven Tests, One Move · Rattle Labs — Moist Research</title><meta name="description" content="Move one test to catch a network that passes every old question.">
+<link rel="canonical" href="https://research.getmoist.dev/rattle/experiments/one-swap/">
+<meta property="og:title" content="Seven Tests, One Move · Rattle Labs — Moist Research"><meta property="og:description" content="Move one test to catch a network that passes every old question.">
+<meta property="og:url" content="https://research.getmoist.dev/rattle/experiments/one-swap/"><meta property="og:type" content="website">
+<meta property="og:image" content="https://research.getmoist.dev/rattle/assets/rattle-hero.png">
+<script src="../../theme.js"></script><link rel="stylesheet" href="../../style.css"><script defer src="../../lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="https://research.getmoist.dev/" class="parent"><img width="230" height="62" src="../../assets/moist-research.png" alt="Moist Research"></a>
+<span class="slash" aria-hidden="true">/</span><a href="../../" class="brand">Rattle Labs</a>
+<nav aria-label="Research"><a href="../../experiments/" aria-current="location">Experiments</a><a href="../../examples/">Examples</a><a href="../../notes/">Notes</a><a href="../../papers/">Papers</a><a href="../../about/">About</a><a class="terminal" href="https://github.com/ducks/rattle-lab" aria-label="Rattle Lab source on GitHub">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="m4 6 6 6-6 6M15 6v12"/>
+</svg></a></nav>
+<button class="theme" hidden aria-label="Dark mode" aria-pressed="false">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+<g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+</svg></button></header>
+<main id="main"><article class="sheet"><div class="heading"><p class="eyebrow">RL-007 / Weight space</p><h1>Seven Tests, One Move</h1><p>If seven tests are still enough, can we keep the same seven?</p></div><div class="paper"><p class="stamp">Exploratory · Tested</p>
+    <h2>Contract</h2><p>Every network passing the tests must match the target everywhere on the grid. Keep as many of the original seven tests as possible when the square grows from 5 × 5 to 7 × 7.</p><h2>Find the blind spot</h2>
+    <p>Two networks agree on every point inside the box. Expand the grid by one step and they disagree only at the diamond, (1, −3). The target says −2. Its rival says −3. We have to test that point.</p>
+    <figure class="swap"><svg viewBox="0 0 260 260" role="img" aria-label="Seven original tests inside the central five by five square. The new test sits one step right and down from (0, −2)." fill="currentColor">
+    <rect x="50" y="50" width="160" height="160" fill="none" stroke="currentColor" stroke-dasharray="4 4"/><circle data-test="5" cx="130" cy="130" r="9" fill="var(--green)"/><circle cx="98" cy="162" r="2" opacity=".5"/><circle cx="98" cy="130" r="2" opacity=".5"/><circle cx="98" cy="98" r="2" opacity=".5"/><circle data-test="0" cx="130" cy="162" r="9" fill="var(--green)"/><circle cx="130" cy="98" r="2" opacity=".5"/><circle cx="162" cy="162" r="2" opacity=".5"/><circle cx="162" cy="130" r="2" opacity=".5"/><circle cx="162" cy="98" r="2" opacity=".5"/><circle cx="66" cy="194" r="2" opacity=".5"/><circle cx="66" cy="162" r="2" opacity=".5"/><circle data-test="2" cx="66" cy="130" r="9" fill="var(--green)"/><circle cx="66" cy="98" r="2" opacity=".5"/><circle cx="66" cy="66" r="2" opacity=".5"/><circle data-test="1" cx="98" cy="194" r="9" fill="var(--green)"/><circle data-test="3" cx="98" cy="66" r="9" fill="var(--green)"/><circle data-test="4" cx="130" cy="194" r="9" fill="var(--green)"/><circle cx="130" cy="66" r="2" opacity=".5"/><circle cx="162" cy="194" r="2" opacity=".5"/><circle cx="162" cy="66" r="2" opacity=".5"/><circle cx="194" cy="194" r="2" opacity=".5"/><circle data-test="6" cx="194" cy="162" r="9" fill="var(--green)"/><circle cx="194" cy="130" r="2" opacity=".5"/><circle cx="194" cy="98" r="2" opacity=".5"/><circle cx="194" cy="66" r="2" opacity=".5"/><circle cx="34" cy="226" r="2" opacity=".5"/><circle cx="34" cy="194" r="2" opacity=".5"/><circle cx="34" cy="162" r="2" opacity=".5"/><circle cx="34" cy="130" r="2" opacity=".5"/><circle cx="34" cy="98" r="2" opacity=".5"/><circle cx="34" cy="66" r="2" opacity=".5"/><circle cx="34" cy="34" r="2" opacity=".5"/><circle cx="66" cy="226" r="2" opacity=".5"/><circle cx="66" cy="34" r="2" opacity=".5"/><circle cx="98" cy="226" r="2" opacity=".5"/><circle cx="98" cy="34" r="2" opacity=".5"/><circle cx="130" cy="226" r="2" opacity=".5"/><circle cx="130" cy="34" r="2" opacity=".5"/><path d="M162 214l12 12-12 12-12-12z" fill="var(--yellow)" stroke="currentColor"/><circle cx="162" cy="34" r="2" opacity=".5"/><circle cx="194" cy="226" r="2" opacity=".5"/><circle cx="194" cy="34" r="2" opacity=".5"/><circle cx="226" cy="226" r="2" opacity=".5"/><circle cx="226" cy="194" r="2" opacity=".5"/><circle cx="226" cy="162" r="2" opacity=".5"/><circle cx="226" cy="130" r="2" opacity=".5"/><circle cx="226" cy="98" r="2" opacity=".5"/><circle cx="226" cy="66" r="2" opacity=".5"/><circle cx="226" cy="34" r="2" opacity=".5"/></svg>
+    <figcaption><strong>Which dot can we move?</strong>
+    <div hidden><label>Replace one green test with the diamond
+    <select><option value="">Choose a test</option><option value="0" data-result="Rival 1162766 slips through. At (0, -1) it gives -1 instead of -2.">Move (0, -1)</option><option value="1" data-result="Rival 13229 slips through. At (-1, -1) it gives -2 instead of -1.">Move (-1, -2)</option><option value="2" data-result="Rival 53202 slips through. At (-2, -2) it gives -2 instead of -1.">Move (-2, 0)</option><option value="3" data-result="Rival 1452501 slips through. At (-1, 1) it gives 0 instead of -1.">Move (-1, 2)</option><option value="4" data-result="Success. All seven tests together rule out every wrong answer through 17 × 17.">Move (0, -2)</option><option value="5" data-result="Rival 13269 slips through. At (0, 0) it gives -2 instead of -1.">Move (0, 0)</option><option value="6" data-result="Rival 13470 slips through. At (1, -1) it gives -2 instead of -1.">Move (2, -1)</option></select></label>
+    <output aria-live="polite">Try a move to see the search result.</output></div>
+    <details><summary>Show the solution</summary>Move (0, −2) to (1, −3). Keep the other six tests.</details></figcaption></figure>
+    <h2>Implementation</h2><p>For each possible move we searched up to 14,348,907 networks. Six moves left a rival on the 7 × 7 grid. One worked even on 17 × 17. Why keep seven? We found seven rivals that each make a mistake on the smaller 7 × 7 grid. No input on the full 17 × 17 grid catches two of them. Six questions must miss at least one.</p>
+    <pre><code>result0 : (f : ℕ → ℕ) (g : ℕ → ℕ → ℕ) (a m b : ℕ → Bool) (k : ℕ) (s : ℕ → ℕ) →
+  inside a m → inside m b → legal a k s →
+  forces f g b k s → floorCost f g a b k →
+  (legal m k s) × (forces f g m k s) × (floorCost f g m m k)
+result0 f g a m b k s am mb valid upper lower =
+  (λ i bound. am (s i) (valid i bound),
+   λ r agree x hx. upper r agree x (mb x hx),
+   λ n t allowed resolves. lower n t
+     (λ i bound. mb (t i) (allowed i bound))
+     (λ r agree x hx. resolves r agree x (am x hx)))</code></pre>
+    <h2>Evidence</h2><p>Across 48 previous cases, 30 suites still worked on the final grid. Ten of those could shrink. In all 18 failures a rival passed every possible question on the early grid. AnTT and its core checker confirmed those pairs, the seven separate rivals in this example and a conditional rule for reusing tests on intermediate domains.</p><ul><li><a href="../../records/solver/Interval.antt.txt">solver/Interval.antt</a> <small>SHA256 d99aa0bed409</small></li><li><a href="../../records/docs/interval.md.txt">docs/interval.md</a> <small>SHA256 3926495feeea</small></li><li><a href="../../records/docs/interval-protocol.md.txt">docs/interval-protocol.md</a> <small>SHA256 a9e96567db49</small></li><li><a href="../../records/solver/interval.json.txt">solver/interval.json</a> <small>SHA256 e9b7f4e49cd0</small></li><li><a href="../../records/solver/interval.log.txt">solver/interval.log</a> <small>SHA256 c3d47e0528e0</small></li><li><a href="../../records/solver/interval-swap.log.txt">solver/interval-swap.log</a> <small>SHA256 020a04676742</small></li><li><a href="../../records/solver/interval.py.txt">solver/interval.py</a> <small>SHA256 d2042c824feb</small></li><li><a href="../../records/solver/interval_swap.py.txt">solver/interval_swap.py</a> <small>SHA256 89b8655a6cd7</small></li><li><a href="../../records/solver/specs/Lib.antt.txt">solver/specs/Lib.antt</a> <small>SHA256 48125700574c</small></li></ul>
+    <h2>What we trust</h2><p>We trust the Rust search, the Python checks and the mapping to the formal model. The counting argument is by hand. Each network has two hidden layers of width two and 15 parameters drawn from −1, 0 and 1.</p>
+    <h2>Limits</h2><p>Only this starting suite has been checked for a unique single move to 7 × 7. The 48 cases reuse previous data. The model checks do not verify the executable search or establish results beyond 17 × 17.</p>
+    <h2>Reproduce the check</h2><p>From the <a href="https://github.com/ducks/rattle-lab">rattle-lab repository</a> on x86-64 Linux, use the pinned Nix shell. Match the local files to the linked records first.</p>
+    <pre class="commands"><code>nix develop . -c bash -ec 'make plateau interval interval-swap'</code></pre>
+    
+    <p class="meta">Lab snapshot · see file hashes below<br>Rattle / AnTT 3237c1496bb7566637d2bacf51c67d8c984d4e56<br>Reviewed 2026-12-26</p>
+    <h2>Related experiments</h2><a class="row" href="../../experiments/last-change/"><span class="eyebrow">RL-006 / Weight space</span>
+    <strong>The Last Change →</strong><span>Can nearby weights predict when a test suite stops growing?</span>
+    <small>Exploratory · Tested</small></a><a class="row" href="../../experiments/seven-tests/"><span class="eyebrow">RL-005 / Verify</span>
+    <strong>The Seventh Test →</strong><span>Six indispensable answers still leave twelve wrong pictures in play.</span>
+    <small>Reproduction · Tested</small></a></div></article></main>
+<footer><a href="https://research.getmoist.dev/">← Moist Research</a><p>Rattle Labs is an independent Moist Research project and is not affiliated with Anthropic. Third-party project names are used descriptively.</p><a href="https://github.com/ducks/rattle-lab">Source ↗</a></footer></body></html>

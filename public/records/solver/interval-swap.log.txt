@@ -1,0 +1,27 @@
+sha256sum -c solver/plateau-frozen.sha256
+docs/plateau-protocol.md: OK
+solver/plateau_predict.py: OK
+solver/plateau-forecast.json: OK
+sha256sum -c solver/plateau-second.sha256
+docs/plateau-followup.md: OK
+solver/plateau_filter.py: OK
+sha256sum -c solver/plateau-stress.sha256
+docs/plateau-stress.md: OK
+solver/plateau_stress.py: OK
+python3 -m solver.interval_swap
+Rival 1163394 differs at (1, -3) support size 21
+Rival 33276 differs at (0, 0) support size 9
+Rival 1452501 differs at (-1, 2) support size 36
+Rival 3295413 differs at (-2, 0) support size 84
+Rival 33510 differs at (-1, -2) support size 9
+Rival 1450305 differs at (0, -1) support size 8
+Rival 3295805 differs at (2, -1) support size 100
+AnTT and core checked seven hits, disjointness and sole 7x7 difference a5de8ff9d18895c4a89854388c2f42fe5bb861b5068ef1b3b080f41e0868cb31
+Rejected duplicate rival
+Removed (0, -1) {"code": 1162766, "point": [0, -1], "rival": -1, "target": -2}
+Removed (-1, -2) {"code": 13229, "point": [-1, -1], "rival": -2, "target": -1}
+Removed (-2, 0) {"code": 53202, "point": [-2, -2], "rival": -2, "target": -1}
+Removed (-1, 2) {"code": 1452501, "point": [-1, 1], "rival": 0, "target": -1}
+Removed (0, -2) 17x17 passed
+Removed (0, 0) {"code": 13269, "point": [0, 0], "rival": -2, "target": -1}
+Removed (2, -1) {"code": 13470, "point": [1, -1], "rival": -2, "target": -1}

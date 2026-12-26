@@ -150,7 +150,8 @@ so every intermediate domain still has to exclude it. The endpoint
 check supplies a matching upper bound k using only earlier points.
 Together they establish a constant minimum on every intermediate
 domain containing the earlier grid and contained in the largest one.
-This last implication is a hand argument. It is a bounded version of
+The [interval follow-up](interval.md) checks this implication in AnTT.
+The computational premises remain trusted. See also
 the [block certificate](saturation.md).
 
 For example, stress case 3 took 8 tests on 3×3, then 4 on both 5×5 and
