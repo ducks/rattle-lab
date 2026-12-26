@@ -317,3 +317,7 @@ and trailed the pair rule after averaging ties. Run `make group-forecast`.
 [When to trust the group forecast](docs/switch-forecast.md) tests a
 switch on 48 fresh targets. It led on both panels after averaging ties.
 The report includes a 24-to-seven example. Run `make switch-forecast`.
+
+[How many tests can one question save?](docs/net-savings.md) scores
+signed savings over 11,520 choices. Sampling led after averaging ties.
+The frozen pair picks saved one more test. Run `make net-savings`.

@@ -320,3 +320,10 @@ switch-forecast: target/pair-layers target/plateau ## Replay the strict-positive
 	python3 -m solver.switch_predict
 	python3 -m solver.switch_score
 	python3 -m solver.switch_audit
+
+.PHONY: net-savings
+net-savings: target/pair-layers target/plateau ## Recompute signed savings for 240 points per target and replay selections
+	sha256sum -c solver/net-frozen.sha256
+	python3 -m solver.net_predict
+	python3 -m solver.net_score
+	python3 -m solver.net_audit
