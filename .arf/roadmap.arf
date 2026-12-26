@@ -266,3 +266,9 @@ order = 44
 spec = "net-savings"
 summary = "Optimize signed tests saved and measure the gap to the best outside question."
 depends_on = ["switch-forecast"]
+
+[[steps]]
+order = 45
+spec = "abstention"
+summary = "Test whether predicted savings justify paying for an outside question."
+depends_on = ["net-savings"]

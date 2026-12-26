@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Measure saved losses and missed savings when the sampled predictor may decline."
+why = "A paid question can increase the minimum test count."
+how = "Freeze two fresh panels, threshold decisions and metrics before full discovery."
+backup = "Keep the always-ask baseline and report adverse cases."
+[context]
+scope = ["Two fresh panels", "One optional outside point", "Signed savings"]
+non_goals = ["Verified compiler", "Optimal stopping policy", "Timing claims"]
+inputs = "docs/abstention-protocol.md"
+outputs = "Choices, signed outcomes, counterfactuals and exact replays"
+acceptance = ["Compare at matched coverage", "Report gains forfeited and losses avoided", "Replay old and selected suites"]
+tests = ["make abstention", "make check"]
+evidence = ["solver/abstain-choices.json", "solver/abstain-results.json", "docs/abstention.md"]
+risks = ["Threshold transfer", "Shared search", "Rare large savings"]
+open_questions = []
