@@ -334,3 +334,10 @@ abstention: target/pair-layers target/plateau ## Compare skipping with paying fo
 	python3 -m solver.abstain_predict
 	python3 -m solver.abstain_score
 	python3 -m solver.abstain_audit
+
+.PHONY: disagreement
+disagreement: target/pair-layers target/plateau ## Test whether local vote disagreement detects costly choices
+	sha256sum -c solver/disagreement-frozen.sha256
+	python3 -m solver.disagreement_predict
+	python3 -m solver.disagreement_score
+	python3 -m solver.disagreement_audit

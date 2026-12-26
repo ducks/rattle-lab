@@ -325,3 +325,7 @@ The frozen pair picks saved one more test. Run `make net-savings`.
 [When should we leave the tests alone?](docs/abstention.md) tests an
 optional purchase on 48 new targets. Skipping zero forecasts missed
 real savings. Run `make abstention` to replay both outcomes.
+
+[Can the predictor tell when it is wrong?](docs/disagreement.md)
+tests a warning based on disagreement among 16 samples. Skipping
+warnings cost six tests on the frozen picks. Run `make disagreement`.
