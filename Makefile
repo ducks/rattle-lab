@@ -163,3 +163,123 @@ minimum-test: target/structure ## Minimize the frozen repair trace (requires ver
 .PHONY: question-test
 question-test: target/structure ## Check online and global question budgets (requires verus-setup)
 	python3 -B -u -m solver.questions
+
+.PHONY: pilot pilot-test pilot-inputs
+pilot-inputs: ## Check pinned pilot inputs against the pre-evaluation snapshot
+	sha256sum -c solver/pilot-protocol.sha256
+	sha256sum -c solver/pilot-frozen.sha256 --quiet
+pilot-test: pilot-inputs ## Audit the recorded feasibility run without rerunning search
+	python3 -m solver.pilot_report solver/pilot.json
+pilot: pilot-inputs target/structure ## Rerun all ten cases (requires verus-setup and solver-compare)
+	test -x target/solver-build/bazel-bin/solver/solver
+	python3 -m solver.pilot
+	python3 -m solver.pilot_check
+	python3 -m solver.pilot_report target/pilot/results.json
+
+.PHONY: hybrid hybrid-test hybrid-inputs
+hybrid-inputs: pilot-inputs ## Check the hybrid policy, trial harness and protocol
+	sha256sum -c solver/hybrid-frozen.sha256
+hybrid-test: hybrid-inputs ## Audit the saved development and 100-case results
+	python3 -m unittest scripts.test_hybrid
+	python3 -m solver.hybrid_report solver/hybrid.json
+hybrid: hybrid-inputs target/structure ## Rerun 100 paired trials (requires verus-setup and solver-compare)
+	test -x target/solver-build/bazel-bin/solver/solver
+	python3 -m solver.hybrid_trials fresh
+	python3 -m solver.hybrid_report target/hybrid/results.json
+
+.PHONY: deletion deletion-test spikes spikes-compare
+deletion-test: hybrid-inputs ## Audit the frozen paired comparison without proof reruns
+	sha256sum -c solver/deletion-frozen.sha256
+	python3 -m solver.deletion_report solver/deletion.json
+deletion: hybrid-inputs target/structure ## Replay 30 pairs with and without exact cover
+	sha256sum -c solver/deletion-frozen.sha256
+	test -x target/solver-build/bazel-bin/solver/solver
+	python3 -m solver.deletion
+	python3 -m solver.deletion_report target/deletion/results.json
+spikes: ## Replay single-point rivals with AnTT and its core checker
+	python3 -m solver.spikes
+spikes-compare: ## Recover the rival networks with the Rattle binary from solver-compare
+	python3 -m solver.spike_compare
+
+.PHONY: difficulty-inputs difficulty-test difficulty-pair difficulty
+difficulty-inputs: hybrid-inputs ## Check forecast protocol, code and development data
+	sha256sum -c solver/difficulty-frozen.sha256
+difficulty-test: difficulty-inputs ## Audit recorded predictions, proof bindings and held-out results
+	python3 -m solver.difficulty_report solver/difficulty.json
+difficulty-pair: ## Replay the ambiguous damaged-network example with AnTT
+	python3 -m solver.difficulty_pair
+difficulty: difficulty-inputs target/structure ## Run the 60-case blind forecast (requires verus-setup and solver-compare)
+	test -x target/solver-build/bazel-bin/solver/solver
+	python3 -m solver.difficulty
+	python3 -m solver.difficulty_report target/difficulty/results.json
+
+.PHONY: mandatory mandatory-discover mandatory-compare
+mandatory: ## Check mandatory questions with AnTT and architecture exhaustion (requires verus-setup)
+	python3 -m solver.mandatory
+mandatory-discover: target/structure ## Rediscover the question certificates without reference calls
+	python3 -m solver.mandatory --discover >target/mandatory.json
+	cmp solver/mandatory.json target/mandatory.json
+mandatory-compare: ## Compare full grids through the Rattle binary from solver-compare
+	python3 -m solver.mandatory --compare
+
+.PHONY: threshold
+threshold: ## Reproduce Zamaraeva Example 5 and check the finite model in AnTT
+	python3 -m solver.threshold
+
+.PHONY: grid-comparison grid-discover grid-exhaust
+grid-comparison: ## Replay matched grid counts and AnTT model evaluations
+	python3 -m solver.grid_comparison
+grid-discover: target/structure ## Recompute matched-grid certificates
+	python3 -m solver.grid_comparison --discover >target/grid-comparison.json
+	cmp solver/grid-comparison.json target/grid-comparison.json
+grid-exhaust: ## Verify specialized Rust checkers and replay sufficiency (requires verus-setup)
+	python3 -m solver.grid_comparison --exhaust
+
+.PHONY: saturation saturation-exhaust saturation-discover
+saturation: ## Replay grid growth, lower bounds and AnTT model evaluations
+	python3 -m solver.saturation
+saturation-exhaust: ## Independently check growing-grid sufficiency (requires verus-setup)
+	python3 -m solver.saturation --exhaust
+saturation-discover: ## Repeat the full growing-grid rival search
+	mkdir -p target
+	python3 -m solver.saturation --discover >target/saturation.json
+	cmp solver/saturation.json target/saturation.json
+
+.PHONY: plateau plateau-discover plateau-inputs
+target/plateau: solver/plateau.rs
+	mkdir -p target
+	tmp=$$(mktemp target/plateau.XXXXXX) && rustc --edition 2021 -O $< -o "$$tmp" && mv "$$tmp" $@
+plateau-inputs: ## Check pre-sweep forecasts and the separate follow-up rule
+	sha256sum -c solver/plateau-frozen.sha256
+	sha256sum -c solver/plateau-second.sha256
+	sha256sum -c solver/plateau-stress.sha256
+plateau: plateau-inputs target/plateau ## Score forecasts, exhaust ternary suites and check target models
+	python3 -m solver.plateau --verify
+plateau-discover: plateau-inputs target/plateau ## Regenerate all three batches and compare certificates
+	python3 -m solver.plateau --discover
+
+.PHONY: plateau-transfer
+plateau-transfer: plateau-inputs target/plateau ## Test retained suites directly on the largest square
+	python3 -m solver.plateau_transfer
+
+.PHONY: site-build site-preview site-test site-browser
+site-build: ## Build the static Moist Research project
+	PYTHONPATH=. python3 site/build.py
+site-preview: site-build ## Serve /rattle/ on loopback
+	python3 -m http.server 8080 --bind 127.0.0.1 --directory target/site
+site-test: site-build ## Validate project links and evidence
+	python3 site/check.py
+site-browser: site-test ## Capture responsive screenshots with Playwright
+	node site/browser.mjs
+
+.PHONY: site-archive
+site-archive: site-test ## Assemble a local Zola archive with the reviewed Rattle mount
+	python3 site/archive.py
+
+.PHONY: interval
+interval: plateau-inputs target/plateau ## Prove the interval rule and replay first-tie transfers
+	python3 -m solver.interval
+
+.PHONY: interval-swap
+interval-swap: plateau-inputs target/plateau ## Check the seven-rival packing and every single swap on stress 0
+	python3 -m solver.interval_swap

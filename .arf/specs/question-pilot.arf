@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Measure cost and coverage of frozen question selection."
+why = "A small identifying set on a development example may not generalize."
+how = "Replay a fixed unseen seed with capped calls and deadlines, then independently check completed proposals."
+backup = "Keep all timeouts, incomplete checks and failures in the denominator."
+[context]
+scope = ["Ten paired cases", "Bounded 2-2-2-1 ReLU", "Planted single edit"]
+non_goals = ["Population estimates", "Changing the planner", "Measuring impossible repairs"]
+inputs = "docs/pilot-protocol.md and question-planner-v1"
+outputs = "Per-arm traces, costs, evidence and comparison"
+acceptance = ["Account for all thirty arms", "Keep parity and verification separate", "Check the frozen protocol digest"]
+tests = ["make pilot-test", "make pilot"]
+evidence = ["docs/pilot.md", "solver/pilot.json"]
+risks = ["Wall time variation", "Tiny sample"]
+open_questions = []

@@ -240,3 +240,57 @@ Run `make minimum-test` in the same environment to reproduce the subset search.
 [Planning questions from scratch](docs/questions.md) reduced this trial from
 16 queries to 10. With the target known, nine is the smallest possible
 set across the full grid. Run `make question-test` after Verus setup.
+
+In a [ten-case feasibility run](docs/pilot.md), the frozen planner used
+53 calls versus 80 on seven shared completions. It timed out three times.
+The previous policy completed eight cases. Run `make pilot-test` to audit
+the saved evidence or `make pilot` with the toolchains to repeat the run.
+
+The [six-second hybrid](docs/hybrid.md) keeps a complete plan while
+looking for a shorter one. On 100 fresh networks it reached proposals on
+the same 78 cases as the previous policy with 147 fewer calls and more
+CPU time. Run `make hybrid-test` for the saved comparison or `make hybrid`
+to repeat the timed experiment with the toolchains.
+
+In [30 fresh pairs](docs/deletion.md), stopping after deletion cost one
+extra question overall and used 17% less planning CPU. [Single-point
+counterexamples](docs/spikes.md) show why a 32-question budget could
+never certify the constant targets in either comparison.
+
+[Forecasting question-cap risk](docs/difficulty.md) flagged eight of
+twelve cap hits on 60 fresh cases before asking the reference. Seven
+warnings were false alarms. Run `make difficulty-test` to audit the
+predictions and `make difficulty-pair` to check why even the same
+damaged network can hide very different verification costs.
+
+[Which questions are unavoidable?](docs/mandatory.md) Four of the
+pilot's nine questions must appear in every sufficient set. In hybrid
+case 82, one input is mandatory across all 91 possible originals within
+one edit of the damaged copy. Run `make mandatory` after Verus setup
+to replay the model checks and independent sufficiency checks.
+
+[Reproducing Zamaraeva's Example 5](docs/threshold.md) illustrates the
+difference between required tests and sufficient tests on a 4 by 4 grid.
+Run `make threshold` to enumerate the example and replay the AnTT checks.
+
+[Same answers, different tests](docs/grid-comparison.md) compares the
+four-dot pattern and a diagonal across grids from 3×3 to 6×6. The 4×4
+block takes seven tests with two cuts and all sixteen with bounded
+ReLU rivals. Run `make grid-comparison` and, after Verus setup,
+`make grid-exhaust` to replay both sides of the bounds.
+
+[Can a bigger grid be easier to check?](docs/saturation.md) A fixed
+diagonal needed 23 tests on 36 inputs and 16 on 100. A single 27-test
+suite is optimal for the block on every intermediate domain between
+two specified rectangles. Run `make saturation` and `make saturation-exhaust`.
+
+[Forecasting when the test count stabilizes](docs/plateau.md) compares
+nearby rivals with a rule that can abstain. In two follow-up batches
+19 of 48 signals survived and all 19 suites carried over to 17×17.
+Run `make plateau` and `make plateau-transfer` for the ternary checks.
+
+[Seven tests still suffice. One has to move.](docs/interval.md)
+Two networks agree on all 25 old inputs and disagree on just one of
+the 49 inputs on the larger grid. AnTT checks the blind spot and seven disjoint rivals.
+Exhaustive search finds the one swap that keeps this suite useful.
+Run `make interval` and `make interval-swap`.

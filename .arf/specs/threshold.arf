@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Reproduce Example 5 of On teaching sets of k-threshold functions."
+why = "Validate how the lab distinguishes necessity from sufficiency against a published example."
+how = "Enumerate exact planar threshold behaviors twice, intersect pairs, and check finite claims in AnTT."
+backup = "Report disagreement with the published instance or an unresolved checker run."
+[context]
+scope = ["T(2,4,2)", "Example 5 on page 5 of arXiv 1502.04340"]
+non_goals = ["General theorem", "ReLU transfer", "Executable proof"]
+inputs = "Four positive grid points and the paper's class definition"
+outputs = "Essential inputs, remaining rivals and all inclusion-minimal teaching sets"
+acceptance = ["Recover the six published essential points", "Recover the published rival", "Check both seven-point sets", "Reject sufficiency of the six"]
+tests = ["make threshold", "make check"]
+evidence = ["docs/threshold.md", "solver/threshold.json"]
+risks = ["Omitting directions allowed by real coefficients", "Confusing minimum and inclusion-minimal sets"]
+open_questions = []

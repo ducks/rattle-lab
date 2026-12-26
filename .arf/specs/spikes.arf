@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Bound the questions required to identify constant targets."
+why = "All 17 constant targets across both evaluations reached the query cap."
+how = "Produce legal rivals differing at distinct single inputs. Check the support of each and test recovery."
+backup = "Report only the lower bound justified by checked witnesses."
+[context]
+scope = ["Seven observed output constants", "289 grid positions"]
+non_goals = ["Exact minimum", "Unbounded networks"]
+inputs = "solver/hybrid.json and solver/deletion.json"
+outputs = "Witness families, proof digests and recovery results"
+acceptance = ["Validate bounded coefficients", "Check every input", "Reject a wrong disagreement coordinate"]
+tests = ["make spikes", "make spikes-compare"]
+evidence = ["solver/spikes.log", "docs/spikes.md"]
+risks = ["Model to executable gap"]
+open_questions = []

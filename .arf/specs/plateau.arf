@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Test when a fixed network's minimum test count stops changing on a declared sequence."
+why = "A local estimate could guide expensive sweeps if it reliably anticipates late changes."
+how = "Freeze edit-limited forecasts before exact sweeps. Audit bounds and compare stopping baselines."
+backup = "Keep timeouts and mispredictions visible."
+[context]
+scope = ["24 initial ternary targets", "24 follow-up targets", "24 nonconstant stress targets", "Two retrospective seven-value controls"]
+non_goals = ["Infinite-domain onset", "Safe early termination"]
+inputs = "docs/plateau-protocol.md"
+outputs = "Paired predictions and exact finite-horizon counts"
+acceptance = ["Separate planning and evaluation", "Retain all cases", "Check sufficiency independently"]
+tests = ["make plateau", "make check"]
+evidence = ["docs/plateau.md", "solver/plateau.json", "solver/plateau-second.json", "solver/plateau-stress.json"]
+risks = ["Restricted rivals miss nonlocal behavior", "Horizon censoring"]
+open_questions = []

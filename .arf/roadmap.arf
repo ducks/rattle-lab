@@ -164,3 +164,69 @@ order = 27
 spec = "question-budget"
 summary = "Compare the minimum teaching set over the full grid with an online repair from zero labels."
 depends_on = ["architecture-exhaustion"]
+
+[[steps]]
+order = 28
+spec = "question-pilot"
+summary = "Evaluate the frozen question planner and two baselines on ten new paired cases."
+depends_on = ["question-budget"]
+
+[[steps]]
+order = 29
+spec = "hybrid"
+summary = "Bound speculative planning and compare confirmation strategies on 100 fresh networks."
+depends_on = ["question-pilot"]
+
+[[steps]]
+order = 30
+spec = "deletion"
+summary = "Measure the incremental benefit of exact cover after reverse deletion."
+depends_on = ["hybrid"]
+
+[[steps]]
+order = 31
+spec = "spikes"
+summary = "Exhibit single-input rivals for the constant targets that hit the query cap."
+depends_on = ["hybrid"]
+
+[[steps]]
+order = 32
+spec = "difficulty"
+summary = "Forecast question-cap risk before asking the reference and check the limits of prediction."
+depends_on = ["deletion", "spikes"]
+
+[[steps]]
+order = 33
+spec = "mandatory"
+summary = "Classify unavoidable inputs for nonconstant targets and test what the damaged copy implies."
+depends_on = ["difficulty", "spikes"]
+
+[[steps]]
+order = 34
+spec = "threshold"
+summary = "Reproduce Zamaraeva's Example 5 on teaching sets independently."
+depends_on = ["mandatory"]
+
+[[steps]]
+order = 35
+spec = "grid-comparison"
+summary = "Compare the same binary targets against two half-planes and bounded ReLU rivals."
+depends_on = ["threshold", "mandatory"]
+
+[[steps]]
+order = 36
+spec = "saturation"
+summary = "Test minimum query growth under fixed weights and expanding domains."
+depends_on = ["grid-comparison"]
+
+[[steps]]
+order = 37
+spec = "plateau"
+summary = "Forecast finite-horizon stabilization from nearby rivals before full search."
+depends_on = ["saturation"]
+
+[[steps]]
+order = 38
+spec = "interval"
+summary = "Check the interval argument and separate suite reuse from minimum-count stability."
+depends_on = ["plateau"]

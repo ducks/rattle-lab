@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Test whether retaining the last complete confirmation plan avoids expensive stalls."
+why = "The planner missed an otherwise tractable repair in the ten-case pilot."
+how = "Bound refinement to six seconds, retain the opening and independently check proposals."
+backup = "Switch to the previous policy when planning cannot finish."
+[context]
+scope = ["Three development failures", "100 new paired cases"]
+non_goals = ["Proof of optimality", "Statistical generalization"]
+inputs = "docs/hybrid-protocol.md"
+outputs = "Traces, timings and proof identities"
+acceptance = ["Retain real observations", "Never treat timeout as agreement", "Include all paired cases"]
+tests = ["make hybrid-test", "make hybrid"]
+evidence = ["docs/hybrid.md", "solver/hybrid.json"]
+risks = ["Host scheduling", "Label and compute tradeoff"]
+open_questions = []

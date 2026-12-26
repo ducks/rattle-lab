@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Measure essential tests and minimum sufficient test counts on growing square grids."
+why = "Separate the cost of the target from the cost of excluding a rival class."
+how = "Hold coordinates and labels fixed across classes. Check singleton rivals and sufficient sets separately."
+backup = "Report lower and upper bounds when exact classification is incomplete."
+[context]
+scope = ["Sides 3 through 6", "Top pair of adjacent columns over two rows", "Diagonal", "Full 15-parameter ReLU box"]
+non_goals = ["Asymptotic claims", "Population estimates"]
+inputs = "Zamaraeva Example 5 and a diagonal control"
+outputs = "Paired essential and minimum counts with replayable witnesses"
+acceptance = ["Same target in both classes", "Verify positive witnesses", "Keep unresolved outcomes explicit"]
+tests = ["make grid-comparison", "make check"]
+evidence = ["docs/grid-comparison.md", "solver/grid-comparison.json"]
+risks = ["Origin affects bounded biases", "Integer rivals have more output values"]
+open_questions = []

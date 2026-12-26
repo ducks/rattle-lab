@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Determine which inputs every sufficient transcript contains."
+why = "An optimal question count alone cannot tell us which questions to ask first."
+how = "Sandwich the mandatory set between checked singleton disagreements and intersections of sufficient transcripts."
+backup = "Report unresolved points if the bounds differ."
+[context]
+scope = ["Architecture pilot", "Hybrid case 82", "Full bounded rival class"]
+non_goals = ["Optimal policy", "Executable verification"]
+inputs = "Existing sufficient transcripts and candidate weights"
+outputs = "Replayable witnesses, transcripts and per-target bounds"
+acceptance = ["Check singleton disagreements in AnTT", "Check sufficiency independently", "Separate prior knowledge from target-specific evidence"]
+tests = ["make mandatory", "make check"]
+evidence = ["docs/mandatory.md", "solver/mandatory.json"]
+risks = ["Search timeout", "Mistaking a candidate for a known original"]
+open_questions = []

@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Test the predictive value of output diversity and frequency."
+why = "A warning could guide budget planning before committing to expensive architecture checks."
+how = "Freeze the predictor, evaluate fresh targets and exhibit conflicting targets for one damaged network."
+backup = "Report all misclassifications and separate unknown outcomes."
+[context]
+scope = ["60 fresh hybrid trials", "32 questions", "One edited coefficient"]
+non_goals = ["Universal hardness prediction", "Skipping proof obligations"]
+inputs = "docs/difficulty-protocol.md"
+outputs = "Early predictions, replayable outcomes and a paired counterexample"
+acceptance = ["Keep predictions separate from solver decisions", "Compare simple baselines", "Audit proof inputs"]
+tests = ["make difficulty-test", "make difficulty", "make difficulty-pair"]
+evidence = ["docs/difficulty.md", "solver/difficulty.json", "solver/difficulty-pair.log"]
+risks = ["Timing effects", "Synthetic damage distribution"]
+open_questions = []

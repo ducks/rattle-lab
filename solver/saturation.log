@@ -1,0 +1,35 @@
+Side target two-cut minimum ReLU essential ReLU minimum
+7 block 7 22 25
+8 block 7 22 27
+9 block 7 20 27
+10 block 7 18 27
+7 diagonal 6 15 19
+8 diagonal 6 12 20
+6 center 6 14 23
+8 center 6 9 22
+10 center 6 8 16
+8x8 block suite on 17x10, lower bound 27
+AnTT and core 284 grids 04ace8712f7c56c0372064ee2b0e7ecb6ca866b8c3d4153fbebd487a9d5d4019
+Rejected false grid claim
+AnTT and core verified 27 disjoint rivals 980453d472b2351766aeb411e418806554cd85dd753d9fbea41f28b929730ea7
+Rejected duplicated disagreement
+7 d4ae48e3a85a8736d9b9a120212a4c9cf5ecf5663da42adef34fdcb86b4cb6ea verification results:: 43 verified, 0 errors
+7 block accepted [25, 46] rejected deletion
+8 d29c7988834afc7897dcc61dadef87d07622fe98bb4164a354758a65227c3353 verification results:: 43 verified, 0 errors
+8 block accepted [27, 59] rejected deletion
+9 3f57a48052a6057d316d1871e709f4fcd760f60a2e02aa9aa88b43795879bd49 verification results:: 43 verified, 0 errors
+9 block accepted [27, 74] rejected deletion
+10 c237a3e38ab187f5897a43f3df3424d8e2c7334994d607ad5bea7a585ab45a35 verification results:: 43 verified, 0 errors
+10 block accepted [27, 91] rejected deletion
+7 d4ae48e3a85a8736d9b9a120212a4c9cf5ecf5663da42adef34fdcb86b4cb6ea verification results:: 43 verified, 0 errors
+7 diagonal accepted [19, 45] rejected deletion
+8 d29c7988834afc7897dcc61dadef87d07622fe98bb4164a354758a65227c3353 verification results:: 43 verified, 0 errors
+8 diagonal accepted [20, 56] rejected deletion
+6 f4a2a1fc5a648a51864601481af59087252071a8f20ff7581535ac0ab0b5bf43 verification results:: 43 verified, 0 errors
+6 center accepted [23, 28, 28] rejected deletion
+8 ad6c141b76a995918d1661e69fdf9ef0b46be9f908a70fd059ad33343e612fa0 verification results:: 43 verified, 0 errors
+8 center accepted [22, 51] rejected deletion
+10 2944116d43963e1fc2cf6e6382ea03943699fe4bbf8a6b5cc3db0207d1a4cf7e verification results:: 43 verified, 0 errors
+10 center accepted [16, 92] rejected deletion
+10 e91400988b0f437d8fcc428aaa85844e856ea4e466b3ba2454f4a0b5a0fda423 verification results:: 43 verified, 0 errors
+10 wide accepted [27] rejected deletion
