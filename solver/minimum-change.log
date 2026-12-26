@@ -1,0 +1,41 @@
+sha256sum -c solver/plateau-frozen.sha256
+docs/plateau-protocol.md: OK
+solver/plateau_predict.py: OK
+solver/plateau-forecast.json: OK
+sha256sum -c solver/plateau-second.sha256
+docs/plateau-followup.md: OK
+solver/plateau_filter.py: OK
+sha256sum -c solver/plateau-stress.sha256
+docs/plateau-stress.md: OK
+solver/plateau_stress.py: OK
+mkdir -p target
+tmp=$(mktemp target/plateau.XXXXXX) && rustc --edition 2021 -O solver/plateau.rs -o "$tmp" && mv "$tmp" target/plateau
+sha256sum -c solver/minimum-change-frozen.sha256
+docs/minimum-change-protocol.md: OK
+solver/interval.json: OK
+solver/plateau-second.json: OK
+solver/plateau-stress.json: OK
+python3 -m solver.minimum_change
+fresh 2 baseline 3 bounds 3 3 queries 11
+fresh 4 baseline 4 bounds 2 2 queries 26
+fresh 6 baseline 3 bounds 3 3 queries 5
+fresh 10 baseline 3 bounds 2 2 queries 74
+fresh 18 baseline 4 bounds 2 2 queries 6
+fresh 22 baseline 4 bounds 2 2 queries 15
+fresh 23 baseline 3 bounds 2 2 queries 61
+stress 6 baseline 4 bounds 1 1 queries 2
+stress 19 baseline 3 bounds 2 2 queries 69
+stress 23 baseline 3 bounds 1 1 queries 4
+Minimum-change records matched
+python3 -m solver.minimum_audit
+fresh 2 cheaper suites excluded 802311
+fresh 4 cheaper suites excluded 2845
+fresh 6 cheaper suites excluded 802311
+fresh 10 cheaper suites excluded 1714
+fresh 18 cheaper suites excluded 2845
+fresh 22 cheaper suites excluded 2845
+fresh 23 cheaper suites excluded 1714
+stress 6 cheaper suites excluded 6
+stress 19 cheaper suites excluded 1714
+stress 23 cheaper suites excluded 4
+Total excluded 1618309

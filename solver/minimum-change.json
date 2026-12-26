@@ -1,0 +1,2666 @@
+[
+ {
+  "batch": "fresh",
+  "index": 2,
+  "target": 11547608,
+  "old": [
+   4,
+   6,
+   20,
+   38,
+   40,
+   46
+  ],
+  "backup": [
+   4,
+   6,
+   262,
+   257,
+   288
+  ],
+  "baseline": 3,
+  "suite": [
+   4,
+   6,
+   104,
+   17,
+   76
+  ],
+  "lower": 3,
+  "upper": 3,
+  "queries": 11,
+  "extra": [
+   {
+    "code": 1121670,
+    "point": [
+     0,
+     1
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 9087431,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 4485610,
+    "point": [
+     -1,
+     0
+    ],
+    "target": 1,
+    "rival": 0
+   },
+   {
+    "code": 4486061,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 4309010,
+    "point": [
+     0,
+     1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 4485794,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 1,
+    "rival": 2
+   },
+   {
+    "code": 9087215,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 9087188,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 9087647,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 1,
+    "rival": 0
+   },
+   {
+    "code": 9087404,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   }
+  ]
+ },
+ {
+  "batch": "fresh",
+  "index": 4,
+  "target": 702612,
+  "old": [
+   1,
+   13,
+   15,
+   18,
+   21
+  ],
+  "backup": [
+   251,
+   268,
+   288,
+   256
+  ],
+  "baseline": 4,
+  "suite": [
+   15,
+   66,
+   91,
+   21
+  ],
+  "lower": 2,
+  "upper": 2,
+  "queries": 26,
+  "extra": [
+   {
+    "code": 1932,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 6012,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 54669,
+    "point": [
+     -1,
+     0
+    ],
+    "target": -4,
+    "rival": -5
+   },
+   {
+    "code": 111141,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 5842,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 5860,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 8415,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -5,
+    "rival": -4
+   },
+   {
+    "code": 1464,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 1950,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 8499,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -5,
+    "rival": -3
+   },
+   {
+    "code": 15219,
+    "point": [
+     -2,
+     -2
+    ],
+    "target": -8,
+    "rival": -7
+   },
+   {
+    "code": 54585,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -5,
+    "rival": -7
+   },
+   {
+    "code": 51798,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 6004,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 45369,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 43920,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 369345,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -3
+   },
+   {
+    "code": 104823,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 44961,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 288279,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 389265,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 369597,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -5,
+    "rival": -4
+   },
+   {
+    "code": 111063,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 113310,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -3
+   },
+   {
+    "code": 103698,
+    "point": [
+     0,
+     0
+    ],
+    "target": -2,
+    "rival": -1
+   }
+  ]
+ },
+ {
+  "batch": "fresh",
+  "index": 6,
+  "target": 3261227,
+  "old": [
+   5,
+   8,
+   24,
+   39,
+   41,
+   45
+  ],
+  "backup": [
+   8,
+   5,
+   263,
+   256,
+   281
+  ],
+  "baseline": 3,
+  "suite": [
+   8,
+   5,
+   105,
+   16,
+   72
+  ],
+  "lower": 3,
+  "upper": 3,
+  "queries": 5,
+  "extra": [
+   {
+    "code": 13434,
+    "point": [
+     0,
+     -1
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 1291133,
+    "point": [
+     0,
+     -1
+    ],
+    "target": -2,
+    "rival": -3
+   },
+   {
+    "code": 1438727,
+    "point": [
+     2,
+     -2
+    ],
+    "target": -1,
+    "rival": -2
+   },
+   {
+    "code": 52898,
+    "point": [
+     3,
+     -3
+    ],
+    "target": -1,
+    "rival": -2
+   }
+  ]
+ },
+ {
+  "batch": "fresh",
+  "index": 10,
+  "target": 4548326,
+  "old": [
+   17,
+   58,
+   61,
+   80
+  ],
+  "backup": [
+   256,
+   187,
+   276
+  ],
+  "baseline": 3,
+  "suite": [
+   17,
+   84,
+   276
+  ],
+  "lower": 2,
+  "upper": 2,
+  "queries": 74,
+  "extra": [
+   {
+    "code": 1456331,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 4297123,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 4296881,
+    "point": [
+     0,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1064673,
+    "point": [
+     -2,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1064421,
+    "point": [
+     -2,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1078113,
+    "point": [
+     0,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1106389,
+    "point": [
+     -2,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1064485,
+    "point": [
+     -2,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1112941,
+    "point": [
+     -2,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 4295269,
+    "point": [
+     -2,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1071243,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1108365,
+    "point": [
+     -2,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1068728,
+    "point": [
+     -2,
+     -2
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 1068967,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1068733,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1068968,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1065033,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1064457,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1068971,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1064484,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1068753,
+    "point": [
+     -2,
+     -2
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 1064727,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1114642,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1064970,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1077642,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1078140,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1108099,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 4295521,
+    "point": [
+     -2,
+     1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1068759,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1068774,
+    "point": [
+     -2,
+     -2
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1068887,
+    "point": [
+     1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1064493,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1068890,
+    "point": [
+     -2,
+     -2
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1068996,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1068780,
+    "point": [
+     1,
+     -2
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1069023,
+    "point": [
+     1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1071297,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1069057,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1075375,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1068942,
+    "point": [
+     1,
+     2
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1075376,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1068717,
+    "point": [
+     -2,
+     -2
+    ],
+    "target": 0,
+    "rival": 2
+   },
+   {
+    "code": 1075428,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1077654,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1068732,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 2
+   },
+   {
+    "code": 1068921,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1077669,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1108339,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1069222,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1501925,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": -2
+   },
+   {
+    "code": 1068804,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1068726,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1436635,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 2
+   },
+   {
+    "code": 1077663,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1174179,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1456304,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1077696,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1069218,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1068969,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1456329,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1078143,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1115130,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 4302556,
+    "point": [
+     1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 4296825,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 3
+   },
+   {
+    "code": 4297069,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 4417110,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 4303378,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 4303387,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1068895,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1077697,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1069003,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 1077670,
+    "point": [
+     0,
+     0
+    ],
+    "target": -1,
+    "rival": 1
+   },
+   {
+    "code": 4296961,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": -1,
+    "rival": 1
+   }
+  ]
+ },
+ {
+  "batch": "fresh",
+  "index": 18,
+  "target": 8052149,
+  "old": [
+   49,
+   60,
+   64,
+   71,
+   79
+  ],
+  "backup": [
+   287,
+   250,
+   244,
+   271
+  ],
+  "baseline": 4,
+  "suite": [
+   79,
+   186,
+   250,
+   71
+  ],
+  "lower": 2,
+  "upper": 2,
+  "queries": 6,
+  "extra": [
+   {
+    "code": 1176177,
+    "point": [
+     1,
+     -1
+    ],
+    "target": -2,
+    "rival": -1
+   },
+   {
+    "code": 1176186,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 1115049,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 9678971,
+    "point": [
+     1,
+     -1
+    ],
+    "target": -2,
+    "rival": -3
+   },
+   {
+    "code": 1294275,
+    "point": [
+     1,
+     -1
+    ],
+    "target": -2,
+    "rival": -1
+   }
+  ]
+ },
+ {
+  "batch": "fresh",
+  "index": 22,
+  "target": 8981112,
+  "old": [
+   24,
+   33,
+   34,
+   36,
+   41
+  ],
+  "backup": [
+   257,
+   246,
+   271,
+   256
+  ],
+  "baseline": 4,
+  "suite": [
+   36,
+   92,
+   41,
+   108
+  ],
+  "lower": 2,
+  "upper": 2,
+  "queries": 15,
+  "extra": [
+   {
+    "code": 9088463,
+    "point": [
+     0,
+     0
+    ],
+    "target": 1,
+    "rival": 2
+   },
+   {
+    "code": 4303685,
+    "point": [
+     0,
+     0
+    ],
+    "target": 1,
+    "rival": 0
+   },
+   {
+    "code": 4661489,
+    "point": [
+     0,
+     0
+    ],
+    "target": 1,
+    "rival": 2
+   },
+   {
+    "code": 4487132,
+    "point": [
+     0,
+     0
+    ],
+    "target": 1,
+    "rival": 0
+   },
+   {
+    "code": 5900384,
+    "point": [
+     1,
+     -1
+    ],
+    "target": 4,
+    "rival": 2
+   },
+   {
+    "code": 6080907,
+    "point": [
+     0,
+     0
+    ],
+    "target": 1,
+    "rival": 0
+   },
+   {
+    "code": 9089021,
+    "point": [
+     0,
+     0
+    ],
+    "target": 1,
+    "rival": 0
+   },
+   {
+    "code": 4661246,
+    "point": [
+     0,
+     0
+    ],
+    "target": 1,
+    "rival": 2
+   },
+   {
+    "code": 5963032,
+    "point": [
+     0,
+     0
+    ],
+    "target": 1,
+    "rival": 2
+   },
+   {
+    "code": 10851229,
+    "point": [
+     -1,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 9147530,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 9088462,
+    "point": [
+     0,
+     0
+    ],
+    "target": 1,
+    "rival": 2
+   },
+   {
+    "code": 10851220,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 10851228,
+    "point": [
+     -1,
+     1
+    ],
+    "target": 0,
+    "rival": 1
+   }
+  ]
+ },
+ {
+  "batch": "fresh",
+  "index": 23,
+  "target": 9965651,
+  "old": [
+   8,
+   18,
+   22,
+   24
+  ],
+  "backup": [
+   255,
+   270,
+   288
+  ],
+  "baseline": 3,
+  "suite": [
+   35,
+   22,
+   80
+  ],
+  "lower": 2,
+  "upper": 2,
+  "queries": 61,
+  "extra": [
+   {
+    "code": 1077613,
+    "point": [
+     -1,
+     1
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 1235069,
+    "point": [
+     1,
+     2
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 1235078,
+    "point": [
+     0,
+     1
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 1235087,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 5898836,
+    "point": [
+     0,
+     1
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 9611177,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 1107529,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1107565,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1107548,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1113766,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 1107448,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1106819,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1107205,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1113785,
+    "point": [
+     1,
+     1
+    ],
+    "target": 1,
+    "rival": -1
+   },
+   {
+    "code": 1106800,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1672,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1114009,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1107691,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1526,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 8205,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 14655,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -3
+   },
+   {
+    "code": 1064528,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1113657,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1107330,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1167126,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1113649,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1107339,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1172942,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1113815,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1468117,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 6017444,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 1113806,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1468108,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -3
+   },
+   {
+    "code": 6017201,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 1172863,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1468100,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 6017687,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1114598,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1113823,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1468099,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 6017660,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 1172872,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1468109,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 9611353,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 1114607,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1113814,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1468116,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 6017417,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 9611150,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 9620321,
+    "point": [
+     -1,
+     1
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 1113805,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1468107,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -4
+   },
+   {
+    "code": 6017174,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 1172871,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 6019388,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 9623321,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1107035,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1107521,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 9616037,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   },
+   {
+    "code": 9606839,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": 1
+   }
+  ]
+ },
+ {
+  "batch": "stress",
+  "index": 6,
+  "target": 1190975,
+  "old": [
+   6,
+   31,
+   32,
+   42,
+   44,
+   48
+  ],
+  "backup": [
+   6,
+   273,
+   280,
+   241,
+   252
+  ],
+  "baseline": 4,
+  "suite": [
+   6,
+   114,
+   42,
+   31,
+   32
+  ],
+  "lower": 1,
+  "upper": 1,
+  "queries": 2,
+  "extra": [
+   {
+    "code": 43894,
+    "point": [
+     3,
+     1
+    ],
+    "target": -1,
+    "rival": -2
+   }
+  ]
+ },
+ {
+  "batch": "stress",
+  "index": 19,
+  "target": 11150089,
+  "old": [
+   49,
+   74,
+   76,
+   80
+  ],
+  "backup": [
+   233,
+   262,
+   265
+  ],
+  "baseline": 3,
+  "suite": [
+   76,
+   190,
+   251
+  ],
+  "lower": 2,
+  "upper": 2,
+  "queries": 69,
+  "extra": [
+   {
+    "code": 1233509,
+    "point": [
+     1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1411966,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 1107028,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 4833939,
+    "point": [
+     -1,
+     1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 4828460,
+    "point": [
+     0,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1233506,
+    "point": [
+     0,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 4834778,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 4834769,
+    "point": [
+     1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1106785,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1113507,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1107506,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1113879,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1116135,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1115658,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1106695,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1107326,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1113563,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1292535,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 1233498,
+    "point": [
+     -2,
+     -2
+    ],
+    "target": -1,
+    "rival": -2
+   },
+   {
+    "code": 1234227,
+    "point": [
+     -2,
+     -2
+    ],
+    "target": -1,
+    "rival": -2
+   },
+   {
+    "code": 1228873,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 1235413,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1233729,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1233507,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1233516,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1411588,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -3
+   },
+   {
+    "code": 1411912,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 1233504,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 4828212,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -4
+   },
+   {
+    "code": 4828458,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 1233469,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1472085,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -3
+   },
+   {
+    "code": 4834767,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 4834776,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1228457,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1115533,
+    "point": [
+     -1,
+     1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1115580,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1293456,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 4826712,
+    "point": [
+     -2,
+     2
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1228367,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1352340,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1228610,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1292724,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 1520847,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -3
+   },
+   {
+    "code": 1228853,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1411345,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 1412560,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 4948497,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1411831,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 4834773,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1292727,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 1228691,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 4826964,
+    "point": [
+     -1,
+     2
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 1294941,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 1228954,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 1520769,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -3
+   },
+   {
+    "code": 4832616,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1228379,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1228613,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 4827726,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 9622830,
+    "point": [
+     -2,
+     -2
+    ],
+    "target": -1,
+    "rival": 0
+   },
+   {
+    "code": 4827700,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 4828203,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 4832859,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1412397,
+    "point": [
+     -1,
+     -1
+    ],
+    "target": 0,
+    "rival": -2
+   },
+   {
+    "code": 1520931,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -3
+   },
+   {
+    "code": 1233570,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -1
+   },
+   {
+    "code": 1412662,
+    "point": [
+     0,
+     0
+    ],
+    "target": 0,
+    "rival": -2
+   }
+  ]
+ },
+ {
+  "batch": "stress",
+  "index": 23,
+  "target": 9721559,
+  "old": [
+   9,
+   13,
+   14,
+   22
+  ],
+  "backup": [
+   186,
+   254,
+   255
+  ],
+  "baseline": 3,
+  "suite": [
+   9,
+   14,
+   51
+  ],
+  "lower": 1,
+  "upper": 1,
+  "queries": 4,
+  "extra": [
+   {
+    "code": 1297443,
+    "point": [
+     -1,
+     0
+    ],
+    "target": -1,
+    "rival": -2
+   },
+   {
+    "code": 1114461,
+    "point": [
+     0,
+     0
+    ],
+    "target": 1,
+    "rival": 0
+   },
+   {
+    "code": 1291620,
+    "point": [
+     0,
+     0
+    ],
+    "target": 1,
+    "rival": 0
+   }
+  ]
+ }
+]

@@ -294,3 +294,8 @@ Two networks agree on all 25 old inputs and disagree on just one of
 the 49 inputs on the larger grid. AnTT checks the blind spot and seven disjoint rivals.
 Exhaustive search finds the one swap that keeps this suite useful.
 Run `make interval` and `make interval-swap`.
+
+[When shrinking means replacing](docs/minimum-change.md) asks whether
+ten suites could shrink by one through deletion alone. All ten needed
+new questions. Run `make minimum-change` to replay the search and check
+every cheaper edit against the recorded rivals.

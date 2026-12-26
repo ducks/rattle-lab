@@ -283,3 +283,9 @@ interval: plateau-inputs target/plateau ## Prove the interval rule and replay fi
 .PHONY: interval-swap
 interval-swap: plateau-inputs target/plateau ## Check the seven-rival packing and every single swap on stress 0
 	python3 -m solver.interval_swap
+
+.PHONY: minimum-change
+minimum-change: plateau-inputs target/plateau ## Replay the minimum number of new questions for shrinking suites
+	sha256sum -c solver/minimum-change-frozen.sha256
+	python3 -m solver.minimum_change
+	python3 -m solver.minimum_audit
