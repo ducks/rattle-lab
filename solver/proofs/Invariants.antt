@@ -1,10 +1,10 @@
 from RattleGenerated.Prelude use ThisTarget
 mod invariants ⦃this_target : ThisTarget⦄ where
 
-from Rattle.solver.crate.given use run-given
-from Rattle.solver.specs use fold
-from Prim.Native.Nat use ◌/◌, ◌-◌, ◌≤◌
-from native.List use length
+from Rattle.solver.crate.given use deep_fits-given, prepare-given, pairs-given, suffix-given, branch-given, run-given, validate-given, fixed-given
+from Rattle.solver.specs use fitsDeep, totals, firstPair, nextIndex, fold, offset, records, bounded
+from Prim.Native.Nat use ℕ, ◌<◌, ◌/◌, ◌-◌, ◌≤◌
+from native.List use length, get_or
 from std.Path use ◌≡◌
 
 abbrev pub run {𝓁} : run-given {𝓁, _}
@@ -13,4 +13,48 @@ run = record {
     (now.lo ≡ (fold now.xs.now now.i).lo) × (now.hi ≡ (fold now.xs.now now.i).hi) ×
     (now.best ≡ (fold now.xs.now now.i).best);
   loop-i-measure = λ now. length now.xs / 5 - now.i;
+}
+
+abbrev pub validate {𝓁} : validate-given {𝓁, _}
+validate = record {
+  loop-i = λ now. (now.i ≤ length now.w.now) × ((j : ℕ) → j < now.i → get_or now.w.now j 0 ≤ 6);
+}
+
+abbrev pub fixed {𝓁} : fixed-given {𝓁, _}
+fixed = record {
+  loop-n = λ now. (now.n ≤ length now.w.now / 4) ×
+    (now.out ≡ offset now.w.now now.free now.x now.y now.n);
+}
+
+abbrev pub branch {𝓁} : branch-given {𝓁, _}
+branch = record {
+  loop-n = λ now. (now.n ≤ length now.rows.now / 3) × (bounded now.w.now) ×
+    (now.cache.now ≡ totals now.w.now now.rows.now (length now.rows.now / 3)) ×
+    (now.buf ≡ records now.w.now now.rows.now now.j now.n);
+}
+
+abbrev pub suffix {𝓁} : suffix-given {𝓁, _}
+suffix = record {
+  loop-j = λ now. (bounded now.w.old) ×
+    (now.cache ≡ totals now.w.old now.rows.now (length now.rows.now / 3)) ×
+    (now.w.old ≡ now.args.w.old) × (now.start ≤ now.j) ×
+    (now.j ≤ nextIndex now.w.old now.rows.now now.start);
+}
+
+abbrev pub pairs {𝓁} : pairs-given {𝓁, _}
+pairs = record {
+  loop-q = λ now. (now.w.old ≡ now.args.w.old) ×
+    (now.q ≤ firstPair now.w.old now.rows.now);
+}
+
+abbrev pub prepare {𝓁} : prepare-given {𝓁, _}
+prepare = record {
+  loop-n = λ now. (now.n ≤ length now.rows.now / 3) ×
+    (now.cache ≡ totals now.w.now now.rows.now now.n);
+}
+
+abbrev pub deep_fits {𝓁} : deep_fits-given {𝓁, _}
+deep_fits = record {
+  loop-n = λ now. (now.n ≤ length now.rows.now / 3) ×
+    (now.ok ≡ fitsDeep now.w.now now.rows.now now.n);
 }

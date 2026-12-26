@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Measure whether fixed capacity leads to a visible plateau in required tests."
+why = "An early run of rising counts may reflect moving targets or finite grid boundaries."
+how = "Extend the block through side ten, retain the old diagonal through eight, and use a nested centered diagonal control."
+backup = "Report explicit bounds if a checker cannot close a case."
+[context]
+scope = ["ReLU weights in [-3,3]", "Block 7 through 10", "Offset diagonal 7 and 8", "Centered diagonal 6, 8, 10", "Exploratory 17 by 10 transfer"]
+non_goals = ["Extrapolation from finite measurements", "Constant-time verification"]
+inputs = "Previous grid study and fixed integer networks"
+outputs = "Essential points and minimum query costs"
+acceptance = ["Check target consistency", "Independently replay upper and lower bounds", "Separate eventual stability from measured results"]
+tests = ["make saturation", "make saturation-exhaust", "make check"]
+evidence = ["docs/saturation.md", "solver/saturation.json"]
+risks = ["Combinatorial explosion", "Confounding shifts in origin"]
+open_questions = []

@@ -1,0 +1,39 @@
+docs/plateau-protocol.md: OK
+solver/plateau_predict.py: OK
+solver/plateau-forecast.json: OK
+docs/plateau-followup.md: OK
+solver/plateau_filter.py: OK
+docs/plateau-stress.md: OK
+solver/plateau_stress.py: OK
+block two-edit forecast 3 actual 8
+center two-edit forecast 10 actual 10
+solver/plateau.json {"constant": 8, "filter": {"abstained_correct": 2, "abstained_early": 10, "kept_correct": 12}, "prefix_grids": 122, "scores": {"first": {"early": 24, "exact": 0, "late": 0, "mae": 4.708}, "one": {"early": 23, "exact": 1, "late": 0, "mae": 3.792}, "repeat": {"early": 10, "exact": 14, "late": 0, "mae": 1.625}, "two": {"early": 20, "exact": 3, "late": 1, "mae": 3.042}}, "unique": 19}
+solver/plateau-second.json {"constant": 10, "filter": {"abstained_early": 12, "kept_correct": 12}, "prefix_grids": 124, "scores": {"repeat": {"early": 12, "exact": 12, "late": 0, "mae": 1.542}}, "unique": 18}
+solver/plateau-stress.json {"constant": 0, "filter": {"abstained_correct": 2, "abstained_early": 15, "kept_correct": 7}, "prefix_grids": 88, "scores": {"repeat": {"early": 15, "exact": 9, "late": 0, "mae": 1.583}}, "unique": 24}
+Rejected shortened suite at radius 8
+AnTT and core checked 72 target grids. Rejected flipped claim.
+solver/plateau.json exhaustion passed
+solver/plateau-second.json exhaustion passed
+solver/plateau-stress.json exhaustion passed
+solver/plateau.json rediscovered
+solver/plateau-second.json rediscovered
+solver/plateau-stress.json rediscovered
+fresh 1 13 13 ok
+fresh 3 11 13 ok
+fresh 5 13 13 ok
+fresh 7 13 6 ok
+fresh 8 13 13 ok
+fresh 9 13 13 ok
+fresh 11 13 13 ok
+fresh 13 13 13 ok
+fresh 14 13 13 ok
+fresh 16 13 13 ok
+fresh 17 13 13 ok
+fresh 19 7 4 ok
+stress 3 5 4 ok
+stress 4 5 4 ok
+stress 5 11 5 ok
+stress 8 7 4 ok
+stress 10 7 5 ok
+stress 12 9 4 ok
+stress 14 13 6 ok

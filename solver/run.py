@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 
 from ollo.forward import forward
-from solver.compare import decode, encode, invoke
+from solver.compare import label_limit, raw_search
 
 BINARY = Path("target/solver-build/bazel-bin/solver/solver")
 
@@ -15,30 +15,28 @@ def solve_request(request, binary=BINARY):
     base = request["base"]
     rows = request["rows"]
     budget = request["edits"]
+    cap = label_limit(len(base))
     if (
-        len(base) not in (5, 9, 13)
-        or any(type(w) is not int or abs(w) > 3 for w in base)
+        any(type(w) is not int or abs(w) > 3 for w in base)
         or type(budget) is not int
         or budget not in (1, 2)
     ):
         raise ValueError(
-            "expected one to three units, integer weights in [-3,3] and one or two edits"
+            "expected one to 250 units, integer weights in [-3,3] and one or two edits"
         )
     if not 1 <= len(rows) <= 289 or any(
         len(row) != 3
         or any(type(v) is not int for v in row)
         or abs(row[0]) > 8
         or abs(row[1]) > 8
-        or abs(row[2]) > 462
+        or abs(row[2]) > cap
         for row in rows
     ):
         raise ValueError(
             "expected 1..289 integer rows [x,y,label] in the bounded domain"
         )
-    payload, supports = encode(base, budget, rows)
     with tempfile.TemporaryDirectory() as tmp:
-        result = invoke(binary, Path(tmp) / "input", payload)
-    patch = decode(result, supports)
+        patch = raw_search(binary, Path(tmp) / "input", base, budget, rows)
     if patch is None:
         return {"status": "no_solution", "observations": len(rows)}
     changed = [i for i, (a, b) in enumerate(zip(base, patch, strict=True)) if a != b]

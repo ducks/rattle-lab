@@ -1,0 +1,65 @@
+{
+  "revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "expected": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "source_matches": true,
+  "antt": "/nix/store/mqmlzjwwrkhbsncc037f99jbsazcblsp-antt-3237c1496bb7566637d2bacf51c67d8c984d4e56/bin/antt",
+  "antt_core": "/nix/store/mqmlzjwwrkhbsncc037f99jbsazcblsp-antt-3237c1496bb7566637d2bacf51c67d8c984d4e56/bin/antt-core",
+  "bazel": "/nix/store/ma31nlzf1xaqw66m1hkjjl0y2j4an5wc-bazelisk-1.29.0/bin/bazelisk",
+  "compiler": null
+}
+src/Lib.antt: 4 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `migration`: 1 module(s), 4 declaration(s) admitted, 0 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 23 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 4 declaration(s) admitted, 0 not, in 0.81 s
+"CACHE": 11 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "CACHE/records"
+checked: 1314 items
+native extensions enabled: nat; items that took an answer from native code: 33
+passed
+invert proofs OK (2 cases)
+src/Lib.antt: 16 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `migration`: 1 module(s), 16 declaration(s) admitted, 0 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 47 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 16 declaration(s) admitted, 0 not, in 0.75 s
+"CACHE": 11 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "CACHE/records"
+checked: 1350 items
+native extensions enabled: nat; items that took an answer from native code: 57
+passed
+stack proofs OK (14 cases)
+src/Lib.antt: 8 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `migration`: 1 module(s), 8 declaration(s) admitted, 0 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 31 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 8 declaration(s) admitted, 0 not, in 0.81 s
+"CACHE": 11 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "CACHE/records"
+checked: 1326 items
+native extensions enabled: nat; items that took an answer from native code: 41
+passed
+signal proofs OK (6 cases)
+src/Lib.antt: 258 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `migration`: 1 module(s), 258 declaration(s) admitted, 0 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 531 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 258 declaration(s) admitted, 0 not, in 0.97 s
+"CACHE": 11 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "CACHE/records"
+checked: 2076 items
+native extensions enabled: nat; items that took an answer from native code: 541
+passed
+digit proofs OK (256 cases)
+src/Lib.antt:13:9: TypeMismatch: in `case0`: expected type `run 0 ≡ 0`, but this has type `run 0 ≡ run 0`
+  computed as far as they go, the two types are `Path ℕ 1 0` (expected) and `Path ℕ 1 1` (found)
+src/Lib.antt: 3 declaration(s) admitted, 1 rejected, 0 with holes
+antt-project.json: library `migration`: 1 module(s) (1 with errors), 3 declaration(s) admitted, 1 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 21 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 3 declaration(s) admitted, 1 not, in 0.72 s
+invert wrong output rejected
+src/Lib.antt:13:9: TypeMismatch: in `case0`: expected type `run 0 0 ≡ 0`, but this has type `run 0 0 ≡ run 0 0`
+  computed as far as they go, the two types are `Path ℕ 1 0` (expected) and `Path ℕ 1 1` (found)
+src/Lib.antt: 15 declaration(s) admitted, 1 rejected, 0 with holes
+antt-project.json: library `migration`: 1 module(s) (1 with errors), 15 declaration(s) admitted, 1 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 45 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 15 declaration(s) admitted, 1 not, in 0.73 s
+stack wrong output rejected
+src/Lib.antt:13:9: TypeMismatch: in `case0`: expected type `run 0 0 ≡ 1`, but this has type `run 0 0 ≡ run 0 0`
+  computed as far as they go, the two types are `Path ℕ 0 1` (expected) and `Path ℕ 0 0` (found)
+src/Lib.antt: 7 declaration(s) admitted, 1 rejected, 0 with holes
+antt-project.json: library `migration`: 1 module(s) (1 with errors), 7 declaration(s) admitted, 1 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 29 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 7 declaration(s) admitted, 1 not, in 0.74 s
+signal wrong output rejected
+src/Lib.antt:13:9: TypeMismatch: in `case0`: expected type `run 0 ≡ 254`, but this has type `run 0 ≡ run 0`
+  computed as far as they go, the two types are `Path ℕ 255 254` (expected) and `Path ℕ 255 255` (found)
+src/Lib.antt: 257 declaration(s) admitted, 1 rejected, 0 with holes
+antt-project.json: library `migration`: 1 module(s) (1 with errors), 257 declaration(s) admitted, 1 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 529 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 257 declaration(s) admitted, 1 not, in 0.84 s
+digit wrong output rejected

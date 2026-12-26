@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Verify the branch encoder from flat weight and observation slices to ordered little-endian records."
+why = "A proof about isolated numbers cannot detect an incorrect index or swapped bytes."
+how = "Use slice contracts, loop invariants, byte refinement and targeted mutations."
+backup = "Keep unresolved boundaries explicit and retain oracle replay."
+[context]
+scope = ["One valid branch", "One to three units and up to 289 triples"]
+non_goals = ["JSON parsing", "Branch enumeration", "Compiler verification"]
+inputs = "Shifted weights, labels and free index"
+outputs = "Ordered observations and old-value marker"
+acceptance = ["Tie the encoding to normalization", "Reject incorrect selection and byte order"]
+tests = ["make solver-proof", "make solver-suite"]
+evidence = ["docs/solver.md", "solver/binary.log", "solver/model.log"]
+risks = ["Allocation may abort"]
+open_questions = []

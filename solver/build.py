@@ -42,21 +42,73 @@ def build(work):
     ]
     try:
         for function, original, mutant in [
+            (
+                "threshold",
+                "if value <= 65535 { value } else { 65535 }",
+                "value % 65536",
+            ),
+            ("deep", "dense(w, 9, h, g, 0)", "dense(w, 6, h, g, 0)"),
+            ("deep_fits", "    ok\n}", "    true\n}"),
             ("run", "\n    best\n", "\n    0\n"),
+            ("drive", "let b = w[i + 1];", "let b = w[i];"),
+            ("record", "buf.push((lo % 256) as u8);", "buf.push((lo / 256) as u8);"),
+            ("branch", "64 + w[j]", "65 + w[j]"),
+            ("suffix", "w[j] = k;", "w[j] = 0;"),
+            ("trial", "w[i] = old;", "w[i] = v;"),
+            ("search", "if !two { return false; }", "if two { return false; }"),
+            (
+                "prepare",
+                "cache.push(fixed(w, w.len(), x, y))",
+                "cache.push(fixed(w, w.len(), x, x))",
+            ),
+            ("normalize", "sub(total + 3*a, d*a)", "sub(total + 2*a, d*a)"),
             ("intercept", "sub(h + 8*old, f*old)", "sub(h + 7*old, f*old)"),
         ]:
             if source.count(original) != 1:
                 raise ValueError(f"missing unique mutation site for {function}")
+            spec = {
+                "deep_fits": "fitsDeep",
+                "record": "emit",
+                "normalize": "writeRow",
+                "branch": "run",
+                "suffix": "edited",
+                "trial": "pairAt",
+                "search": "searchOK",
+            }.get(function, function)
             main.write_text(source.replace(original, mutant))
             bad = subprocess.run(
                 cmd, cwd=work, capture_output=True, text=True, check=False
             )
             log = bad.stdout + bad.stderr
+            if function == "suffix":
+                # This clause has an explicit proof term, so a rejected
+                # write fails at the lemma before verdict generation.
+                name = "suffix-returns-then-k-lt7-clause-unnamed-2"
+                if (
+                    bad.returncode != 1
+                    or "`grind` found no proof" not in log
+                    or f"{name} it = grind" not in log
+                    or "`edited it.args.w.old" not in log
+                ):
+                    raise RuntimeError(log)
+                print(
+                    next(
+                        line.strip()
+                        for line in log.splitlines()
+                        if f"{name} it = grind" in line
+                    ),
+                    flush=True,
+                )
+                continue
             goal = next(
                 (
                     line.strip()
                     for line in log.splitlines()
-                    if "goal returns," in line and f"specs.{function} " in line
+                    if (
+                        "goal loop-n-preserved" in line and "prepare.loop-n" in line
+                        if function == "prepare"
+                        else "goal returns" in line and f"specs.{spec} " in line
+                    )
                 ),
                 None,
             )

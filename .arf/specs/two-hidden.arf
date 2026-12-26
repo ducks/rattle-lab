@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Repair one weight of a signed 2-2-2-1 integer ReLU network."
+why = "A shared hidden activation can create separated feasible values."
+how = "Prove a counterexample to interval search. Check the evaluator, enumerate edits, compare the first match and replay the grid independently."
+backup = "Record any gap between finite checks and executable contracts."
+[context]
+scope = ["15 signed parameters in -3..3", "inputs -8..8", "one required change"]
+non_goals = ["Two-edit search", "Training", "Verified compilation"]
+inputs = "Damaged weights and labeled rows"
+outputs = "Earliest fitting index and new value or no solution"
+acceptance = ["Reject a wrong second layer", "Demonstrate disconnected solutions", "Check misses and grid parity"]
+tests = ["make solver-deep", "make solver-suite"]
+evidence = ["docs/deep.md", "solver/deep.json"]
+risks = ["Ambiguity away from observations", "Search cost"]
+open_questions = []

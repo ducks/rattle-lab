@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "checker": "Verus",
+  "version": "0.2026.12.20.7c69201",
+  "rust": "1.100.1-x86_64-unknown-linux-gnu",
+  "archive_sha256": "eadaef1792343e7bb8c220d63411d228d898085f5a66bca79e15754cf443b365",
+  "source_sha256": "e0b68592d8e97d84082e91ee7e8292f6866d58d206aec2aaf970e458c5def443",
+  "properties": [
+    {
+      "source_behavior": "Accept a fitting proposal only if every bounded 2-2-2-1 parameter assignment fitting the observations agrees at all 289 grid inputs.",
+      "source_evidence": "structure.rs, deep.py, structure.json and exhaustion_trials.py",
+      "toolchain_revision": "7c69201dc9760da87be2306d74fc2f281a4fbf50",
+      "trusted_assumptions": [
+        "Verus with vstd and Z3, Rust compiler and runtime, transport and labels. See ../docs/exhaustion.md."
+      ],
+      "checker_result": "passed",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "exhaustion.log records the replay of nine resolved and six pending adaptive transcripts from structure.json.",
+      "adequacy": "passed",
+      "adequacy_evidence": "Seven rejected proof mutations, signed extrema, eight corruptions and ambiguity control in exhaustion.log, ../scripts/test_exhaustion.py and ../docs/exhaustion.md.",
+      "id": "structure.exhaustion",
+      "scope": "implementation",
+      "formal_specification": "exhaustion.rs legal, output, matches_rows, equivalent and counter over independent signed weights",
+      "implementation": "exhaustion.rs checked, exhausted, sweep, pair, build, scan, dismiss and helpers",
+      "proof": "Verus source contracts, ghost counterexample tracking, ID coverage, projection and bucket invariants inside verus! with --no-cheating",
+      "checker_command": "make exhaustion-test",
+      "checker_log": "exhaustion.log",
+      "limitations": [
+        "Source theorem for the independent checker. No verification of the original fast path, I/O, Python, compiled code or oracle membership."
+      ]
+    }
+  ]
+}

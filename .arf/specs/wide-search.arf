@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Scale exact sparse repair through 10 and 25 ReLU units."
+why = "Separate growth of proof replay, exhaustive candidate space and actual interval search."
+how = "Use a common shift of 3828, prove the prefix bounds, preserve the old input envelope and split raw comparisons between complete branches."
+backup = "Report any failed replay or timing separately."
+[context]
+scope = ["1..25 units, one or two edits, up to 289 observations"]
+non_goals = ["Unbounded width", "Deep networks", "Verified I/O"]
+inputs = "Signed weights in [-3,3] and bounded observations"
+outputs = "First fitting patch or no solution plus width-by-budget measurements"
+acceptance = ["Recheck existing proofs", "Exercise both output extremes and late edits", "Preserve Ollo parity"]
+tests = ["make solver-proof", "make solver-suite", "make solver-scale"]
+evidence = ["docs/solver.md", "solver/model.log", "solver/binary.log", "solver/scale.json"]
+risks = ["Prefix underflow", "File limit for raw comparison", "Long Python enumeration"]
+open_questions = []

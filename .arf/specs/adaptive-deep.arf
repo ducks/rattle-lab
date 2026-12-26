@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Identify full-grid behavior for an unchanged or singly edited 2-2-2-1 network."
+why = "A forced change can regress on unseen inputs despite fitting 17 labels."
+how = "Group all 91 options by behavior. Minimize the largest surviving behavior bucket, breaking ties by grid order. Compare random without replacement."
+backup = "Abstain under ambiguity or inconsistent labels."
+[context]
+scope = ["15 integer weights", "289 grid points", "exact labels", "zero or one edit"]
+non_goals = ["Unbounded extrapolation", "Unique weights", "Optimal query trees"]
+inputs = "Base weights and observations, no target parameters"
+outputs = "Next question, resolved representative or inconsistent"
+acceptance = ["Compare equal caps 1,3,5,10,17,289 for seeds 411..413 with 20 trials per damage position per seed", "Measure labels until resolution", "Check resolved changes in Rattle", "Revisit the first recorded regression in AnTT"]
+tests = ["make solver-adaptive", "make solver-proof"]
+evidence = ["docs/adaptive.md", "solver/adaptive.json"]
+risks = ["Hidden target outside the candidate set", "Grid enumeration dominates cost"]
+open_questions = []

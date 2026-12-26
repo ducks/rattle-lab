@@ -1,0 +1,32 @@
+mkdir -p target
+rustc --edition 2021 -O solver/structure.rs -o target/structure
+rustc --edition 2021 -O --test solver/structure.rs -o target/test-structure
+target/test-structure --nocapture
+
+running 2 tests
+test tests::extreme_outputs ... ok
+Direct enumeration of 3^15 networks confirms resolution at 4 labels
+test tests::all_ternary_networks ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+python3 -m solver.structure
+checked competing networks 5bea6a16c6b2cbfea9514846d95a2c22ff8118035f6cef2be57463ae93880df6
+rejected a question on which the networks agree
+time -f "%e seconds" python3 -B -m solver.structure_trials >target/full-structure.json
+0 repair 24 pending 32
+1 pending 32 pending 32
+2 pending 32 pending 32
+3 repair 19 pending 32
+4 repair 20 pending 32
+5 repair 26 pending 32
+6 pending 32 pending 32
+7 repair 17 repair 17
+8 repair 21 pending 32
+9 pending 32 pending 32
+10 pending 32 pending 32
+11 pending 32 pending 32
+12 repair 17 repair 17
+13 repair 17 repair 17
+14 repair 23 pending 32
+53.70 seconds

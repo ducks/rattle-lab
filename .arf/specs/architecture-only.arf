@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Ask if architecture alone can replace the target damage assumption."
+why = "A third fault fooled the two-edit guard. An arbitrary function can hide a discrepancy at any unobserved input."
+how = "Factor the two output contributions for each pair of first-layer nodes. Find a complete alternative matching observations or exhaust the bounded class."
+backup = "Record time limits as inconclusive. Full-grid fallback remains available."
+[context]
+scope = ["All 7^15 integer parameter assignments", "truthful labels", "keep or one-edit repair"]
+non_goals = ["Optimal queries", "Trained models", "Proof of the search implementation"]
+inputs = "Reference labels and a provisional repair on the 289-point grid"
+outputs = "A distinguishing input with a network witness or exhausted search"
+acceptance = ["Prove black-box obstruction and model decomposition", "Cross-check reduced enumerations", "Revisit three-fault witness", "Seed 418, first 15 planted single edits, start at 17 labels, compare adaptive and random through 32. Check the previous three-fault example separately."]
+tests = ["make solver-structure", "make solver-proof"]
+evidence = ["docs/structure.md", "solver/structure.json"]
+risks = ["Degenerate candidate families", "Enumeration time", "Incorrect filtering"]
+open_questions = []

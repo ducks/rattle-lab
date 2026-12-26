@@ -1,0 +1,10 @@
+-- Answers at (-8,5) and (-8,4) are -5 and -2.
+abbrev afterOne : List ℕ
+afterOne = sampleDeep ++ (0 ∷ 13 ∷ 38248 ∷ [])
+abbrev afterTwo : List ℕ
+afterTwo = afterOne ++ (0 ∷ 12 ∷ 38251 ∷ [])
+
+stillAmbiguous : consistentGrid originalDeep originalDeep afterOne 18 ≡ false
+stillAmbiguous = refl
+resolvedGrid : consistentGrid originalDeep originalDeep afterTwo 19 ≡ true
+resolvedGrid = refl

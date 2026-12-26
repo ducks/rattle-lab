@@ -104,7 +104,7 @@ fn distance(x: u32, y: u32) -> u32
 
 #[total]
 fn weighted(e: u32, d: u32, h: u32) -> u32
-    requires { e ≤ 924 }
+    requires { e ≤ 76506 }
     requires { d ≤ 6 }
     requires { h ≤ 51 }
     ensures { result ≡ specs.weighted e d h }
@@ -112,41 +112,65 @@ fn weighted(e: u32, d: u32, h: u32) -> u32
     sub(e + d*h, 3*h)
 }
 
-#[unconfined]
-fn drive(w: &[u32], i: usize, x: u32, y: u32) -> u32 {
-    assert!(i <= 8 && i + 2 < w.len() && x <= 16 && y <= 16);
+#[total]
+fn drive(w: &[u32], i: usize, x: u32, y: u32) -> u32
+    requires { specs.bounded w.now }
+    requires { i + 2 < length w.now }
+    requires { x ≤ 16 }
+    requires { y ≤ 16 }
+    ensures { result ≡ specs.drive w.now i x y }
+    ensures { result ≤ 371 }
+{
     let a = w[i];
     let b = w[i + 1];
     let c = w[i + 2];
-    assert!(a <= 6 && b <= 6 && c <= 6);
     preact(a, b, c, x, y)
 }
 
-// Return 462 + output, omitting the group containing free.
+#[unconfined]
+fn validate(w: &[u32])
+    ensures { specs.bounded w.now }
+{
+    let mut i: usize = 0;
+    while i < w.len() {
+        assert!(w[i] <= 6);
+        i = i + 1;
+    }
+}
+
+// Return 38253 + output, omitting the group containing free.
 // Passing w.len() includes every group for the final replay.
 #[unconfined]
-fn fixed(w: &[u32], free: usize, x: u32, y: u32) -> u32 {
-    assert!(w.len() > 0 && w.len() <= 13);
+fn fixed(w: &[u32], free: usize, x: u32, y: u32) -> u32
+    requires { specs.bounded w.now }
+    requires { x ≤ 16 }
+    requires { y ≤ 16 }
+    ensures { result ≡ specs.offset w.now free x y (length w.now / 4) }
+{
+    assert!(w.len() > 0 && w.len() <= 1001 && w.len()%4 == 1);
     let last = w.len() - 1;
     let bias = w[last];
     assert!(bias <= 6);
-    let mut out = if free == last { 459 } else { 459 + bias };
-    let mut i: usize = 0;
-    while i < last {
-        assert!(i <= 8 && i + 3 < w.len());
-        if i / 4 != free / 4 {
+    let mut out = if free == last { 38250 } else { 38250 + bias };
+    let mut n: usize = 0;
+    while n < w.len()/4 {
+        let i = 4*n;
+        assert!(i <= 996 && i + 3 < w.len());
+        if n != free / 4 {
             let h = sub(drive(w, i, x, y), 128);
             let d = w[i+3];
-            assert!(h <= 51 && d <= 6 && out <= 924 && out >= 3*h);
+            assert!(h <= 51 && d <= 6 && out <= 76506 && out >= 3*h);
             out = weighted(out, d, h);
         }
-        i = i + 4;
+        n = n + 1;
     }
     out
 }
 
 #[unconfined]
-fn record(buf: &mut Vec<u8>, a: u32, lo: u32, end: u32) {
+fn record(buf: &mut Vec<u8>, a: u32, lo: u32, end: u32)
+    ensures { buf.new ≡ specs.emit buf.old a lo end }
+{
     assert!(a <= 70 && lo <= 65535 && end <= 65535);
     buf.push(a as u8);
     buf.push((lo % 256) as u8);
@@ -159,7 +183,7 @@ fn record(buf: &mut Vec<u8>, a: u32, lo: u32, end: u32) {
 #[total]
 fn lower_band(up: bool, b: u32, c: u32, t: u32) -> u32
     requires { c ≤ 1024 }
-    requires { t ≤ 924 }
+    requires { t ≤ 76506 }
     ensures { result ≡ specs.lowerBand up b c t }
 {
     if up { if t == 0 { 0 } else { sub(t+c, b) } }
@@ -171,70 +195,132 @@ fn upper_band(up: bool, a: u32, b: u32, c: u32, t: u32) -> u32
     requires { a ≤ 51 }
     requires { b ≤ 1024 }
     requires { c ≤ 1024 }
-    requires { t ≤ 924 }
+    requires { t ≤ 76506 }
     ensures { result ≡ specs.upperBand up a b c t }
 {
     if up { sub(t+c+1, b) }
     else if t == 0 { 6*a+1 } else { sub(b+1, c+t) }
 }
 
-#[unconfined]
-fn band(buf: &mut Vec<u8>, up: bool, a: u32, b: u32, c: u32, t: u32) {
-    assert!(a <= 51 && b <= 1024 && c <= 1024 && t <= 924);
-    record(buf, a, lower_band(up, b, c, t), upper_band(up, a, b, c, t));
+#[total]
+fn threshold(value: u32) -> u32
+    ensures { result ≡ specs.threshold value }
+    ensures { result ≤ 65535 }
+{
+    if value <= 65535 { value } else { 65535 }
 }
 
 #[unconfined]
-fn normalize(buf: &mut Vec<u8>, w: &[u32], j: usize, x: u32, y: u32, z: u32) {
-    assert!(j < w.len() && w.len() <= 13 && z <= 924);
-    let e = fixed(w, j, x, y);
+fn band(buf: &mut Vec<u8>, up: bool, a: u32, b: u32, c: u32, t: u32)
+    ensures { buf.new ≡ specs.bandBytes buf.old up a b c t }
+{
+    assert!(a <= 51 && b <= 1024 && c <= 1024 && t <= 76506);
+    record(buf, a, threshold(lower_band(up, b, c, t)), threshold(upper_band(up, a, b, c, t)));
+}
+
+#[unconfined]
+fn straight(buf: &mut Vec<u8>, a: u32, base: u32, z: u32)
+    ensures { buf.new ≡ specs.straight buf.old a base z }
+{
+    if z < base { record(buf, a, 0, 0); }
+    else { band(buf, true, a, 0, 0, z-base); }
+}
+
+#[unconfined]
+fn signed_band(buf: &mut Vec<u8>, h: u32, old: u32, f: u32, d: u32, e: u32, z: u32)
+    ensures { buf.new ≡ specs.signedBand buf.old h old f d e z }
+{
+    let m = distance(d, 3);
+    let slope = distance(f, 8);
+    assert!(old <= 6 && h <= 179 && f <= 16 && slope <= 8 && m <= 3);
+    if (d >= 3 && z < e) || (d < 3 && z > e) {
+        record(buf, m*slope, 0, 0);
+        return;
+    }
+    assert!(h + 8*old >= f*old);
+    let origin = intercept(h, old, f);
+    band(buf, f >= 8, m*slope, m*origin, 128*m, distance(z, e));
+}
+
+// One shifted output per row for this exact prefix. The suffix loop
+// never changes w until it has found a replacement and is returning.
+#[unconfined]
+fn prepare(w: &[u32], rows: &[u32]) -> Vec<u32>
+    requires { specs.bounded w.now }
+    ensures { result ≡ specs.totals w.now rows.now (length rows.now / 3) }
+{
+    assert!(rows.len() <= 867 && rows.len()%3 == 0);
+    let mut cache = Vec::with_capacity(rows.len()/3);
+    let mut n: usize = 0;
+    while n < rows.len()/3 {
+        let r = 3*n;
+        let x = rows[r];
+        let y = rows[r+1];
+        assert!(x <= 16 && y <= 16);
+        cache.push(fixed(w, w.len(), x, y));
+        n = n + 1;
+    }
+    cache
+}
+
+#[unconfined]
+fn normalize(buf: &mut Vec<u8>, w: &[u32], j: usize, x: u32, y: u32, z: u32, total: u32)
+    requires { specs.bounded w.now }
+    requires { total ≡ specs.offset w.now (length w.now) x y (length w.now / 4) }
+    ensures { buf.new ≡ specs.writeRow buf.old w.now j x y z }
+{
+    assert!(x <= 16 && y <= 16 && z <= 76506 && total <= 76506);
+    assert!(j < w.len() && w.len() <= 1001 && w.len()%4 == 1);
     if j + 1 == w.len() {
-        if z < e { record(buf, 0, 0, 0); }
-        else { band(buf, true, 1, 0, 0, z-e); }
+        straight(buf, 1, sub(total, w[j]), z);
         return;
     }
     let i = 4*(j/4);
-    let h = drive(w, i, x, y);
-    if j % 4 == 3 {
-        let a = sub(h, 128);
-        assert!(a <= 51 && e >= 3*a);
-        let offset = e - 3*a;
-        if z < offset { record(buf, 0, 0, 0); }
-        else { band(buf, true, a, 0, 0, z-offset); }
-        return;
-    }
     assert!(i+3 < w.len());
+    let h = drive(w, i, x, y);
+    let a = sub(h, 128);
     let d = w[i+3];
-    if (d >= 3 && z < e) || (d < 3 && z > e) {
-        record(buf, 0, 0, 0);
+    assert!(a <= 51 && d <= 6);
+    // Remove the signed multiplier (d - 3) without unsigned underflow.
+    let e = sub(total + 3*a, d*a);
+    if j % 4 == 3 {
+        assert!(e >= 3*a);
+        straight(buf, a, e - 3*a, z);
         return;
     }
-    let t = distance(z, e);
-    let m = distance(d, 3);
     let f = if j%4 == 0 { x } else if j%4 == 1 { y } else { 9 };
-    let slope = distance(f, 8);
-    let old = w[j];
-    assert!(old <= 6 && h <= 179 && f <= 16 && slope <= 8 && m <= 3);
-    assert!(h + 8*old >= f*old);
-    let origin = intercept(h, old, f);
-    band(buf, f >= 8, m*slope, m*origin, 128*m, t);
+    signed_band(buf, h, w[j], f, d, e, z);
 }
 
 #[unconfined]
-fn attempt(w: &[u32], rows: &[u32], j: usize) -> u32 {
+fn branch(w: &[u32], rows: &[u32], cache: &[u32], j: usize) -> usize
+    requires { specs.bounded w.now }
+    requires { cache.now ≡ specs.totals w.now rows.now (length rows.now / 3) }
+    ensures { result ≡ specs.run (specs.stream w.now rows.now j) }
+{
+    assert!(rows.len() <= 867 && rows.len()%3 == 0);
     let mut buf = Vec::with_capacity(1450);
-    let mut r: usize = 0;
-    while r < rows.len() {
-        assert!(r <= 864 && r+2 < rows.len());
-        normalize(&mut buf, w, j, rows[r], rows[r+1], rows[r+2]);
-        r = r + 3;
+    let mut n: usize = 0;
+    while n < rows.len()/3 {
+        let r = 3*n;
+        normalize(&mut buf, w, j, rows[r], rows[r+1], rows[r+2], cache[n]);
+        n = n + 1;
     }
     assert!(j < w.len());
-    let old = w[j];
-    assert!(old <= 6);
-    record(&mut buf, 64 + old, 0, 0);
+    record(&mut buf, 64 + w[j], 0, 0);
     assert!(buf.len() <= 1450);
-    let code = run(&buf);
+    run(&buf)
+}
+
+#[unconfined]
+fn attempt(w: &[u32], rows: &[u32], cache: &[u32], j: usize) -> u32
+    requires { specs.bounded w.now }
+    requires { cache.now ≡ specs.totals w.now rows.now (length rows.now / 3) }
+    ensures { result ≡ specs.unpackCode (specs.run (specs.stream w.now rows.now j)) }
+{
+    let code = branch(w, rows, cache, j);
+    assert!(j < w.len());
+    let old = w[j];
     if code == 0 { return 7; }
     let k = ((code - 1) % 8) as u32;
     assert!(k <= 6 && k != old);
@@ -242,10 +328,16 @@ fn attempt(w: &[u32], rows: &[u32], j: usize) -> u32 {
 }
 
 #[unconfined]
-fn suffix(w: &mut [u32], rows: &[u32], start: usize) -> bool {
+fn suffix(w: &mut [u32], rows: &[u32], start: usize) -> bool
+    ensures { result ≡ specs.hasSuffix w.old rows.now start }
+    ensures { w.new ≡ specs.edited w.old rows.now start }
+{
+    assert!(start <= w.len());
+    validate(w);
+    let cache = prepare(w, rows);
     let mut j = start;
     while j < w.len() {
-        let k = attempt(w, rows, j);
+        let k = attempt(w, rows, &cache, j);
         if k < 7 {
             w[j] = k;
             return true;
@@ -256,31 +348,50 @@ fn suffix(w: &mut [u32], rows: &[u32], start: usize) -> bool {
 }
 
 #[unconfined]
-fn search(w: &mut [u32], rows: &[u32], two: bool) -> bool {
-    if suffix(w, rows, 0) { return true; }
-    if !two { return false; }
-    let mut i: usize = 0;
-    while i < w.len() {
-        let old = w[i];
-        let mut v = 0u32;
-        while v <= 6 {
-            if v != old {
-                assert!(i < w.len());
-                w[i] = v;
-                if suffix(w, rows, i+1) { return true; }
-            }
-            v = v + 1;
-        }
-        assert!(i < w.len());
-        w[i] = old;
-        i = i + 1;
+fn trial(w: &mut [u32], rows: &[u32], q: usize) -> bool
+    ensures { result ≡ specs.pairOK w.old rows.now q }
+    ensures { w.new ≡ specs.pairAt w.old rows.now q }
+{
+    let i = q / 7;
+    let v = (q % 7) as u32;
+    assert!(i < w.len());
+    let old = w[i];
+    if v == old { return false; }
+    w[i] = v;
+    if suffix(w, rows, i+1) { return true; }
+    assert!(i < w.len());
+    w[i] = old;
+    false
+}
+
+#[unconfined]
+fn pairs(w: &mut [u32], rows: &[u32]) -> bool
+    ensures { result ≡ specs.hasPair w.old rows.now }
+    ensures { w.new ≡ specs.pairPatch w.old rows.now }
+{
+    assert!(w.len() >= 1 && w.len() <= 1001);
+    let limit = 7*(w.len()-1);
+    let mut q: usize = 0;
+    while q < limit {
+        if trial(w, rows, q) { return true; }
+        q = q + 1;
     }
     false
 }
 
 #[unconfined]
+fn search(w: &mut [u32], rows: &[u32], two: bool) -> bool
+    ensures { result ≡ specs.searchOK w.old rows.now two }
+    ensures { w.new ≡ specs.repaired w.old rows.now two }
+{
+    if suffix(w, rows, 0) { return true; }
+    if !two { return false; }
+    pairs(w, rows)
+}
+
+#[unconfined]
 fn answer(w: &[u32], rows: &[u32], two: bool) {
-    let mut patch = Vec::with_capacity(13);
+    let mut patch = Vec::with_capacity(1001);
     let mut i: usize = 0;
     while i < w.len() {
         patch.push(w[i]);
@@ -293,6 +404,8 @@ fn answer(w: &[u32], rows: &[u32], two: bool) {
     let mut r: usize = 0;
     while r < rows.len() {
         assert!(r <= 864 && r+2 < rows.len());
+        validate(&patch);
+        assert!(rows[r] <= 16 && rows[r+1] <= 16);
         assert!(fixed(&patch, patch.len(), rows[r], rows[r+1]) == rows[r+2]);
         r = r + 3;
     }
@@ -343,7 +456,7 @@ fn expect(s: &[u8], i: &mut usize, word: &[u8]) {
 // Map [-limit,limit] to naturals before doing network arithmetic.
 #[unconfined]
 fn number(s: &[u8], i: &mut usize, limit: u32) -> u32 {
-    assert!(limit <= 462);
+    assert!(limit <= 38253);
     let neg = peek(s, i) == 45;
     if neg { assert!(*i < s.len()); *i = *i + 1; }
     assert!(*i < s.len());
@@ -353,7 +466,7 @@ fn number(s: &[u8], i: &mut usize, limit: u32) -> u32 {
         let c = s[*i];
         if c < 48 || c > 57 { break; }
         assert!(*i == start || n != 0);
-        assert!(n <= 462);
+        assert!(n <= 38253);
         n = n * 10 + (c as u32 - 48);
         *i = *i + 1;
     }
@@ -362,9 +475,85 @@ fn number(s: &[u8], i: &mut usize, limit: u32) -> u32 {
 }
 
 #[unconfined]
-fn repair(s: &[u8]) {
+fn deep_answer(w: &mut [u32], rows: &[u32]) {
+    let mut j: usize = 0;
+    while j < 15 {
+        assert!(j < w.len());
+        let old = w[j];
+        let mut candidate = 0u32;
+        while candidate <= 6 {
+            if candidate != old {
+                assert!(j < w.len());
+                w[j] = candidate;
+                validate(w);
+                assert!(w.len() == 15);
+                if deep_fits(w, rows) {
+                    println!("{{\"index\":{},\"shifted\":{}}}", j, candidate);
+                    return;
+                }
+            }
+            candidate = candidate + 1;
+        }
+        assert!(j < w.len());
+        w[j] = old;
+        j = j + 1;
+    }
+    println!("null");
+}
+
+#[unconfined]
+fn deep_fits(w: &[u32], rows: &[u32]) -> bool
+    requires { specs.bounded w.now }
+    requires { length w.now ≡ 15 }
+    ensures { result ≡ specs.fitsDeep w.now rows.now (length rows.now / 3) }
+{
+    let mut n: usize = 0;
+    let mut ok = true;
+    while n < rows.len()/3 {
+        assert!(n < 289);
+        let r = 3*n;
+        assert!(rows[r] <= 16 && rows[r+1] <= 16);
+        let found = deep(w, rows[r], rows[r+1]) + 36396;
+        ok = ok && found == rows[r+2];
+        n = n + 1;
+    }
+    ok
+}
+
+#[total]
+fn dense(w: &[u32], i: usize, a: u32, b: u32, shift: u32) -> u32
+    requires { specs.bounded w.now }
+    requires { i + 2 < length w.now }
+    requires { a ≤ 4096 }
+    requires { b ≤ 4096 }
+    requires { shift ≤ 1857 }
+    ensures { result ≡ specs.dense w.now i a b shift }
+    ensures { result ≤ shift + 6 * a + 6 * b + 6 }
+    ensures { result ≤ 65535 }
+{
+    sub(shift + w[i]*a + w[i+1]*b + w[i+2], 3*a + 3*b + 3)
+}
+
+#[total]
+fn deep(w: &[u32], x: u32, y: u32) -> u32
+    requires { specs.bounded w.now }
+    requires { length w.now ≡ 15 }
+    requires { x ≤ 16 }
+    requires { y ≤ 16 }
+    ensures { result ≡ specs.deep w.now x y }
+    ensures { result ≤ 65535 }
+{
+    let h = sub(drive(w, 0, x, y), 128);
+    let g = sub(drive(w, 3, x, y), 128);
+    let a = dense(w, 6, h, g, 0);
+    let b = dense(w, 9, h, g, 0);
+    dense(w, 12, a, b, 1857)
+}
+
+#[unconfined]
+fn repair(s: &[u8], layered: bool) {
     let mut i = 0;
-    let mut w = Vec::with_capacity(13);
+    let mut w = Vec::with_capacity(1001);
     let mut rows = Vec::with_capacity(867);
     let mut budget = 0;
     expect(s, &mut i, b"{");
@@ -378,7 +567,7 @@ fn repair(s: &[u8]) {
             expect(s, &mut i, b":");
             expect(s, &mut i, b"[");
             loop {
-                assert!(w.len() < 13);
+                assert!(w.len() < 1001);
                 w.push(number(s, &mut i, 3));
                 if peek(s, &mut i) != 44 { break; }
                 expect(s, &mut i, b",");
@@ -402,7 +591,7 @@ fn repair(s: &[u8]) {
                 expect(s, &mut i, b",");
                 rows.push(number(s, &mut i, 8));
                 expect(s, &mut i, b",");
-                rows.push(number(s, &mut i, 462));
+                rows.push(number(s, &mut i, 38253));
                 expect(s, &mut i, b"]");
                 if peek(s, &mut i) != 44 { break; }
                 expect(s, &mut i, b",");
@@ -415,20 +604,31 @@ fn repair(s: &[u8]) {
     expect(s, &mut i, b"}");
     let _ = peek(s, &mut i);
     assert!(i == s.len() && rows.len() > 0 && budget >= 3);
-    assert!(w.len() == 5 || w.len() == 9 || w.len() == 13);
-    answer(&w, &rows, budget == 4);
+    if !layered { assert!(w.len() >= 5 && w.len() <= 1001 && w.len()%4 == 1); }
+    // Retain the original three-unit label envelope for small requests.
+    let units = w.len()/4;
+    if layered { assert!(w.len() == 15 && budget == 3); }
+    let cap = if layered { 1857 } else if units <= 3 { 462 } else { 153*(units as u32) + 3 };
+    let mut r: usize = 2;
+    while r < rows.len() {
+        assert!(distance(rows[r], 38253) <= cap);
+        r = r + 3;
+    }
+    if layered { deep_answer(&mut w, &rows); }
+    else { answer(&w, &rows, budget == 4); }
 }
 
 #[unconfined]
 fn main() {
     let arg = std::env::args().nth(1).unwrap();
     let direct = std::env::args().nth(2).is_some();
-    assert!(!direct || arg.as_bytes() == b"repair");
+    let layered = direct && arg.as_bytes() == b"deep";
+    assert!(!direct || layered || arg.as_bytes() == b"repair");
     assert!(std::env::args().nth(3).is_none());
     let path = if direct { std::env::args().nth(2).unwrap() } else { arg };
     let mut input = Vec::with_capacity(1024);
     File::open(&path).unwrap().read_to_end(&mut input).unwrap();
-    if direct { repair(&input); }
+    if direct { repair(&input, layered); }
     else {
         assert!(input.len() % 5 == 0 && input.len() <= 5000000);
         println!("{}", run(&input));

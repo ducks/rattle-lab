@@ -1,0 +1,48 @@
+-- Both inputs to a dense node are nonnegative. Bound signed contributions
+-- before natural subtraction so the linear output cannot clip.
+denseRange : (w : List ℕ) (i a b s : ℕ) → bounded w → i + 2 < length w →
+  (dense w i a b s ≤ s + 3 * a + 3 * b + 3) ×
+  (s ≤ 3 * a + 3 * b + 3 + dense w i a b s)
+denseRange w i a b s hw hi = grind (hw (i + 2) hi,
+  mul-le-mul_right a (hw i omega), mul-le-mul_right b (hw (i + 1) omega))
+
+deepRange : (w : List ℕ) (x y : ℕ) → bounded w → length w ≡ 15 → x ≤ 16 → y ≤ 16 →
+  let h = drive w 0 x y - 128 in
+  let g = drive w 3 x y - 128 in
+  let a = dense w 6 h g 0 in
+  let b = dense w 9 h g 0 in
+  (a ≤ 309) × (b ≤ 309) × (3 * a + 3 * b + 3 ≤ 1857) × (deep w x y ≤ 3714)
+deepRange w x y hw len hx hy =
+  let h = drive w 0 x y - 128 in
+  let g = drive w 3 x y - 128 in
+  grind (driveBounds (get_or w 0 0) (get_or w 1 0) (get_or w 2 0) x y (hw 0 omega) (hw 1 omega) (hw 2 omega) hx hy,
+    driveBounds (get_or w 3 0) (get_or w 4 0) (get_or w 5 0) x y (hw 3 omega) (hw 4 omega) (hw 5 omega) hx hy,
+    denseRange w 6 h g 0 hw omega, denseRange w 9 h g 0 hw omega,
+    denseRange w 12 (dense w 6 h g 0) (dense w 9 h g 0) 1857 hw omega)
+
+-- At (1,0), two shifted replacements fit 1 while their midpoint fails.
+abbrev valley : ℕ → List ℕ
+valley k = k ∷ 3 ∷ 5 ∷ 3 ∷ 3 ∷ 3 ∷ 4 ∷ 3 ∷ 1 ∷ 2 ∷ 3 ∷ 5 ∷ 4 ∷ 4 ∷ 3 ∷ []
+
+valleyLeft : deep (valley 2) 9 8 ≡ 1858
+valleyLeft = refl
+valleyGap : deep (valley 3) 9 8 ≡ 1857
+valleyGap = refl
+valleyRight : deep (valley 4) 9 8 ≡ 1858
+valleyRight = refl
+
+abbrev deepLabel : List ℕ → List ℕ → ℕ → Type 0
+deepLabel w rows i = deep w (get_or rows (3 * i) 0) (get_or rows (3 * i + 1) 0) + 36396 ≡
+  get_or rows (3 * i + 2) 0
+
+deepSound : (w rows : List ℕ) (n i : ℕ) → fitsDeep w rows n ≡ true → i < n → deepLabel w rows i
+deepSound w rows zero i ok lt = grind
+deepSound w rows (suc n) i ok lt =
+  let prev : i < n → deepLabel w rows i = λ prior. deepSound w rows n i (grind (fitsStep w rows n)) prior in
+  grind (prev, fitsStep w rows n)
+
+deepComplete : (w rows : List ℕ) (n : ℕ) → ((i : ℕ) → i < n → deepLabel w rows i) →
+  fitsDeep w rows n ≡ true
+deepComplete w rows zero all = refl
+deepComplete w rows (suc n) all = grind (deepComplete w rows n (λ i lt. all i omega),
+  all n omega, fitsStep w rows n)

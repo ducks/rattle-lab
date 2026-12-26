@@ -98,3 +98,135 @@ order = 16
 spec = "normalization"
 summary = "Relate shifted parameter substitution to interval membership."
 depends_on = ["standalone"]
+
+[[steps]]
+order = 17
+spec = "encoder"
+summary = "Connect actual parameter reads and serialized constraints to the per-coordinate theorems."
+depends_on = ["normalization"]
+
+[[steps]]
+order = 18
+spec = "outer-search"
+summary = "Check ordered search and patch application, then measure bounded scaling."
+depends_on = ["encoder"]
+
+[[steps]]
+order = 19
+spec = "wide-search"
+summary = "Extend the proof to 25 hidden units, validate 41 then 101 weights, and measure full misses."
+depends_on = ["outer-search"]
+
+[[steps]]
+order = 20
+spec = "cached-offsets"
+summary = "Reuse one full evaluation per observation and prefix. Prove identical offsets and benchmark against 86c726b."
+depends_on = ["wide-search"]
+
+[[steps]]
+order = 21
+spec = "thousand"
+summary = "Scale cached search to 250 hidden units and verify threshold encoding at 1,001 weights."
+depends_on = ["cached-offsets"]
+
+[[steps]]
+order = 22
+spec = "two-hidden"
+summary = "Test disconnected repair sets and check a two-hidden-layer evaluator."
+depends_on = ["thousand"]
+
+[[steps]]
+order = 23
+spec = "adaptive-deep"
+summary = "Resolve one-edit ambiguity by requesting distinguishing labels before committing."
+depends_on = ["two-hidden"]
+
+[[steps]]
+order = 24
+spec = "repair-refusal"
+summary = "Measure false decisions outside the repair class and challenge them with two-edit alternatives."
+depends_on = ["adaptive-deep"]
+
+[[steps]]
+order = 25
+spec = "architecture-only"
+summary = "Search for disagreement anywhere in the architecture without an edit bound on the target."
+depends_on = ["repair-refusal"]
+
+[[steps]]
+order = 26
+spec = "architecture-exhaustion"
+summary = "Independently check architecture exhaustion with source-verified Rust."
+depends_on = ["architecture-only"]
+
+[[steps]]
+order = 27
+spec = "question-budget"
+summary = "Compare the minimum teaching set over the full grid with an online repair from zero labels."
+depends_on = ["architecture-exhaustion"]
+
+[[steps]]
+order = 28
+spec = "question-pilot"
+summary = "Evaluate the frozen question planner and two baselines on ten new paired cases."
+depends_on = ["question-budget"]
+
+[[steps]]
+order = 29
+spec = "hybrid"
+summary = "Bound speculative planning and compare confirmation strategies on 100 fresh networks."
+depends_on = ["question-pilot"]
+
+[[steps]]
+order = 30
+spec = "deletion"
+summary = "Measure the incremental benefit of exact cover after reverse deletion."
+depends_on = ["hybrid"]
+
+[[steps]]
+order = 31
+spec = "spikes"
+summary = "Exhibit single-input rivals for the constant targets that hit the query cap."
+depends_on = ["hybrid"]
+
+[[steps]]
+order = 32
+spec = "difficulty"
+summary = "Forecast question-cap risk before asking the reference and check the limits of prediction."
+depends_on = ["deletion", "spikes"]
+
+[[steps]]
+order = 33
+spec = "mandatory"
+summary = "Classify unavoidable inputs for nonconstant targets and test what the damaged copy implies."
+depends_on = ["difficulty", "spikes"]
+
+[[steps]]
+order = 34
+spec = "threshold"
+summary = "Reproduce Zamaraeva's Example 5 on teaching sets independently."
+depends_on = ["mandatory"]
+
+[[steps]]
+order = 35
+spec = "grid-comparison"
+summary = "Compare the same binary targets against two half-planes and bounded ReLU rivals."
+depends_on = ["threshold", "mandatory"]
+
+[[steps]]
+order = 36
+spec = "saturation"
+summary = "Test minimum query growth under fixed weights and expanding domains."
+depends_on = ["grid-comparison"]
+
+[[steps]]
+order = 37
+spec = "plateau"
+summary = "Forecast finite-horizon stabilization from nearby rivals before full search."
+depends_on = ["saturation"]
+
+[[steps]]
+order = 38
+spec = "interval"
+summary = "Check the interval argument and separate suite reuse from minimum-count stability."
+depends_on = ["plateau"]

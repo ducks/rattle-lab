@@ -1,0 +1,166 @@
+from native.List use length-set
+
+abbrev legalInputs : List ℕ → Type 0
+legalInputs rows = (i : ℕ) → i < length rows / 3 →
+  (get_or rows (3 * i) 0 ≤ 16) × (get_or rows (3 * i + 1) 0 ≤ 16)
+
+abbrev feasible : List ℕ → List ℕ → ℕ → ℕ → Bool
+feasible w rows j k = good (length rows / 3) (observations w rows j) (get_or w j 0) k
+
+replacementLaw : (w rows : List ℕ) (j : ℕ) → legalBase w → legalInputs rows → j < length w →
+  (replacementAt w rows j < 7 → feasible w rows j (replacementAt w rows j) ≡ true) ×
+  ((k : ℕ) → feasible w rows j k ≡ true → replacementAt w rows j < 7)
+replacementLaw w rows j hw hr hj =
+  let n = length rows / 3 in
+  let rs = observations w rows j in
+  let old = get_or w j 0 in
+  let bridge = branchLaw w rows j hw.0 hw.1 hw.2 hj hr in
+  (λ h. grind (bridge, hasReplacement n rs old), λ k ok.
+    grind (bridge, decodedBranch n rs old, branchComplete n rs old k ok))
+
+suffixSound : (w rows : List ℕ) (start : ℕ) → legalBase w → legalInputs rows →
+  hasSuffix w rows start ≡ true →
+  let j = nextIndex w rows start in
+  let k = replacementAt w rows j in
+  (start ≤ j) × (j < length w) × (feasible w rows j k ≡ true) ×
+  (edited w rows start ≡ set w j k)
+suffixSound w rows start hw hr succeeded =
+  let j = nextIndex w rows start in
+  let hj : j < length w = grind in
+  grind (firstTrue (length w) (eligible w rows start) hj, (replacementLaw w rows j hw hr hj).0)
+
+suffixCovers : (w rows : List ℕ) (start j k : ℕ) → legalBase w → legalInputs rows →
+  start ≤ j → j < length w → feasible w rows j k ≡ true →
+  (hasSuffix w rows start ≡ true) × (nextIndex w rows start ≤ j)
+suffixCovers w rows start j k hw hr a b ok =
+  grind ((replacementLaw w rows j hw hr b).1 k ok, firstBefore (length w) (eligible w rows start) j b)
+
+prefixLegal : (w : List ℕ) (q : ℕ) → legalBase w → legalBase (prefixed w q)
+prefixLegal w q hw =
+  let same = length-set w (q / 7) (q % 7) in
+  (λ i hi. grind (same, hw.0 i (omega (same)), elements), omega (same, hw.1), omega (same, hw.2))
+
+pairCovers : (w rows : List ℕ) (i v j k : ℕ) → legalBase w → legalInputs rows →
+  i < j → j < length w → v < 7 → eqb (get_or w i 0) v ≡ false →
+  feasible (set w i v) rows j k ≡ true →
+  (searchOK w rows true ≡ true) × (firstPair w rows ≤ 7 * i + v)
+pairCovers w rows i v j k hw hr order bound hv diff ok =
+  let q = 7 * i + v in
+  let size = length-set w i v in
+  let same : prefixed w q ≡ set w i v = grind in
+  let hit = suffixCovers (prefixed w q) rows (i + 1) j k (prefixLegal w q hw)
+    hr omega (grind (same, size)) (grind (same)) in
+  grind (hit, firstBefore (limitPairs w) (pairOK w rows) q omega)
+
+singleCovers : (w rows : List ℕ) (two : Bool) (j k : ℕ) → legalBase w → legalInputs rows →
+  j < length w → feasible w rows j k ≡ true → searchOK w rows two ≡ true
+singleCovers w rows two j k hw hr bound ok = grind (suffixCovers w rows 0 j k hw hr omega bound ok)
+
+unchanged : (w rows : List ℕ) (two : Bool) → searchOK w rows two ≡ false →
+  repaired w rows two ≡ w
+unchanged w rows two miss = grind
+
+singleWrite : (w rows : List ℕ) (two : Bool) → legalBase w → legalInputs rows →
+  hasSuffix w rows 0 ≡ true →
+  let j = nextIndex w rows 0 in
+  let k = replacementAt w rows j in
+  (j < length w) × (feasible w rows j k ≡ true) × (repaired w rows two ≡ set w j k)
+singleWrite w rows two hw hr ok = grind (suffixSound w rows 0 hw hr ok)
+
+pairWrite : (w rows : List ℕ) (two : Bool) → legalBase w → legalInputs rows →
+  hasSuffix w rows 0 ≡ false → searchOK w rows two ≡ true →
+  let q = firstPair w rows in
+  let prefix = prefixed w q in
+  let j = nextIndex prefix rows (q / 7 + 1) in
+  let k = replacementAt prefix rows j in
+  (two ≡ true) × (q / 7 < j) × (j < length w) × (q % 7 < 7) ×
+  (eqb (get_or w (q / 7) 0) (q % 7) ≡ false) ×
+  (feasible prefix rows j k ≡ true) × (repaired w rows two ≡ set prefix j k)
+pairWrite w rows two hw hr miss ok =
+  let q = firstPair w rows in
+  let p = prefixed w q in
+  let selectedPair = firstTrue (limitPairs w) (pairOK w rows) grind in
+  let chosen = suffixSound p rows (q / 7 + 1) (prefixLegal w q hw) hr (grind (selectedPair)) in
+  grind (selectedPair, chosen, length-set w (q / 7) (q % 7))
+
+-- A legal later weight matches direct substitution on each supplied row.
+matchesRows : (w rows : List ℕ) (j k : ℕ) → legalBase w → legalInputs rows →
+  j < length w → feasible w rows j k ≡ true →
+  (i : ℕ) → i < length rows / 3 →
+  eqb (substituted w j (get_or rows (3 * i) 0) (get_or rows (3 * i + 1) 0) k)
+    (get_or rows (3 * i + 2) 0) ≡ true
+matchesRows w rows j k hw hr hj ok i hi =
+  let row = of_all_below (length rows / 3) (λ t. hit (observations w rows j t) k) grind i hi in
+  grind (row, selectedHit w j _ _ (get_or rows (3 * i + 2) 0) k hw.0
+    (hr i hi).0 (hr i hi).1 hw.1 hw.2 hj grind)
+
+writtenOutput : (w : List ℕ) (j x y k : ℕ) → legalBase w → j < length w →
+  x ≤ 16 → y ≤ 16 → k ≤ 6 →
+  full (set w j k) x y (length (set w j k) / 4) ≡ substituted w j x y k
+writtenOutput w j x y k hw hj hx hy hk =
+  let size = length-set w j k in
+  let n = length w / 4 in
+  let b = balance w j x y k n hw hj hx hy hk (omega (hw.1)) in
+  grind (b, size, hw.1, elements)
+
+abbrev reproduced : List ℕ → List ℕ → Type 0
+reproduced patch rows = (i : ℕ) → i < length rows / 3 →
+  eqb (full patch (get_or rows (3 * i) 0) (get_or rows (3 * i + 1) 0) (length patch / 4))
+    (get_or rows (3 * i + 2) 0) ≡ true
+
+writtenFits : (w rows : List ℕ) (j k : ℕ) → legalBase w → legalInputs rows →
+  j < length w → feasible w rows j k ≡ true → reproduced (set w j k) rows
+writtenFits w rows j k hw hr hj ok i hi =
+  grind (matchesRows w rows j k hw hr hj ok i hi,
+    writtenOutput w j _ _ k hw hj (hr i hi).0 (hr i hi).1 grind)
+
+searchFits : (w rows : List ℕ) (two : Bool) → legalBase w → legalInputs rows →
+  searchOK w rows two ≡ true → reproduced (repaired w rows two) rows
+searchFits w rows two hw hr ok =
+  let one : hasSuffix w rows 0 ≡ true → reproduced (repaired w rows two) rows =
+    λ hit1. let s = singleWrite w rows two hw hr hit1 in
+      let j = nextIndex w rows 0 in
+      λ i hi. grind (s, writtenFits w rows j (replacementAt w rows j) hw hr s.0 s.1 i hi) in
+  let both : hasSuffix w rows 0 ≡ false → reproduced (repaired w rows two) rows =
+    λ miss. let s = pairWrite w rows two hw hr miss ok in
+      let q = firstPair w rows in
+      let p = prefixed w q in
+      let j = nextIndex p rows (q / 7 + 1) in
+      λ i hi. grind (s, writtenFits p rows j (replacementAt p rows j)
+        (prefixLegal w q hw) hr (omega (length-set w (q / 7) (q % 7), s.2)) s.5 i hi) in
+  λ i hi. grind (one, both)
+
+-- Each processed unit contributes at most 153 in either direction.
+-- The lower bound (credit) also reserves the skipped unit's share.
+ceiling : (w : List ℕ) (j x y n : ℕ) → legalBase w → x ≤ 16 → y ≤ 16 →
+  4 * n < length w → offset w j x y n ≤ 38256 + 153 * n
+ceiling w j x y zero hw hx hy hn =
+  grind (offsetStart w j x y, hw.0 (length w - 1) omega)
+ceiling w j x y (suc n) hw hx hy hn =
+  grind (ceiling w j x y n hw hx hy omega, offsetStep w j x y n,
+    contributionBounds (offset w j x y n) (gain w n) (activation w n x y)
+      (hw.0 (4 * n + 3) omega) (unitBound w n x y hw omega hx hy))
+
+prefixRange : (w : List ℕ) (j x y n : ℕ) → legalBase w → x ≤ 16 → y ≤ 16 →
+  4 * n < length w →
+  (offset w j x y n ≤ 76506) × (n < length w / 4 → 153 ≤ offset w j x y n)
+prefixRange w j x y n hw hx hy hn = grind (hw.2, ceiling w j x y n hw hx hy hn,
+  credit w j x y n hw.0 hx hy hn)
+
+-- The arithmetic can exceed u16. Only the serialized thresholds are capped.
+wordsFit : (up : Bool) (a b c t : ℕ) → a ≤ 51 → b ≤ 1024 → c ≤ 1024 → t ≤ 76506 →
+  (lowerBand up b c t ≤ 77530) × (upperBand up a b c t ≤ 77531) ×
+  (threshold (lowerBand up b c t) ≤ 65535) × (threshold (upperBand up a b c t) ≤ 65535)
+wordsFit up a b c t ha hb hc ht = grind
+
+scaledIntercept : (m h old f : ℕ) → m ≤ 3 → h ≤ 179 → old ≤ 6 →
+  m * intercept h old f ≤ 1024
+scaledIntercept m h old f hm hh ho =
+  let upper : intercept h old f ≤ 227 = grind in
+  omega (mul-le-mul hm upper)
+
+-- Both endpoints of the full signed range are reachable.
+extremeHigh : weighted 76353 6 51 ≡ 76506
+extremeHigh = refl
+extremeLow : weighted 153 0 51 ≡ 0
+extremeLow = refl

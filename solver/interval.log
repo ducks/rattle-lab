@@ -1,0 +1,19 @@
+sha256sum -c solver/plateau-frozen.sha256
+docs/plateau-protocol.md: OK
+solver/plateau_predict.py: OK
+solver/plateau-forecast.json: OK
+sha256sum -c solver/plateau-second.sha256
+docs/plateau-followup.md: OK
+solver/plateau_filter.py: OK
+sha256sum -c solver/plateau-stress.sha256
+docs/plateau-stress.md: OK
+solver/plateau_stress.py: OK
+python3 -m solver.interval
+AnTT and core passed d99aa0bed40948b7215d5e47187b38c8f02f9b0f41d9f3a46bb01789f02e5568
+Rejected forces f g a k s → floorCost TypeMismatch: expected type `a x ≡ true`, but this has type `b x ≡ true` (in `result0`)
+Rejected floorCost f g a a k → TypeMismatch: expected type `a (t i) ≡ true`, but this has type `b (t i) ≡ true` (in `result0`)
+fresh {"upper=False lower=False stable=False": 5, "upper=True lower=False stable=False": 7, "upper=True lower=True stable=True": 12}
+stress {"upper=False lower=False stable=False": 12, "upper=False lower=False stable=True": 1, "upper=True lower=False stable=False": 3, "upper=True lower=False stable=True": 1, "upper=True lower=True stable=True": 7}
+Interval records matched
+AnTT and core checked 18 whole-square pairs 3e72d9ed6448eb894a9bfcf4bc4ecc65dceeb3ad314554e7a9061425798dfbfd
+Rejected agreement at the disputed point

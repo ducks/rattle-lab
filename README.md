@@ -145,17 +145,152 @@ additional Ollo comparisons.
 
 ## Rattle repair executable
 
-The standalone Rattle solver accepts damaged weights and labeled rows,
-searches one- and two-weight repairs and checks each returned patch against
-the observations. Both the direct JSON and raw constraint interfaces matched
-344 Python proposals over 240 Ollo networks. AnTT relates each free coordinate
-to interval membership. Rattle checks the scalar arithmetic, endpoints
-and search. Array traversal, record assembly and branch generation have
-differential tests. See docs/solver.md for the proof boundary.
+The standalone Rattle solver accepts 1 to 250 units (5 to 1,001 weights).
+It searches one- and two-weight repairs and checks each returned patch
+against the observations. Both the direct JSON and raw constraint interfaces matched
+344 Python proposals over 240 Ollo networks. Rattle checks the in-memory
+search and patch writes on return. AnTT proves that a successful patch
+matches every supplied label and that a miss leaves the base unchanged.
+The JSON interface has differential tests. See docs/solver.md for the
+proof boundary and paired benchmarks. In the earlier 101-weight, 289-row full
+two-edit miss, caching reduced median time from 1.124 s to 0.250 s on
+the test host. Run make solver-scale for the 30 full misses or supply
+BASELINE with the path to the old binary to include paired hit tests.
 
 Run make solver-proof in the default Nix shell. With BOOTSTRAPPED_ROOT
 configured, run make solver-compare, then try the binary without Python.
 
 ```sh
 target/solver-build/bazel-bin/solver/solver repair solver/example.json
+target/solver-build/bazel-bin/solver/solver repair solver/wide.json
 ```
+
+The 101-weight demo uses 17 observations. Its two edits at indices 17 and
+95 reduced mismatches on the full 289-point grid from 236 to zero. The
+extra grid checks are experimental evidence for this fixture.
+
+Run make solver-thousand to reproduce the 1,001-weight experiment.
+On one synthetic network, 17 supplied labels led to recovery of both
+damaged weights. Independent replay found 177 errors before repair and
+zero afterward on the other 272 inputs. The proof covers supplied rows.
+See docs/solver.md for the full-search costs and the 16-bit overflow control.
+
+### Two hidden layers
+
+Run make solver-deep for an independent 15-weight, one-edit experiment.
+AnTT checks why the shallow interval search fails on this shape. Rattle
+checks the evaluator and candidate test. The outer search matched the
+signed oracle on 900 trials across 300 synthetic networks. With 17 labels
+it recovered grid behavior in 220 of 235 visible faults, but forcing an
+edit also broke 9 of 65 already equivalent networks. See docs/deep.md
+for the checked counterexample, protocol and paired policy comparison.
+
+### Adaptive verification
+
+With up to one edit, ask for a distinguishing label until all remaining
+networks agree on the grid. At five labels, adaptive queries resolved
+891 of 900 fresh synthetic cases compared with 628 for random queries.
+Unresolved cases abstain. See [the experiment](docs/adaptive.md) for
+assumptions and the optional AnTT check of an individual decision.
+
+```sh
+python3 -m solver.adaptive --check solver/adaptive-example.json
+```
+
+### When no legal repair exists
+
+The [refusal experiment](docs/refusal.md) challenges a one-edit decision
+with two-edit alternatives. On 230 synthetic targets outside the repair
+budget, the original policy made 87 wrong recommendations. The challenge
+policy detected all 230, and AnTT checked each refusal. A three-edit
+counterexample shows why the assumed fault bound matters. Use --guard
+grid for complete coverage of the bounded input domain.
+
+```sh
+python3 -m solver.adaptive --guard two --check solver/refusal-example.json
+```
+
+### Unknown number of damaged weights
+
+The [architecture guard](docs/structure.md) allows every weight in the
+reference to differ while keeping a one-edit repair budget. In a paired
+15-case pilot, planner questions resolved nine cases within 32 labels.
+Random sampling resolved three. AnTT checks individual disagreement
+witnesses and a special one-label uniqueness theorem. For checked acceptance an independent
+[Rust checker verified with Verus](docs/exhaustion.md) establishes that
+every fitting network in the architecture agrees across the grid.
+
+```sh
+make structure-test
+python3 -m solver.adaptive --guard architecture --check solver/structure-example.json
+```
+
+To check a repair on x86-64 Linux with rustup and the lab Nix shell,
+build the fast search above and run the independent proof replay.
+
+```sh
+rustup toolchain install 1.100.1 --profile minimal
+make verus-setup exhaustion-test
+python3 -m solver.adaptive --guard architecture --check solver/exhaustion-example.json
+```
+
+For the first pilot repair, [ten of the 24 answers suffice](docs/exhaustion.md#how-many-answers-matter).
+Run `make minimum-test` in the same environment to reproduce the subset search.
+
+[Planning questions from scratch](docs/questions.md) reduced this trial from
+16 queries to 10. With the target known, nine is the smallest possible
+set across the full grid. Run `make question-test` after Verus setup.
+
+In a [ten-case feasibility run](docs/pilot.md), the frozen planner used
+53 calls versus 80 on seven shared completions. It timed out three times.
+The previous policy completed eight cases. Run `make pilot-test` to audit
+the saved evidence or `make pilot` with the toolchains to repeat the run.
+
+The [six-second hybrid](docs/hybrid.md) keeps a complete plan while
+looking for a shorter one. On 100 fresh networks it reached proposals on
+the same 78 cases as the previous policy with 147 fewer calls and more
+CPU time. Run `make hybrid-test` for the saved comparison or `make hybrid`
+to repeat the timed experiment with the toolchains.
+
+In [30 fresh pairs](docs/deletion.md), stopping after deletion cost one
+extra question overall and used 17% less planning CPU. [Single-point
+counterexamples](docs/spikes.md) show why a 32-question budget could
+never certify the constant targets in either comparison.
+
+[Forecasting question-cap risk](docs/difficulty.md) flagged eight of
+twelve cap hits on 60 fresh cases before asking the reference. Seven
+warnings were false alarms. Run `make difficulty-test` to audit the
+predictions and `make difficulty-pair` to check why even the same
+damaged network can hide very different verification costs.
+
+[Which questions are unavoidable?](docs/mandatory.md) Four of the
+pilot's nine questions must appear in every sufficient set. In hybrid
+case 82, one input is mandatory across all 91 possible originals within
+one edit of the damaged copy. Run `make mandatory` after Verus setup
+to replay the model checks and independent sufficiency checks.
+
+[Reproducing Zamaraeva's Example 5](docs/threshold.md) illustrates the
+difference between required tests and sufficient tests on a 4 by 4 grid.
+Run `make threshold` to enumerate the example and replay the AnTT checks.
+
+[Same answers, different tests](docs/grid-comparison.md) compares the
+four-dot pattern and a diagonal across grids from 3×3 to 6×6. The 4×4
+block takes seven tests with two cuts and all sixteen with bounded
+ReLU rivals. Run `make grid-comparison` and, after Verus setup,
+`make grid-exhaust` to replay both sides of the bounds.
+
+[Can a bigger grid be easier to check?](docs/saturation.md) A fixed
+diagonal needed 23 tests on 36 inputs and 16 on 100. A single 27-test
+suite is optimal for the block on every intermediate domain between
+two specified rectangles. Run `make saturation` and `make saturation-exhaust`.
+
+[Forecasting when the test count stabilizes](docs/plateau.md) compares
+nearby rivals with a rule that can abstain. In two follow-up batches
+19 of 48 signals survived and all 19 suites carried over to 17×17.
+Run `make plateau` and `make plateau-transfer` for the ternary checks.
+
+[Seven tests still suffice. One has to move.](docs/interval.md)
+Two networks agree on all 25 old inputs and disagree on just one of
+the 49 inputs on the larger grid. AnTT checks the blind spot and seven disjoint rivals.
+Exhaustive search finds the one swap that keeps this suite useful.
+Run `make interval` and `make interval-swap`.

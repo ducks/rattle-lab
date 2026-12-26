@@ -1,0 +1,209 @@
+from native.List use lengths, elements
+
+-- One observation selected from the same flat arrays as the executable.
+abbrev selected : List ℕ → ℕ → ℕ → ℕ → ℕ → Row
+selected w j x y z =
+  let e = offset w j x y (length w / 4) in
+  let i = 4 * (j / 4) in
+  cond (eqb (j + 1) (length w)) (linearRow (e + 3) 1 z)
+    (cond (eqb (j % 4) 3) (linearRow e (drive w i x y - 128) z)
+      (incoming (get_or w i 0) (get_or w (i + 1) 0) (get_or w (i + 2) 0)
+        x y (j % 4) (get_or w (i + 3) 0) e z))
+
+abbrev put : List ℕ → Row → List ℕ
+put xs r = emit xs (slope r) (threshold (bandLo r)) (threshold (bandEnd r))
+
+linearBytes : (xs : List ℕ) (e a z : ℕ) →
+  straight xs a (e - 3 * a) z ≡ put xs (linearRow e a z)
+linearBytes xs e a z = grind
+
+signedBytes : (xs : List ℕ) (h old f d e z : ℕ) →
+  signedBand xs h old f d e z ≡ put xs (section h old f d e z)
+signedBytes xs h old f d e z = grind (mul_comm 128 (distance d 3))
+
+selectLaw : (xs w : List ℕ) (j x y z : ℕ) →
+  writeRow xs w j x y z ≡ put xs (selected w j x y z)
+selectLaw xs w j x y z =
+  let e = offset w j x y (length w / 4) in
+  let i = 4 * (j / 4) in
+  grind (linearBytes xs (e + 3) 1 z, linearBytes xs e (drive w i x y - 128) z,
+    signedBytes xs (drive w i x y) (get_or w j 0) (factor j x y) (get_or w (i + 3) 0) e z)
+
+emitSize : (xs : List ℕ) (a l h : ℕ) → length (emit xs a l h) ≡ length xs + 5
+emitSize xs a l h = grind (lengths)
+
+emitKeep : (xs : List ℕ) (a l h i : ℕ) → i < length xs →
+  get_or (emit xs a l h) i 0 ≡ get_or xs i 0
+emitKeep xs a l h i hi = grind (lengths, elements)
+
+emitRead : (xs : List ℕ) (a l h : ℕ) →
+  (get_or (emit xs a l h) (length xs) 0 ≡ a) ×
+  (word (emit xs a l h) (length xs + 1) ≡ l) × (word (emit xs a l h) (length xs + 3) ≡ h)
+emitRead xs a l h = grind (lengths, elements)
+
+abbrev observations : List ℕ → List ℕ → ℕ → Rows
+observations w rows j n = selected w j (get_or rows (3 * n) 0)
+  (get_or rows (3 * n + 1) 0) (get_or rows (3 * n + 2) 0)
+
+appendRow : (w rows : List ℕ) (j n : ℕ) →
+  records w rows j (suc n) ≡ put (records w rows j n) (observations w rows j n)
+appendRow w rows j n = selectLaw (records w rows j n) w j _ _ _
+
+prefixSize : (w rows : List ℕ) (j n : ℕ) → length (records w rows j n) ≡ 5 * n
+prefixSize w rows j zero = refl
+prefixSize w rows j (suc n) =
+  let r = observations w rows j n in
+  grind (appendRow w rows j n, prefixSize w rows j n,
+    emitSize (records w rows j n) (slope r) (threshold (bandLo r)) (threshold (bandEnd r)))
+
+preserveWire : (xs : List ℕ) (a l h i : ℕ) (r : Row) →
+  5 * i + 4 < length xs → wire xs i r → wire (emit xs a l h) i r
+preserveWire xs a l h i r size prior = grind (emitKeep xs a l h (5 * i) omega,
+  emitKeep xs a l h (5 * i + 1) omega, emitKeep xs a l h (5 * i + 2) omega,
+  emitKeep xs a l h (5 * i + 3) omega, emitKeep xs a l h (5 * i + 4) omega)
+
+prefixWire : (w rows : List ℕ) (j n i : ℕ) → i < n → slope (observations w rows j i) < 64 →
+  wire (records w rows j n) i (observations w rows j i)
+prefixWire w rows j zero i hi small = absurd omega
+prefixWire w rows j (suc n) i hi small =
+  let xs = records w rows j n in
+  let r = observations w rows j n in
+  let size = prefixSize w rows j n in
+  let prev : i < n → wire (put xs r) i (observations w rows j i) =
+    λ lt. preserveWire xs (slope r) (threshold (bandLo r)) (threshold (bandEnd r)) i (observations w rows j i)
+      (omega (size)) (prefixWire w rows j n i lt small) in
+  grind (size, prev, appendRow w rows j n, emitRead xs (slope r) (threshold (bandLo r)) (threshold (bandEnd r)))
+
+streamWire : (w rows : List ℕ) (j i : ℕ) → i < length rows / 3 →
+  slope (observations w rows j i) < 64 → wire (stream w rows j) i (observations w rows j i)
+streamWire w rows j i hi small = preserveWire (records w rows j (length rows / 3))
+  (64 + get_or w j 0) 0 0 i (observations w rows j i)
+  (omega (prefixSize w rows j (length rows / 3))) (prefixWire w rows j (length rows / 3) i hi small)
+
+streamMarker : (w rows : List ℕ) (j : ℕ) →
+  (get_or (stream w rows j) (5 * (length rows / 3)) 0 ≡ 64 + get_or w j 0) ×
+  (length (stream w rows j) ≡ 5 * (length rows / 3) + 5)
+streamMarker w rows j =
+  let xs = records w rows j (length rows / 3) in
+  grind (prefixSize w rows j (length rows / 3), emitRead xs (64 + get_or w j 0) 0 0,
+    emitSize xs (64 + get_or w j 0) 0 0)
+
+abbrev rowFits : Row → Type 0
+rowFits r = (slope r < 64) × ((k : ℕ) → k < 7 → r.plus ≡ false → r.d * hidden r k ≤ r.e)
+
+incomingFits : (a b c x y j d e z : ℕ) →
+  a ≤ 6 → b ≤ 6 → c ≤ 6 → x ≤ 16 → y ≤ 16 → d ≤ 6 → 153 ≤ e →
+  rowFits (incoming a b c x y j d e z)
+incomingFits a b c x y j d e z ha hb hc hx hy hd he =
+  let r = incoming a b c x y j d e z in
+  let mag : r.d ≤ 3 = grind in
+  let coeff : r.a ≤ 8 = grind in
+  (omega (mul-le-mul mag coeff), λ k hk neg.
+    let bound : hidden r k ≤ 51 = grind (activationLaw a b c x y j d e z k ha hb hc hx hy,
+      driveBounds k b c x y omega hb hc hx hy, driveBounds a k c x y ha omega hc hx hy,
+      driveBounds a b k x y ha hb omega hx hy) in
+    omega (mul-le-mul mag bound))
+
+linearFits : (e h z : ℕ) → h ≤ 51 → rowFits (linearRow e h z)
+linearFits e h z hh = (grind, λ k hk neg. grind)
+
+unitFits : (w : List ℕ) (j x y z : ℕ) → bounded w → x ≤ 16 → y ≤ 16 →
+  length w % 4 ≡ 1 → length w ≤ 1001 → j + 1 < length w → rowFits (selected w j x y z)
+unitFits w j x y z hw hx hy width size pos =
+  let i = 4 * (j / 4) in
+  let a = get_or w i 0 in
+  let b = get_or w (i + 1) 0 in
+  let c = get_or w (i + 2) 0 in
+  let e = offset w j x y (length w / 4) in
+  let ha = hw i omega in
+  let hb = hw (i + 1) omega in
+  let hc = hw (i + 2) omega in
+  let he : 153 ≤ e = grind (credit w j x y (length w / 4) hw hx hy omega) in
+  grind (incomingFits a b c x y (j % 4) (get_or w (i + 3) 0) e z ha hb hc hx hy
+    (hw (i + 3) omega) he, linearFits e (drive w i x y - 128) z
+      (grind (driveBounds a b c x y ha hb hc hx hy)))
+
+selectedFits : (w : List ℕ) (j x y z : ℕ) → bounded w → x ≤ 16 → y ≤ 16 →
+  length w % 4 ≡ 1 → length w ≤ 1001 → j < length w → rowFits (selected w j x y z)
+selectedFits w j x y z hw hx hy width size pos =
+  let other : j + 1 < length w → rowFits (selected w j x y z) =
+    unitFits w j x y z hw hx hy width size in
+  grind (other, linearFits (offset w j x y (length w / 4) + 3) 1 z omega)
+
+-- One completed branch, including the failure sentinel. No wire or
+-- no-clipping hypothesis is required from the caller.
+abbrev branchCode : ℕ → Rows → ℕ → ℕ
+branchCode n rs old = cond (good n rs old (choose n rs old)) (8 * n + choose n rs old + 1) 0
+
+branchLaw : (w rows : List ℕ) (j : ℕ) → bounded w →
+  length w % 4 ≡ 1 → length w ≤ 1001 → j < length w →
+  ((i : ℕ) → i < length rows / 3 →
+    (get_or rows (3 * i) 0 ≤ 16) × (get_or rows (3 * i + 1) 0 ≤ 16)) →
+  run (stream w rows j) ≡ branchCode (length rows / 3) (observations w rows j) (get_or w j 0)
+branchLaw w rows j hw width size pos inputs =
+  let n = length rows / 3 in
+  let rs = observations w rows j in
+  let xs = stream w rows j in
+  let old = get_or w j 0 in
+  let valid : (i : ℕ) → i < n → rowFits (rs i) =
+    λ i hi. selectedFits w j _ _ _ hw (inputs i hi).0 (inputs i hi).1 width size pos in
+  let all : (i : ℕ) → i < n → wire xs (0 + i) (rs i) =
+    λ i hi. grind (streamWire w rows j i hi (valid i hi).0) in
+  let safe : safeRows n rs = λ i k hi hk neg. (valid i hi).1 k hk neg in
+  let start : fresh xs 0 = initial xs in
+  let marker = streamMarker w rows j in
+  let sep : get_or xs (5 * (0 + n)) 0 ≡ 64 + old = grind (marker) in
+  let yes = wireHit xs 0 n old (choose n rs old) rs start all sep (omega (marker.1)) safe in
+  let no = wireMiss xs 0 n old rs start all sep safe in
+  grind (marker, yes, no)
+
+decodedBranch : (n : ℕ) (rs : Rows) (old : ℕ) →
+  unpackCode (branchCode n rs old) ≡ cond (good n rs old (choose n rs old)) (choose n rs old) 7
+decodedBranch n rs old = grind
+
+noReplacement : (n : ℕ) (rs : Rows) (old : ℕ) → unpackCode (branchCode n rs old) ≡ 7 →
+  (k : ℕ) → good n rs old k ≡ false
+noReplacement n rs old fail k = grind (decodedBranch n rs old, branchComplete n rs old k)
+
+-- Evaluate a substitution directly, with all unaffected terms in e.
+-- The bias branch has already subtracted 3 from the shifted base.
+abbrev substituted : List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+substituted w j x y k =
+  let e = offset w j x y (length w / 4) in
+  let i = 4 * (j / 4) in
+  cond (eqb (j + 1) (length w)) (e + k)
+    (cond (eqb (j % 4) 3) (weighted e k (drive w i x y - 128))
+      (weighted e (get_or w (i + 3) 0)
+        (unitAt (get_or w i 0) (get_or w (i + 1) 0) (get_or w (i + 2) 0) x y (j % 4) k - 128)))
+
+unitHit : (w : List ℕ) (j x y z k : ℕ) → bounded w → x ≤ 16 → y ≤ 16 →
+  length w % 4 ≡ 1 → length w ≤ 1001 → j + 1 < length w → k ≤ 6 →
+  hit (selected w j x y z) k ≡ eqb (substituted w j x y k) z
+unitHit w j x y z k hw hx hy width size pos hk =
+  let i = 4 * (j / 4) in
+  let a = get_or w i 0 in
+  let b = get_or w (i + 1) 0 in
+  let c = get_or w (i + 2) 0 in
+  let e = offset w j x y (length w / 4) in
+  let ha = hw i omega in
+  let hb = hw (i + 1) omega in
+  let hc = hw (i + 2) omega in
+  let he : 153 ≤ e = grind (credit w j x y (length w / 4) hw hx hy omega) in
+  let safe = (unitFits w j x y z hw hx hy width size pos).1 k omega in
+  grind (encodingLaw (selected w j x y z) k omega safe,
+    incomingLaw a b c x y (j % 4) (get_or w (i + 3) 0) e z k ha hb hc hx hy
+      (hw (i + 3) omega) he hk,
+    linearLaw e (drive w i x y - 128) z k (grind (he, driveBounds a b c x y ha hb hc hx hy)) hk)
+
+selectedHit : (w : List ℕ) (j x y z k : ℕ) → bounded w → x ≤ 16 → y ≤ 16 →
+  length w % 4 ≡ 1 → length w ≤ 1001 → j < length w → k ≤ 6 →
+  hit (selected w j x y z) k ≡ eqb (substituted w j x y k) z
+selectedHit w j x y z k hw hx hy width size pos hk =
+  let other : j + 1 < length w → hit (selected w j x y z) k ≡ eqb (substituted w j x y k) z =
+    λ lt. unitHit w j x y z k hw hx hy width size lt hk in
+  grind (other)
+
+hasReplacement : (n : ℕ) (rs : Rows) (old : ℕ) →
+  unpackCode (branchCode n rs old) < 7 →
+  good n rs old (unpackCode (branchCode n rs old)) ≡ true
+hasReplacement n rs old ok = grind (decodedBranch n rs old)

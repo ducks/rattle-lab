@@ -1,15 +1,5 @@
 from native.Nat use mul-le-mul
 
--- Each signed input product lies in [-24,24].
-productBounds : (a x : ℕ) → a ≤ 6 → x ≤ 16 →
-  (8 * a + 3 * x ≤ a * x + 48) × (a * x ≤ 8 * a + 3 * x)
-productBounds a x ha hx = grind (mul-sub a 8 x, mul-sub a x 8,
-  mul-le-mul_right (8 - x) ha, mul-le-mul_right (x - 8) ha)
-
-driveBounds : (a b c x y : ℕ) → a ≤ 6 → b ≤ 6 → c ≤ 6 → x ≤ 16 → y ≤ 16 →
-  (77 ≤ preact a b c x y) × (preact a b c x y ≤ 179)
-driveBounds a b c x y ha hb hc hx hy = grind (productBounds a x ha hx, productBounds b y hb hy)
-
 abbrev section : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Row
 section h old f d e z = record { up = leb 8 f; plus = leb 3 d; a = distance f 8;
   b = intercept h old f; c = 128; d = distance d 3; e = e; label = z }
@@ -70,10 +60,6 @@ linearLaw e h z k he hk = grind (mul_comm k h,
 
 -- The offset initially includes the shifted bias (459..465).
 -- Pad absent units with zero activation. Each unit spends at most 153.
-contributionBounds : (e d h : ℕ) → d ≤ 6 → h ≤ 51 →
-  (e ≤ weighted e d h + 153) × (weighted e d h ≤ e + 153)
-contributionBounds e d h hd hh = grind (mul-le-mul_right h hd)
-
 background : (bias d h g t : ℕ) → bias ≤ 6 → d ≤ 6 → h ≤ 51 → g ≤ 6 → t ≤ 51 →
   (153 ≤ weighted (weighted (459 + bias) d h) g t) ×
   (weighted (weighted (459 + bias) d h) g t ≤ 771)

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "properties": [
     {
-      "source_behavior": "Return the earliest legal edit fitting all supplied observations in branch order, or report no solution.",
+      "source_behavior": "Try single edits before pairs in index and value order. Return a fitting patch within budget or leave the base unchanged on failure.",
       "source_evidence": "../repair/inverse.py, ../scripts/test_solver.py and compare.py",
       "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
       "trusted_assumptions": [
@@ -11,22 +11,22 @@
       "checker_result": "passed",
       "status": "mechanically_proven",
       "parity": "passed",
-      "parity_evidence": "binary.log records 344 exact patch comparisons and three impossible cases.",
+      "parity_evidence": "binary.log records 344 Ollo proposals, eight wide extremal repairs through 1,001 weights, eight insufficient-budget misses, one overflow miss, two wide full-grid requests and 578 grid checks on two 101-weight fixtures.",
       "adequacy": "passed",
-      "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Bridge.antt and the wrong-return diagnostic in binary.log",
+      "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Search.antt, Encoder.antt, Normalize.antt and eleven compiler mutation controls in binary.log, wide.json and ../scripts/test_scale.py",
       "id": "solver.model",
       "scope": "model",
-      "formal_specification": "../repair/Complete.antt good, choose and exact, Normalize.antt substitution against shifted forward evaluation",
-      "implementation": "specs/Lib.antt run",
-      "proof": "Bridge.antt wireHit, wireMiss, streamExact, sticky and closed examples and Normalize.antt incomingLaw, linearLaw, biasLaw, reluIdentity and background",
+      "formal_specification": "../repair/Complete.antt good, choose and exact, Normalize.antt substitution against shifted forward evaluation, Encoder.antt selectedHit and branchCode, Search.antt feasible and reproduced",
+      "implementation": "specs/Lib.antt stream, run and unpackCode, searchOK and repaired",
+      "proof": "specs/Lib.antt thresholdCut, Bridge.antt wireHit and wireMiss, Normalize.antt incomingLaw and linearLaw, Encoder.antt branchLaw and selectedHit, Search.antt singleCovers, pairCovers, singleWrite, pairWrite, unchanged, writtenOutput and searchFits, ceiling, prefixRange, scaledIntercept and wordsFit, specs/Lib.antt cacheLaw, totalsSize and totalsRead",
       "checker_command": "make solver-proof",
       "checker_log": "model.log",
       "limitations": [
-        "Per-coordinate theorem assumes correctly selected unit and background. Stream theorem assumes correctly ordered, encoded rows and fresh state."
+        "One to 250 units with shifted integer inputs and one or two edits. Reproduction concerns supplied rows only."
       ]
     },
     {
-      "source_behavior": "Return the earliest legal edit fitting all supplied observations in branch order, or report no solution.",
+      "source_behavior": "Try single edits before pairs in index and value order. Return a fitting patch within budget or leave the base unchanged on failure.",
       "source_evidence": "../repair/inverse.py, ../scripts/test_solver.py and compare.py",
       "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
       "trusted_assumptions": [
@@ -35,18 +35,18 @@
       "checker_result": "passed",
       "status": "mechanically_proven",
       "parity": "passed",
-      "parity_evidence": "binary.log records 344 exact patch comparisons and three impossible cases.",
+      "parity_evidence": "binary.log records 344 Ollo proposals, eight wide extremal repairs through 1,001 weights, eight insufficient-budget misses, one overflow miss, two wide full-grid requests and 578 grid checks on two 101-weight fixtures.",
       "adequacy": "passed",
-      "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Bridge.antt and the wrong-return diagnostic in binary.log, Normalize.antt zeroSlope and wrong-intercept diagnostic in binary.log",
+      "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Search.antt, Encoder.antt, Normalize.antt and eleven compiler mutation controls in binary.log, wide.json and ../scripts/test_scale.py",
       "id": "solver.impl",
       "scope": "implementation",
-      "formal_specification": "specs/Lib.antt run, token, pack and cut, lowerBand, upperBand and natural subtraction, preact, intercept, distance and weighted",
-      "implementation": "src/main.rt run, token, span and cut, lower_band, upper_band and sub, preact, intercept, distance and weighted",
-      "proof": "proofs/Invariants.antt, proofs/Lib.antt and generated Rattle obligations",
+      "formal_specification": "specs/Lib.antt run, token, pack, threshold and cut, lowerBand, upperBand and natural subtraction, preact, intercept, distance and weighted, drive, offset, emit, writeRow, records, stream and unpackCode, hasSuffix, edited, pairOK, pairAt, pairPatch, searchOK and repaired, totals and cacheLaw",
+      "implementation": "src/main.rt run, token, span, threshold and cut, lower_band, upper_band and sub, preact, intercept, distance and weighted, validate, drive, fixed, record, band, straight, signed_band, normalize, branch and attempt, suffix, trial, pairs and search, prepare and cached normalization",
+      "proof": "proofs/Invariants.antt, proofs/Lib.antt and generated Rattle obligations including branch-normalize-requires and prepare loop preservation",
       "checker_command": "make solver-suite",
       "checker_log": "binary.log",
       "limitations": [
-        "Scalar arithmetic, endpoints and bounded search only. Array selection, record assembly, branch generation, patch decoding and compilation remain outside the implementation proof."
+        "Partial correctness of the in-memory search on return. Assertions and allocation can abort. Reading, copying and printing requests, I/O and compilation are outside the proof."
       ]
     },
     {
@@ -59,9 +59,9 @@
       "checker_result": "passed",
       "status": "tested",
       "parity": "passed",
-      "parity_evidence": "binary.log records 344 standalone comparisons, 3 impossible cases and 15 rejected requests.",
+      "parity_evidence": "binary.log records 344 Ollo proposals, eight wide extremal repairs through 1,001 weights, eight insufficient-budget misses, one overflow miss, two wide full-grid requests and 578 grid checks on two 101-weight fixtures.",
       "adequacy": "passed",
-      "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Bridge.antt and the wrong-return diagnostic in binary.log",
+      "adequacy_evidence": "../docs/solver.md, ../scripts/test_solver.py, Bridge.antt and the wrong-return diagnostic in binary.log, wide.json and ../scripts/test_scale.py",
       "id": "solver.direct",
       "scope": "implementation",
       "formal_specification": "Ordered one- or two-edit search with exact equality on supplied rows in ../docs/solver.md",
@@ -71,6 +71,222 @@
       "checker_log": "binary.log",
       "limitations": [
         "Finite differential evidence only. Trusted local inputs. Invalid requests may trap."
+      ]
+    },
+    {
+      "source_behavior": "Evaluate a 2-2-2-1 signed ReLU network and check one-edit repairs against supplied rows.",
+      "source_evidence": "deep.py and ../scripts/test_deep.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "See ../docs/deep.md for domain, shifted arithmetic, native extensions and toolchain trust."
+      ],
+      "checker_result": "passed",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "deep.json records 900 signed oracle comparisons plus six controls and six invalid requests.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/deep.md, Deep.antt, ../scripts/test_deep.py and binary.log",
+      "id": "deep.model",
+      "scope": "model",
+      "formal_specification": "specs/Lib.antt deep and fitsDeep, Deep.antt deepLabel",
+      "implementation": "specs/Lib.antt",
+      "proof": "Deep.antt deepRange, deepSound, deepComplete, valleyLeft, valleyGap and valleyRight. model.py regression checks.",
+      "checker_command": "make solver-proof",
+      "checker_log": "model.log",
+      "limitations": [
+        "Model over shifted naturals. No off-sample guarantee."
+      ]
+    },
+    {
+      "source_behavior": "Evaluate a 2-2-2-1 signed ReLU network and check one-edit repairs against supplied rows.",
+      "source_evidence": "deep.py and ../scripts/test_deep.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "See ../docs/deep.md for domain, shifted arithmetic, native extensions and toolchain trust."
+      ],
+      "checker_result": "passed",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "deep.json records 900 signed oracle comparisons plus six controls and six invalid requests.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/deep.md, Deep.antt, ../scripts/test_deep.py and binary.log",
+      "id": "deep.evaluator",
+      "scope": "implementation",
+      "formal_specification": "specs/Lib.antt dense, deep and fitsDeep",
+      "implementation": "src/main.rt dense, deep and deep_fits",
+      "proof": "Rattle contracts and proofs/Invariants.antt deep_fits with two mutation controls.",
+      "checker_command": "make solver-suite",
+      "checker_log": "binary.log",
+      "limitations": [
+        "Total evaluator, partial correctness of candidate checks. No proof of search order or compiled code."
+      ]
+    },
+    {
+      "source_behavior": "Evaluate a 2-2-2-1 signed ReLU network and check one-edit repairs against supplied rows.",
+      "source_evidence": "deep.py and ../scripts/test_deep.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "See ../docs/deep.md for domain, shifted arithmetic, native extensions and toolchain trust."
+      ],
+      "checker_result": "passed",
+      "status": "tested",
+      "parity": "passed",
+      "parity_evidence": "deep.json records 900 signed oracle comparisons plus six controls and six invalid requests.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/deep.md, Deep.antt, ../scripts/test_deep.py and binary.log",
+      "id": "deep.search",
+      "scope": "implementation",
+      "formal_specification": "First legal nonidentity edit in index and signed value order matching all supplied rows.",
+      "implementation": "src/main.rt deep_answer",
+      "proof": "Differential tests only.",
+      "checker_command": "make solver-deep",
+      "checker_log": "deep.json",
+      "limitations": [
+        "One required edit. No verified search, parsing or I/O."
+      ]
+    },
+    {
+      "source_behavior": "Only keep or repair when every consistent zero- or one-edit candidate agrees on the grid.",
+      "source_evidence": "adaptive.py, ../scripts/test_adaptive.py and ../docs/adaptive.md",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "Truthful labels from this finite class, signed encoding, AnTT with native naturals and the host tools in ../docs/adaptive.md."
+      ],
+      "checker_result": "passed",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "adaptive.json reports 900 paired trials and 1510 Rattle comparisons.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/adaptive.md, adaptive-example.json and ../scripts/test_adaptive.py",
+      "id": "adaptive.agreement",
+      "scope": "model",
+      "formal_specification": "Agreement.antt consistentGrid",
+      "implementation": "certificate.py and Adaptive.antt",
+      "proof": "Closed checks of a two-label repair and the earlier regression after one and two extra labels.",
+      "checker_command": "make solver-proof adaptive-proof",
+      "checker_log": "adaptive.log",
+      "limitations": [
+        "Concrete model checks only. No proof of target membership or planner correctness."
+      ]
+    },
+    {
+      "source_behavior": "Only keep or repair when every consistent zero- or one-edit candidate agrees on the grid.",
+      "source_evidence": "adaptive.py, ../scripts/test_adaptive.py and ../docs/adaptive.md",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "Truthful labels from this finite class, signed encoding, AnTT with native naturals and the host tools in ../docs/adaptive.md."
+      ],
+      "checker_result": "passed",
+      "status": "tested",
+      "parity": "passed",
+      "parity_evidence": "adaptive.json reports 900 paired trials and 1510 Rattle comparisons.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/adaptive.md, adaptive-example.json and ../scripts/test_adaptive.py",
+      "id": "adaptive.policy",
+      "scope": "implementation",
+      "formal_specification": "Agreement.antt consistentGrid",
+      "implementation": "adaptive.py decide and adaptive_trials.py query",
+      "proof": "Paired finite experiments. No search implementation proof.",
+      "checker_command": "make solver-adaptive",
+      "checker_log": "adaptive.json",
+      "limitations": [
+        "Synthetic single-edit trials only. No universal label bound or optimality claim."
+      ]
+    },
+    {
+      "source_behavior": "Reject when no unchanged or singly edited network fits. With guard two, challenge the provisional decision with all fitting two-edit alternatives.",
+      "source_evidence": "refusal.py, challenge.py and ../scripts/test_refusal.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "Trusted labels and bounded signed encoding. See ../docs/refusal.md for the edit assumptions and trusted tools."
+      ],
+      "checker_result": "passed",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "refusal.json records 315 trials, 230 Rattle misses plus separate identity checks and 62 Rattle repairs.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/refusal.md, Corner.antt and refusal.log",
+      "id": "refusal.no_single",
+      "scope": "model",
+      "formal_specification": "Refusal.antt noSingle over 15 positions and seven values",
+      "implementation": "certificate.py refusals",
+      "proof": "Closed claims for 230 refusal transcripts plus the corner witness. See refusal.json proof_sha256 and model.log.",
+      "checker_command": "make solver-proof solver-refusal",
+      "checker_log": "refusal.json",
+      "limitations": [
+        "No proof of oracle truth, executable search or acceptance beyond the trusted repair class."
+      ]
+    },
+    {
+      "source_behavior": "Reject when no unchanged or singly edited network fits. With guard two, challenge the provisional decision with all fitting two-edit alternatives.",
+      "source_evidence": "refusal.py, challenge.py and ../scripts/test_refusal.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "Trusted labels and bounded signed encoding. See ../docs/refusal.md for the edit assumptions and trusted tools."
+      ],
+      "checker_result": "passed",
+      "status": "tested",
+      "parity": "passed",
+      "parity_evidence": "refusal.json records 315 trials, 230 Rattle misses plus separate identity checks and 62 Rattle repairs.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/refusal.md, Corner.antt and refusal.log",
+      "id": "refusal.challenge",
+      "scope": "implementation",
+      "formal_specification": "Challenge disagreement until resolved or contradicted as described in ../docs/refusal.md",
+      "implementation": "adaptive.py decide and challenge.py challenges",
+      "proof": "Paired trials and three-edit counterexample, no implementation theorem.",
+      "checker_command": "make solver-refusal",
+      "checker_log": "refusal.json",
+      "limitations": [
+        "Two-edit guard can accept an incorrect result for a three-edit target. Full-grid mode requires exact labels."
+      ]
+    },
+    {
+      "source_behavior": "Check whether all assignments of the bounded architecture that fit observed rows agree with a provisional legal repair on the grid.",
+      "source_evidence": "deep.py, structure.py and ../scripts/test_structure.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "Truthful labels, known 2-2-2-1 architecture and bounded integers. See ../docs/structure.md for the trusted search implementation."
+      ],
+      "checker_result": "passed",
+      "status": "mechanically_proven",
+      "parity": "passed",
+      "parity_evidence": "structure.log records the ternary transition check, a concrete ambiguity check and paired runs. structure.json records query traces.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/structure.md and structure.rs tests",
+      "id": "structure.model",
+      "scope": "model",
+      "formal_specification": "Structure.antt sameTranscript, differentOracle, factoredOutput, collapse, oneLabel and structure.py pair_claim",
+      "implementation": "Structure.antt and structure.py pair_claim",
+      "proof": "Model lemmas, forced parameters at the upper bound and a closed checked network pair.",
+      "checker_command": "make solver-proof structure-test",
+      "checker_log": "model.log",
+      "limitations": [
+        "No theorem of Rust exhaustiveness, signed parser correctness or compiled execution."
+      ]
+    },
+    {
+      "source_behavior": "Check whether all assignments of the bounded architecture that fit observed rows agree with a provisional legal repair on the grid.",
+      "source_evidence": "deep.py, structure.py and ../scripts/test_structure.py",
+      "toolchain_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "trusted_assumptions": [
+        "Truthful labels, known 2-2-2-1 architecture and bounded integers. See ../docs/structure.md for the trusted search implementation."
+      ],
+      "checker_result": "passed",
+      "status": "tested",
+      "parity": "passed",
+      "parity_evidence": "structure.log records the ternary transition check, a concrete ambiguity check and paired runs. structure.json records query traces.",
+      "adequacy": "passed",
+      "adequacy_evidence": "../docs/structure.md and structure.rs tests",
+      "id": "structure.search",
+      "scope": "implementation",
+      "formal_specification": "No alternative matching all labels and differing anywhere in the grid as defined in ../docs/structure.md",
+      "implementation": "structure.rs search and adaptive.py decide",
+      "proof": "Differential tests, no implementation theorem.",
+      "checker_command": "make solver-structure",
+      "checker_log": "structure.json",
+      "limitations": [
+        "Small synthetic study. No proof of search completeness. Timeouts are inconclusive."
       ]
     }
   ]

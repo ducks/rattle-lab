@@ -1,0 +1,19 @@
+python3 -m solver.spikes
+Constant targets by value {3: [('hybrid', 12), ('hybrid', 41), ('hybrid', 66)], -1: [('hybrid', 42), ('hybrid', 67), ('hybrid', 84), ('deletion', 21)], -2: [('hybrid', 54), ('hybrid', 83), ('deletion', 11)], -8: [('hybrid', 79)], -3: [('hybrid', 86), ('hybrid', 91)], 2: [('hybrid', 98)], 1: [('deletion', 4), ('deletion', 25), ('deletion', 28)]}
+-8 1 96 AnTT and core passed 224f1709db52cb670fd9af3509c212711d0a84e6066a81c64894efb94f49c12f 4.53
+-3 2 152 AnTT and core passed b9e64f7ed624890d069dfdc4a310de07b776156d2b4d48359ab74fbf071ec46a 5.643
+-2 3 152 AnTT and core passed 530aca35006af2d1e78a05452da1f6225ecbbb906346b5d60e93d10a9bd5c15e 5.144
+-1 4 152 AnTT and core passed 73958f7b0e8d1cbbbb730054a5c87bdf12487c6e6133d4d98d9b3918996c85d3 5.432
+1 3 152 AnTT and core passed 401af41ec779ec93d8590c341f78c3a2e5f72082a8cd463b36a05d8a7134e04f 4.223
+2 1 152 AnTT and core passed b6ca5ab59db71eafa752cb67d57ff81eede5e405b9367b28237d117f767e9993 4.635
+3 3 152 AnTT and core passed f02bc16236de83f95882368cd60a902efbbd3bf5051246b9898d5d048be1ba48 4.846
+Rejected a displaced spike at (8,7)
+python3 -m solver.spike_compare
+Rattle binary a15cc3547b2ebc9444e4634ac306150cf9325cfcdcece13233243ee0906b162c
+-8 96 exact witness edits matched
+-3 152 exact witness edits matched
+-2 152 exact witness edits matched
+-1 152 exact witness edits matched
+1 152 exact witness edits matched
+2 152 exact witness edits matched
+3 152 exact witness edits matched

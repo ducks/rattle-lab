@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Cache full shifted outputs inside each suffix search."
+why = "Repeated summation of unaffected units makes full two-edit misses cubic in width."
+how = "Prove the inverse update using balance, check cache construction and lookup, and keep writeRow and search contracts intact."
+backup = "Retain the baseline in Git and keep independent oracle controls."
+[context]
+scope = ["Existing signed domain, one to 25 hidden units and up to 289 rows"]
+non_goals = ["Changing topology or width limits", "Proving I/O or compilation"]
+inputs = "Same observations, budget and weights as the original solver"
+outputs = "Identical first patch or miss and paired measurements"
+acceptance = ["Check cache values against full evaluation", "Prove cached background equals offset", "Reject incorrect cache arithmetic", "Run all benchmark configurations"]
+tests = ["make solver-suite", "make solver-proof", "make solver-scale"]
+evidence = ["docs/solver.md", "solver/model.log", "solver/binary.log", "solver/scale.json"]
+risks = ["Underflow during removal", "Stale values across prefix changes", "Extra work on early hits"]
+open_questions = []

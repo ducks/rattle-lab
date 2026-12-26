@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Verify first-match order, sparse writes and rollback. Measure growth under full search."
+why = "A correct individual branch cannot establish complete search or correct patch application."
+how = "Relate executable loops to ascending bounded choice. Benchmark controlled misses by width, rows and budget."
+backup = "Keep open obligations visible and record only measured configurations."
+[context]
+scope = ["Shifted integer networks within the existing solver bounds"]
+non_goals = ["Wider arithmetic", "Compilation proof", "Unbounded topology"]
+inputs = "One to three units and one or two permitted edits"
+outputs = "First fitting patch or unchanged state on miss, and reproducible timing data"
+acceptance = ["Check order, writes and restoration", "Reject mutants", "Measure runtime separately from proof cost"]
+tests = ["make solver-proof", "make solver-suite", "make solver-scale"]
+evidence = ["docs/solver.md", "solver/model.log", "solver/binary.log"]
+risks = ["Process launch overhead", "Assertions and allocation can abort"]
+open_questions = []

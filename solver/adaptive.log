@@ -1,0 +1,4 @@
+python3 -B -m solver.certificate
+checked adaptive project 761396b7a4581a337161f2c2dcbc56a8eeaed1a9f187f4581045a774b0692d9a
+rejected premature decision
+rejected inconsistent no-op

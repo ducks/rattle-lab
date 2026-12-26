@@ -1,0 +1,39 @@
+-- A disabled path. Activating both ends creates an isolated positive corner.
+abbrev dormant : List ℕ
+dormant = 3 ∷ 4 ∷ 0 ∷ 3 ∷ 3 ∷ 6 ∷ 4 ∷ 0 ∷ 0 ∷ 3 ∷ 3 ∷ 3 ∷ 3 ∷ 3 ∷ 3 ∷ []
+
+abbrev cornerTarget : List ℕ
+cornerTarget = set (set dormant 0 4) 12 4
+
+sameExceptCorner : all_below 17 (λ x. all_below 17 (λ y.
+  cond (eqb x 16 && eqb y 16) true (eqb (deep dormant x y) (deep cornerTarget x y)))) ≡ true
+sameExceptCorner = refl
+
+lowCorner : deep dormant 16 16 ≡ 1857
+lowCorner = refl
+highCorner : deep cornerTarget 16 16 ≡ 1858
+highCorner = refl
+
+abbrev cornerRows : List ℕ
+cornerRows = 0 ∷ 0 ∷ 38253 ∷ 16 ∷ 16 ∷ 38254 ∷ []
+
+provisionalKeep : consistentGrid dormant dormant cornerRows 1 ≡ true
+provisionalKeep = refl
+targetFitsBoth : fitsDeep cornerTarget cornerRows 2 ≡ true
+targetFitsBoth = refl
+mustRefuse : noSingle dormant cornerRows 2 ≡ true
+mustRefuse = refl
+
+-- One more disabled coefficient puts the same corner target three edits away.
+abbrev disconnected : List ℕ
+disconnected = set dormant 6 3
+
+abbrev leftEdge : List ℕ
+leftEdge = 0 ∷ 0 ∷ 38253 ∷ 0 ∷ 16 ∷ 38253 ∷ []
+
+leftEdgeKeep : consistentGrid disconnected disconnected leftEdge 2 ≡ true
+leftEdgeKeep = refl
+hiddenFault : fitsDeep cornerTarget leftEdge 2 ≡ true
+hiddenFault = refl
+disconnectedCorner : deep disconnected 16 16 ≡ 1857
+disconnectedCorner = refl

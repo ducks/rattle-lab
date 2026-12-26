@@ -1,7 +1,25 @@
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
 
+from Rattle.solver.crate.needs use suffix-returns-then-k-lt7-goal
+from Rattle.solver.crate.needs use suffix-returns-then-k-lt7-clause-unnamed-2-goal
+from Rattle.solver.crate.needs use suffix-loop-j-preserved-goal
+from Rattle.solver.crate.needs use branch-normalize-requires-goal
+from Prim.Native.Nat use ◌/◌
+from native.List use length, set-set, set-get_or
 from Rattle.core.specs.Lemmas.Auto use with_elements
-from Rattle.solver.specs use initial, step
+from Rattle.solver.specs use fitsStart, fitsStep, initial, step, offsetStart, offsetStep, recordsStart, recordsStep, suffixBound, suffixStep, pairBound, pairStep, totalsStart, totalsStep, totalsSize, totalsRead, cacheLaw
 
-pub ruleset default_tactic = (with_elements, initial, step)
+pub ruleset default_tactic = (set-set, set-get_or, with_elements, initial, step, offsetStart, offsetStep, recordsStart, recordsStep, suffixBound, suffixStep, pairBound, pairStep, totalsStart, totalsStep, totalsSize, totalsRead, cacheLaw)
+
+pub suffix-returns-then-k-lt7 {𝓁} : suffix-returns-then-k-lt7-goal {𝓁}
+suffix-returns-then-k-lt7 it = grind (with_elements, suffixStep it.args.w.old it.args.rows.now it.args.start it.loop-j.j)
+
+pub suffix-returns-then-k-lt7-clause-unnamed-2 {𝓁} : suffix-returns-then-k-lt7-clause-unnamed-2-goal {𝓁}
+suffix-returns-then-k-lt7-clause-unnamed-2 it = grind (with_elements, suffixStep it.args.w.old it.args.rows.now it.args.start it.loop-j.j)
+
+pub suffix-loop-j-preserved {𝓁} : suffix-loop-j-preserved-goal {𝓁}
+suffix-loop-j-preserved it = grind (with_elements, suffixStep it.args.w.old it.args.rows.now it.args.start it.loop-j.j)
+
+pub branch-normalize-requires {𝓁} : branch-normalize-requires-goal {𝓁}
+branch-normalize-requires it = grind (with_elements, totalsSize it.args.w.now it.args.rows.now (length it.args.rows.now / 3), totalsRead it.args.w.now it.args.rows.now (length it.args.rows.now / 3) it.loop-n.n grind)

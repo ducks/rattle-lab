@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Check whether the same early tests remain optimal on every intermediate domain."
+why = "Equal minima alone need not license reusing the same observations."
+how = "Prove the conditional rule in AnTT. Replay both premises separately on all follow-up cases."
+backup = "Retain rejected premises and inconclusive cases without inferring instability."
+[context]
+scope = ["48 existing follow-up cases", "First equal adjacent minima", "Fixed rival family"]
+non_goals = ["A new predictive evaluation", "Verified enumerator", "Infinite grid"]
+inputs = "docs/interval-protocol.md"
+outputs = "AnTT term and per-target premise checks"
+acceptance = ["Replay positive terms in core", "Reject missing-premise controls", "Validate concrete endpoint failures in Python", "Compare certificates with recorded counts"]
+tests = ["make interval", "make interval-swap", "make check"]
+evidence = ["solver/Interval.antt", "solver/interval.json", "solver/interval.log", "solver/interval_swap.py", "solver/interval-swap.log", "docs/interval.md"]
+risks = ["Retrospective selection", "Missing rival witnesses", "Oracle correspondence"]
+open_questions = []

@@ -1,0 +1,10 @@
+from native.Bool use all_below
+
+-- Every position and every shifted value. Retaining the old value includes
+-- the unchanged network. The chosen network must survive the transcript.
+abbrev consistentGrid : List ℕ → List ℕ → List ℕ → ℕ → Bool
+consistentGrid base chosen rows n = fitsDeep chosen rows n &&
+  all_below 15 (λ j. all_below 7 (λ k.
+    let p = set base j k in
+    cond (fitsDeep p rows n)
+      (all_below 17 (λ x. all_below 17 (λ y. eqb (deep chosen x y) (deep p x y)))) true))

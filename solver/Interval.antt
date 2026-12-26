@@ -1,0 +1,40 @@
+from Prim.Native.Nat use ℕ, ◌<◌, ◌≤◌
+from std.Bool use Bool, true
+from std.Path use ◌≡◌
+
+-- A domain is a predicate on point IDs. A suite lists its first n IDs.
+abbrev inside : (ℕ → Bool) → (ℕ → Bool) → Type 0
+inside a b = (x : ℕ) → a x ≡ true → b x ≡ true
+
+abbrev legal : (ℕ → Bool) → ℕ → (ℕ → ℕ) → Type 0
+legal d n s = (i : ℕ) → i < n → d (s i) ≡ true
+
+-- f is the target. g enumerates a fixed family of rival functions.
+abbrev forces : (ℕ → ℕ) → (ℕ → ℕ → ℕ) → (ℕ → Bool) → ℕ → (ℕ → ℕ) → Type 0
+forces f g d n s = (r : ℕ) →
+  ((i : ℕ) → i < n → g r (s i) ≡ f (s i)) →
+  (x : ℕ) → d x ≡ true → g r x ≡ f x
+
+-- Tests may be chosen in b, even though the conclusion concerns only a.
+abbrev floorCost : (ℕ → ℕ) → (ℕ → ℕ → ℕ) → (ℕ → Bool) → (ℕ → Bool) → ℕ → Type 0
+floorCost f g a b k = (n : ℕ) (t : ℕ → ℕ) →
+  legal b n t → forces f g a n t → k ≤ n
+
+result0 : (f : ℕ → ℕ) (g : ℕ → ℕ → ℕ) (a m b : ℕ → Bool) (k : ℕ) (s : ℕ → ℕ) →
+  inside a m → inside m b → legal a k s →
+  forces f g b k s → floorCost f g a b k →
+  (legal m k s) × (forces f g m k s) × (floorCost f g m m k)
+result0 f g a m b k s am mb valid upper lower =
+  (λ i bound. am (s i) (valid i bound),
+   λ r agree x hx. upper r agree x (mb x hx),
+   λ n t allowed resolves. lower n t
+     (λ i bound. mb (t i) (allowed i bound))
+     (λ r agree x hx. resolves r agree x (am x hx)))
+
+-- If a rival agrees throughout a, every suite drawn from a admits it.
+-- Thus sufficiency on b would imply equality even at the disputed point.
+blindSpot : (f : ℕ → ℕ) (g : ℕ → ℕ → ℕ) (a b : ℕ → Bool) (r x : ℕ) →
+  ((y : ℕ) → a y ≡ true → g r y ≡ f y) → b x ≡ true →
+  (k : ℕ) (s : ℕ → ℕ) → legal a k s → forces f g b k s → g r x ≡ f x
+blindSpot f g a b r x same member k s valid enough =
+  enough r (λ i bound. same (s i) (valid i bound)) x member

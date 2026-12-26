@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Compare the timed hybrid with a control that stops before exact cover."
+why = "The hybrid often retained useful plans without completing its final optimization."
+how = "Run two arms with identical caps and report which reached the optimizer boundary."
+backup = "Keep timed differences before the boundary separate from optimizer effects."
+[context]
+scope = ["First 30 pairs from seed 2026122503"]
+non_goals = ["Exact minima", "Policy tuning"]
+inputs = "docs/deletion-protocol.md"
+outputs = "Per-case queries, phase and proof results"
+acceptance = ["Include all 60 runs", "Check every completed proposal"]
+tests = ["make deletion-test", "make deletion"]
+evidence = ["solver/deletion.json", "docs/deletion.md"]
+risks = ["Wall time sensitivity"]
+open_questions = []

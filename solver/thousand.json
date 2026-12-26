@@ -1,0 +1,303 @@
+{
+  "binary_sha256": "b6cfce9a7c867dadb3e1e2b16c9be55b196d0f640473546641780126870d2418",
+  "repeats": 3,
+  "seed": 410,
+  "cases": [
+    {
+      "weights": 101,
+      "edits": 1,
+      "rows": 1,
+      "scenario": "miss",
+      "branches": 101,
+      "candidate_patches": 606,
+      "median_us": 344.629,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        373226,
+        325725,
+        344629
+      ]
+    },
+    {
+      "weights": 101,
+      "edits": 1,
+      "rows": 17,
+      "scenario": "miss",
+      "branches": 101,
+      "candidate_patches": 606,
+      "median_us": 455.354,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        489825,
+        455354,
+        391169
+      ]
+    },
+    {
+      "weights": 101,
+      "edits": 1,
+      "rows": 289,
+      "scenario": "miss",
+      "branches": 101,
+      "candidate_patches": 606,
+      "median_us": 1224.881,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        1552889,
+        1224881,
+        1142533
+      ]
+    },
+    {
+      "weights": 101,
+      "edits": 2,
+      "rows": 1,
+      "scenario": "miss",
+      "branches": 30401,
+      "candidate_patches": 182406,
+      "median_us": 2220.374,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        2220374,
+        2102423,
+        3322041
+      ]
+    },
+    {
+      "weights": 101,
+      "edits": 2,
+      "rows": 17,
+      "scenario": "miss",
+      "branches": 30401,
+      "candidate_patches": 182406,
+      "median_us": 19630.497,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        17703414,
+        19630497,
+        21465333
+      ]
+    },
+    {
+      "weights": 101,
+      "edits": 2,
+      "rows": 289,
+      "scenario": "miss",
+      "branches": 30401,
+      "candidate_patches": 182406,
+      "median_us": 271342.526,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        271342526,
+        278751633,
+        251454729
+      ]
+    },
+    {
+      "weights": 401,
+      "edits": 1,
+      "rows": 1,
+      "scenario": "miss",
+      "branches": 401,
+      "candidate_patches": 2406,
+      "median_us": 413.919,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        448824,
+        412525,
+        413919
+      ]
+    },
+    {
+      "weights": 401,
+      "edits": 1,
+      "rows": 17,
+      "scenario": "miss",
+      "branches": 401,
+      "candidate_patches": 2406,
+      "median_us": 722.71,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        655746,
+        762596,
+        722710
+      ]
+    },
+    {
+      "weights": 401,
+      "edits": 1,
+      "rows": 289,
+      "scenario": "miss",
+      "branches": 401,
+      "candidate_patches": 2406,
+      "median_us": 3560.162,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        3560162,
+        6322513,
+        3475968
+      ]
+    },
+    {
+      "weights": 401,
+      "edits": 2,
+      "rows": 1,
+      "scenario": "miss",
+      "branches": 481601,
+      "candidate_patches": 2889606,
+      "median_us": 28022.65,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        28022650,
+        57993154,
+        28020035
+      ]
+    },
+    {
+      "weights": 401,
+      "edits": 2,
+      "rows": 17,
+      "scenario": "miss",
+      "branches": 481601,
+      "candidate_patches": 2889606,
+      "median_us": 303809.017,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        254431955,
+        303809017,
+        376778087
+      ]
+    },
+    {
+      "weights": 401,
+      "edits": 2,
+      "rows": 289,
+      "scenario": "miss",
+      "branches": 481601,
+      "candidate_patches": 2889606,
+      "median_us": 4592484.216,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        4592484216,
+        4692133683,
+        4119215400
+      ]
+    },
+    {
+      "weights": 1001,
+      "edits": 1,
+      "rows": 1,
+      "scenario": "miss",
+      "branches": 1001,
+      "candidate_patches": 6006,
+      "median_us": 544.283,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        472596,
+        544283,
+        572126
+      ]
+    },
+    {
+      "weights": 1001,
+      "edits": 1,
+      "rows": 17,
+      "scenario": "miss",
+      "branches": 1001,
+      "candidate_patches": 6006,
+      "median_us": 864.629,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        860358,
+        954256,
+        864629
+      ]
+    },
+    {
+      "weights": 1001,
+      "edits": 1,
+      "rows": 289,
+      "scenario": "miss",
+      "branches": 1001,
+      "candidate_patches": 6006,
+      "median_us": 8372.74,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        8605280,
+        8372740,
+        8077184
+      ]
+    },
+    {
+      "weights": 1001,
+      "edits": 2,
+      "rows": 1,
+      "scenario": "miss",
+      "branches": 3004001,
+      "candidate_patches": 18024006,
+      "median_us": 208595.349,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        208595349,
+        184383649,
+        286780599
+      ]
+    },
+    {
+      "weights": 1001,
+      "edits": 2,
+      "rows": 17,
+      "scenario": "miss",
+      "branches": 3004001,
+      "candidate_patches": 18024006,
+      "median_us": 1612753.001,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        1605320216,
+        1846592285,
+        1612753001
+      ]
+    },
+    {
+      "weights": 1001,
+      "edits": 2,
+      "rows": 289,
+      "scenario": "miss",
+      "branches": 3004001,
+      "candidate_patches": 18024006,
+      "median_us": 28649343.478,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        28649343478,
+        28256636063,
+        35665810015
+      ]
+    },
+    {
+      "weights": 1001,
+      "edits": 2,
+      "rows": 289,
+      "scenario": "first",
+      "median_us": 1498.393,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        1482967,
+        1498393,
+        1722925
+      ]
+    },
+    {
+      "weights": 1001,
+      "edits": 2,
+      "rows": 289,
+      "scenario": "last",
+      "median_us": 29078292.389,
+      "peak_rss_kib": 384,
+      "wall_ns": [
+        27017003462,
+        29078292389,
+        29990888042
+      ]
+    }
+  ]
+}
