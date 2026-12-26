@@ -1,0 +1,102 @@
+warning: Git tree '[local checkout]/rewrite-in-rattle' is dirty
+building '/nix/store/bf5gkwkdvz2rsky98l1mnj7yja5nyfh4-nix-shell-env.drv'...
+python3 scripts/toolchain.py compare
+{
+  "revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "expected": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "source_matches": true,
+  "antt": "/nix/store/mqmlzjwwrkhbsncc037f99jbsazcblsp-antt-3237c1496bb7566637d2bacf51c67d8c984d4e56/bin/antt",
+  "antt_core": "/nix/store/mqmlzjwwrkhbsncc037f99jbsazcblsp-antt-3237c1496bb7566637d2bacf51c67d8c984d4e56/bin/antt-core",
+  "bazel": "/nix/store/ma31nlzf1xaqw66m1hkjjl0y2j4an5wc-bazelisk-1.29.0/bin/bazelisk",
+  "compiler": "/nix/store/m88mii5zqqgjry0jnrd82m9qcssvp20a-rattle-3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/build/rattle"
+}
+python3 scripts/examples.py compare
+OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
+Computing main repo mapping:
+Computing main repo mapping:
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 4 targets (8 packages loaded, 6 targets configured)
+Analyzing: 4 targets (8 packages loaded, 6 targets configured)
+
+Analyzing: 4 targets (69 packages loaded, 4510 targets configured)
+
+Analyzing: 4 targets (167 packages loaded, 8012 targets configured)
+
+Analyzing: 4 targets (177 packages loaded, 8318 targets configured)
+[1 / 1] no actions running
+INFO: Analyzed 4 targets (177 packages loaded, 8318 targets configured).
+[15 / 86] Action external/rattle+/bazel/stated_logic.hashes; 0s linux-sandbox ... (3 actions, 1 running)
+[18 / 86] Running the interface step of @rattle//library/core:core; 1s linux-sandbox ... (3 actions, 2 running)
+[19 / 86] Checking the logic of @rattle//bazel:checked_logic; 3s linux-sandbox ... (3 actions, 1 running)
+[19 / 86] Checking the logic of @rattle//bazel:checked_logic; 12s linux-sandbox ... (3 actions, 1 running)
+[19 / 86] Checking the logic of @rattle//bazel:checked_logic; 15s linux-sandbox ... (3 actions running)
+[32 / 86] Checking the logic of @rattle//bazel:checked_linux_logic; 0s linux-sandbox ... (3 actions, 2 running)
+[33 / 86] Checking the logic of @rattle//bazel:checked_linux_logic; 2s linux-sandbox ... (3 actions running)
+[37 / 86] Checking the logic of @rattle//bazel:checked_linux_logic; 3s linux-sandbox ... (3 actions running)
+[38 / 86] Checking the logic of @rattle//bazel:checked_linux_logic; 5s linux-sandbox ... (2 actions running)
+[39 / 86] Checking the contracts of @rattle//library/core:core; 7s linux-sandbox
+[39 / 86] Checking the contracts of @rattle//library/core:core; 17s linux-sandbox
+[40 / 86] [Prepa] Checking the contracts of @rattle//library/global:global ... (3 actions, 0 running)
+[43 / 86] Checking the contracts of @rattle//library/os:os; 1s linux-sandbox ... (3 actions, 2 running)
+[45 / 86] Checking the theorem of @rattle//library/core:core; 2s linux-sandbox ... (3 actions, 2 running)
+[47 / 86] Checking the theorem of @rattle//library/core:core; 3s linux-sandbox ... (3 actions, 2 running)
+[47 / 86] Checking the theorem of @rattle//library/core:core; 4s linux-sandbox ... (3 actions running)
+[48 / 86] Checking the theorem of @rattle//library/core:core; 6s linux-sandbox ... (3 actions running)
+[49 / 86] Checking the theorem of @rattle//library/core:core; 10s linux-sandbox ... (3 actions, 2 running)
+[49 / 86] Checking the theorem of @rattle//library/core:core; 11s linux-sandbox ... (3 actions running)
+[50 / 86] Checking the theorem of @rattle//library/core:core; 13s linux-sandbox ... (3 actions running)
+[51 / 86] Checking the theorem of @rattle//library/core:core; 17s linux-sandbox ... (3 actions, 2 running)
+[52 / 86] Checking the theorem of @rattle//library/core:core; 19s linux-sandbox ... (3 actions running)
+[54 / 86] Checking the theorem of @rattle//library/core:core; 20s linux-sandbox ... (3 actions, 2 running)
+[55 / 86] Checking the theorem of @rattle//library/core:core; 22s linux-sandbox ... (3 actions running)
+[56 / 86] Checking the theorem of @rattle//library/core:core; 25s linux-sandbox ... (3 actions, 2 running)
+[56 / 86] Checking the theorem of @rattle//library/core:core; 27s linux-sandbox ... (3 actions, 2 running)
+[56 / 86] Checking the theorem of @rattle//library/core:core; 37s linux-sandbox ... (3 actions, 2 running)
+[56 / 86] Checking the theorem of @rattle//library/core:core; 39s linux-sandbox ... (3 actions running)
+[58 / 86] Checking the theorem of @rattle//library/core:core; 40s linux-sandbox ... (3 actions running)
+[59 / 86] Checking the theorem of @rattle//library/core:core; 43s linux-sandbox ... (3 actions, 2 running)
+[59 / 86] Checking the theorem of @rattle//library/core:core; 44s linux-sandbox ... (3 actions running)
+[59 / 86] Checking the theorem of @rattle//library/core:core; 54s linux-sandbox ... (3 actions running)
+[60 / 86] Checking the theorem of @rattle//library/core:core; 63s linux-sandbox ... (3 actions, 2 running)
+[61 / 86] Checking the theorem of @rattle//library/core:core; 65s linux-sandbox ... (2 actions running)
+[61 / 86] Checking the theorem of @rattle//library/core:core; 75s linux-sandbox ... (2 actions running)
+[61 / 86] Checking the theorem of @rattle//library/core:core; 105s linux-sandbox ... (2 actions running)
+[63 / 86] Checking the theorem of @rattle//library/core:core; 106s linux-sandbox ... (3 actions running)
+[64 / 86] Checking the theorem of @rattle//library/core:core; 111s linux-sandbox ... (3 actions, 2 running)
+[66 / 86] Checking the theorem of @rattle//library/core:core; 112s linux-sandbox ... (3 actions, 2 running)
+[66 / 86] Checking the theorem of @rattle//library/core:core; 113s linux-sandbox ... (3 actions, 2 running)
+[66 / 86] Checking the theorem of @rattle//library/core:core; 120s linux-sandbox ... (3 actions running)
+[67 / 86] Checking the theorem of @rattle//library/core:core; 122s linux-sandbox ... (3 actions, 2 running)
+[67 / 86] Checking the theorem of @rattle//library/core:core; 132s linux-sandbox ... (3 actions, 2 running)
+[67 / 86] Checking the theorem of @rattle//library/core:core; 162s linux-sandbox ... (3 actions, 2 running)
+[67 / 86] Checking the theorem of @rattle//library/core:core; 222s linux-sandbox ... (3 actions, 2 running)
+[67 / 86] Checking the theorem of @rattle//library/core:core; 260s linux-sandbox ... (3 actions running)
+INFO: From Checking the theorem of @@rattle+//library/core:core:
+antt: memory is short, so some of the 12 jobs wait at times: 2921 MiB are left to take. Under `ulimit -v` or `ulimit -d` each job's stack counts as 1 GiB
+[68 / 86] Checking the theorem of @rattle//library/core:core; 261s linux-sandbox ... (3 actions running)
+[69 / 86] Checking the theorem of @rattle//library/core:core; 267s linux-sandbox ... (3 actions, 2 running)
+[70 / 86] Checking the theorem of @rattle//library/core:core; 268s linux-sandbox ... (2 actions running)
+[71 / 86] Checking the theorem of @rattle//library/std:std; 151s linux-sandbox ... (2 actions, 1 running)
+[71 / 86] Checking the theorem of @rattle//library/std:std; 152s linux-sandbox ... (2 actions running)
+[71 / 86] Checking the theorem of @rattle//library/std:std; 162s linux-sandbox ... (2 actions running)
+[72 / 86] Checking the theorem of @rattle//library/std:std; 187s linux-sandbox
+[72 / 86] Checking the theorem of @rattle//library/std:std; 198s linux-sandbox
+[72 / 86] Checking the theorem of @rattle//library/std:std; 228s linux-sandbox
+INFO: From Checking the theorem of @@rattle+//library/std:std:
+antt: memory is short, so some of the 12 jobs wait at times: 2804 MiB are left to take. Under `ulimit -v` or `ulimit -d` each job's stack counts as 1 GiB
+[73 / 86] [Prepa] Checking the verdict of //digit:digit ... (3 actions, 0 running)
+[73 / 86] Checking the verdict of //stack:stack; 1s linux-sandbox ... (3 actions running)
+[74 / 86] Checking the verdict of //stack:stack; 7s linux-sandbox ... (3 actions, 2 running)
+[82 / 86] Checking the typing of @rattle//library/std:std; 1s linux-sandbox ... (2 actions running)
+[83 / 86] Checking the typing of @rattle//library/std:std; 5s linux-sandbox ... (2 actions, 1 running)
+[85 / 86] Checking the typing of @rattle//library/std:std; 7s linux-sandbox
+INFO: Found 4 targets...
+INFO: Elapsed time: 481.772s, Critical Path: 432.06s
+INFO: 86 processes: 17 internal, 69 linux-sandbox.
+INFO: Build completed successfully, 86 total actions
+invert compare OK (2 cases)
+stack compare OK (14 cases)
+signal compare OK (6 cases)
+digit compare OK (256 cases)

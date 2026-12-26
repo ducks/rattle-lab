@@ -1,0 +1,14 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn run(x: u8) -> u8
+    requires { x < 2 }
+    ensures { result ≡ specs.run x }
+{
+    1 - x
+}
+
+#[unconfined]
+fn main() {
+    // The comparison harness supplies literal calls here.
+}

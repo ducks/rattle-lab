@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="hero-art" role="img"
+     aria-label="Rattle flag amid halftone waves. Programs, specifications, proofs." viewBox="-120 0 956 432" width="956" height="432">
+  <defs class="waves" color="#39743b">
+    <!-- The squares share a pitch and origin so the three densities nest. -->
+    <pattern id="fine" width="15" height="15" patternUnits="userSpaceOnUse">
+      <rect x="6" y="6" width="3" height="3" fill="currentColor"/>
+    </pattern>
+    <pattern id="medium" width="15" height="15" patternUnits="userSpaceOnUse">
+      <rect x="4.5" y="4.5" width="6" height="6" fill="currentColor"/>
+    </pattern>
+    <pattern id="dense" width="15" height="15" patternUnits="userSpaceOnUse">
+      <rect x="3" y="3" width="9" height="9" fill="currentColor"/>
+    </pattern>
+  </defs>
+  <g>
+    <path fill="url(#fine)" d="M-120 408 Q-75 212 41 245 C208 293 144 15 385 15 C533 15 525 137 675 73 Q778 11 850 15 V196 C719 140 618 333 456 236 C237 106 223 352 56 306 Q-23 278 -120 408 Z
+      M-63 408 C45 230 116 389 213 288 S413 210 533 283 S729 253 850 247 V362 C742 332 675 483 449 392 S234 447 98 391 Q15 343 -63 408 Z"/>
+    <path fill="url(#medium)" d="M-105 376 Q-61 225 42 255 C214 305 157 27 385 27 C528 27 540 150 680 86 Q774 25 850 27 V178 C702 143 630 310 459 219 C237 100 207 336 56 297 Q-27 271 -105 376 Z
+      M-39 391 C65 264 116 402 220 300 S413 222 533 295 S735 263 850 260 V349 C744 320 674 470 450 379 S240 436 102 379 Q16 331 -39 391 Z"/>
+    <path fill="url(#dense)" d="M-76 328 Q-39 243 43 268 C225 326 170 44 385 44 C525 44 558 166 691 98 Q778 41 850 44 V160 C708 131 633 291 462 204 C227 85 203 315 59 285 Q-25 260 -76 328 Z
+      M-8 365 C71 310 120 412 225 316 S406 240 533 310 S750 275 850 278 V331 C740 303 672 451 451 361 S251 414 107 361 Q45 334 -8 365 Z"/>
+  </g>
+  <path class="banner" fill="#102e22" d="M232 371 Q314 146 366 96 C455 90 498 91 552 120 C639 168 705 124 798 96 Q778 174 738 285 C654 354 567 399 475 351 C385 304 328 329 232 371 Z"/>
+  <g class="flag-type" fill="#faf6ed" text-anchor="middle">
+    <text class="flag-name" x="530" y="234" font-family="Turbeau, sans-serif" font-size="113" font-weight="700" textLength="337" lengthAdjust="spacingAndGlyphs">Rattle</text>
+    <g font-family="Mono, IBM Plex Mono, monospace" font-size="16.5" letter-spacing="0.8">
+      <text x="511" y="273" textLength="350" lengthAdjust="spacingAndGlyphs">PROGRAMS · SPECIFICATIONS · PROOFS</text>
+    </g>
+  </g>
+</svg>
