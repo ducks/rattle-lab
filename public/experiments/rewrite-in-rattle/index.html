@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rewrite-in-rattle · Rattle Labs — Moist Research</title><meta name="description" content="A proof-oriented toolkit for rewriting existing software in Rattle.">
+<link rel="canonical" href="https://research.getmoist.dev/rattle/experiments/rewrite-in-rattle/">
+<meta property="og:title" content="rewrite-in-rattle · Rattle Labs — Moist Research"><meta property="og:description" content="A proof-oriented toolkit for rewriting existing software in Rattle.">
+<meta property="og:url" content="https://research.getmoist.dev/rattle/experiments/rewrite-in-rattle/"><meta property="og:type" content="website">
+<meta property="og:image" content="https://research.getmoist.dev/rattle/assets/rattle-hero.png">
+<script src="../../theme.js"></script><link rel="stylesheet" href="../../style.css"><script defer src="../../lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="https://research.getmoist.dev/" class="parent"><img width="230" height="62" src="../../assets/moist-research.png" alt="Moist Research"></a>
+<span class="slash" aria-hidden="true">/</span><a href="../../" class="brand">Rattle Labs</a>
+<nav aria-label="Research"><a href="../../experiments/" aria-current="location">Experiments</a><a href="../../examples/">Examples</a><a href="../../notes/">Notes</a><a href="../../papers/">Papers</a><a href="../../about/">About</a><a class="terminal" href="https://github.com/ducks/rattle-lab" aria-label="Rattle Lab source on GitHub">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="m4 6 6 6-6 6M15 6v12"/>
+</svg></a></nav>
+<button class="theme" hidden aria-label="Dark mode" aria-pressed="false">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+<g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+</svg></button></header>
+<main id="main"><article class="sheet"><div class="heading"><p class="eyebrow">RL-001 / Rewrite</p><h1>rewrite-in-rattle</h1><p>How do we know a rewrite kept the behavior people depend on?</p></div><div class="paper"><p class="stamp">Active · Tested</p>
+    <h2>Contract</h2><p>State the allowed inputs and expected outputs before writing the replacement. For bit inversion, applying the function twice must return the original bit.</p>
+    <h2>Implementation</h2><p>The Rust CLI gives an agent a sequence of tasks, from recording the source behavior to checking the replacement. Here is the entire bit operation in Rattle.</p>
+    <pre><code>#[total]
+<b>pub</b> <b>fn</b> run(x: <b>u8</b>) -&gt; <b>u8</b>
+    <b>requires</b> { x &lt; <b>2</b> }
+    <b>ensures</b> { result ≡ specs.run x }
+{
+    <b>1</b> - x
+}</code></pre>
+    <h2>Evidence</h2><p>Across inversion, a stack, a signal and a digit parser, the toolkit records four checked AnTT models and 278 matching executable observations.</p><ul><li><a href="../../records/toolkit/main.rt.txt">toolkit/main.rt</a> <small>SHA256 3629226aa990</small></li><li><a href="../../records/toolkit/verification.log.txt">toolkit/verification.log</a> <small>SHA256 bd1a01e7d2e9</small></li><li><a href="../../records/toolkit/compiler.log.txt">toolkit/compiler.log</a> <small>SHA256 d8a34e729954</small></li><li><a href="../../records/toolkit/LICENSE.txt">toolkit/LICENSE</a> <small>SHA256 fb45384151e9</small></li></ul>
+    <h2>What we trust</h2><p>The Python references and finite input lists define the intended behavior.</p>
+    <h2>Limits</h2><p>This checks four examples. A different program needs its own contract. Even an identity function would pass the double-inversion rule alone.</p>
+    <h2>Reproduce the check</h2><p>From the <a href="https://github.com/ducks/rewrite-in-rattle">rewrite-in-rattle repository</a> on x86-64 Linux, use the pinned Nix shell. Match the local files to the linked records first.</p>
+    <pre class="commands"><code>nix develop .#proofs -c bash -ec 'make test
+make proofs'</code></pre>
+    
+    <p class="meta">2a0c2486f2c4407f95af928612327394fdd66713<br>Rattle / AnTT 3237c1496bb7566637d2bacf51c67d8c984d4e56<br>Reviewed 2026-12-25</p>
+    <h2>Related experiments</h2><a class="row" href="../../experiments/binary-search/"><span class="eyebrow">RL-002 / Verify</span>
+    <strong>Binary Search →</strong><span>Proving which match a search returns when keys repeat.</span>
+    <small>Completed run · Mechanically proven (model)</small></a><a class="row" href="../../experiments/proof-first-engineering/"><span class="eyebrow">RL-004 / Engineering²</span>
+    <strong>Proof-First Engineering →</strong><span>How formal guarantees change the way we build, test and iterate.</span>
+    <small>Active · Tested</small></a></div></article></main>
+<footer><a href="https://research.getmoist.dev/">← Moist Research</a><p>Rattle Labs is an independent Moist Research project and is not affiliated with Anthropic. Third-party project names are used descriptively.</p><a href="https://github.com/ducks/rattle-lab">Source ↗</a></footer></body></html>

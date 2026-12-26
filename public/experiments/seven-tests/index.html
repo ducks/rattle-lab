@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Seventh Test · Rattle Labs — Moist Research</title><meta name="description" content="Six indispensable answers still leave twelve wrong pictures in play.">
+<link rel="canonical" href="https://research.getmoist.dev/rattle/experiments/seven-tests/">
+<meta property="og:title" content="The Seventh Test · Rattle Labs — Moist Research"><meta property="og:description" content="Six indispensable answers still leave twelve wrong pictures in play.">
+<meta property="og:url" content="https://research.getmoist.dev/rattle/experiments/seven-tests/"><meta property="og:type" content="website">
+<meta property="og:image" content="https://research.getmoist.dev/rattle/assets/rattle-hero.png">
+<script src="../../theme.js"></script><link rel="stylesheet" href="../../style.css"><script defer src="../../lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="https://research.getmoist.dev/" class="parent"><img width="230" height="62" src="../../assets/moist-research.png" alt="Moist Research"></a>
+<span class="slash" aria-hidden="true">/</span><a href="../../" class="brand">Rattle Labs</a>
+<nav aria-label="Research"><a href="../../experiments/" aria-current="location">Experiments</a><a href="../../examples/">Examples</a><a href="../../notes/">Notes</a><a href="../../papers/">Papers</a><a href="../../about/">About</a><a class="terminal" href="https://github.com/ducks/rattle-lab" aria-label="Rattle Lab source on GitHub">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="m4 6 6 6-6 6M15 6v12"/>
+</svg></a></nav>
+<button class="theme" hidden aria-label="Dark mode" aria-pressed="false">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+<g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+</svg></button></header>
+<main id="main"><article class="sheet"><div class="heading"><p class="eyebrow">RL-005 / Verify</p><h1>The Seventh Test</h1><p>How many dots must you reveal to force someone to draw the same picture?</p></div><div class="paper"><p class="stamp">Reproduction · Tested</p>
+    <h2>Contract</h2><p>Choose two straight lines on a four-by-four grid. For each line keep one side, including the boundary. A dot is lit only if both sides contain it. Identify the picture, even if several pairs of lines can draw it.</p><p><a href="https://arxiv.org/abs/1502.04340">Zamaraeva, Example 5 ↗</a> · <a href="../../examples/">Play the grid →</a></p>
+    <h2>Implementation</h2><p>We reproduced Example 5 from Elena Zamaraeva’s work on teaching sets. The code lists the ways a line can divide the grid and intersects pairs. Each bit represents one dot.</p>
+    <pre><code><b>def</b> inequalities():
+    &quot;&quot;&quot;Find small integer witnesses. Completeness is checked separately.&quot;&quot;&quot;
+    result = {}
+    <b>for</b> a, b <b>in</b> sorted(product(range(-<b>6</b>, <b>7</b>), repeat=<b>2</b>), key=lambda t: sum(map(abs, t))):
+        scores = [a * x + b * y <b>for</b> x, y <b>in</b> GRID]
+        <b>for</b> c <b>in</b> sorted({min(scores) - <b>1</b>, *scores}):
+            result.setdefault(
+                sum(<b>1</b> &lt;&lt; i <b>for</b> i, z <b>in</b> enumerate(scores) <b>if</b> z &lt;= c), [a, b, c]
+            )
+    <b>return</b> result</code></pre>
+    <h2>Evidence</h2><p>174 single-line patterns give 1,620 distinct intersections. Six required labels leave the target and twelve rivals. Either of two more labels isolates the target. The checker rejected the claim that six suffice.</p><ul><li><a href="../../records/solver/threshold.py.txt">solver/threshold.py</a> <small>SHA256 0c032d7fa04f</small></li><li><a href="../../records/solver/threshold.json.txt">solver/threshold.json</a> <small>SHA256 8921ca8fe041</small></li><li><a href="../../records/solver/threshold.log.txt">solver/threshold.log</a> <small>SHA256 fcf4895dfb04</small></li><li><a href="../../records/docs/threshold.md.txt">docs/threshold.md</a> <small>SHA256 562a0473a53a</small></li></ul>
+    <h2>What we trust</h2><p>The grid encoding and Python enumeration connect the finite checker input to the geometry.</p>
+    <h2>Limits</h2><p>The count depends on which pictures are allowed. The finite check does not prove a general result about arbitrary networks.</p>
+    <h2>Reproduce the check</h2><p>From the <a href="https://github.com/ducks/rattle-lab">rattle-lab repository</a> on x86-64 Linux, use the pinned Nix shell. Match the local files to the linked records first.</p>
+    <pre class="commands"><code>nix develop . -c bash -ec 'make threshold'</code></pre>
+    
+    <p class="meta">Lab snapshot · see file hashes below<br>Rattle / AnTT 3237c1496bb7566637d2bacf51c67d8c984d4e56<br>Reviewed 2026-12-25</p>
+    <h2>Related experiments</h2><a class="row" href="../../experiments/last-change/"><span class="eyebrow">RL-006 / Weight space</span>
+    <strong>The Last Change →</strong><span>Can nearby weights predict when a test suite stops growing?</span>
+    <small>Exploratory · Tested</small></a><a class="row" href="../../experiments/weight-patches/"><span class="eyebrow">RL-003 / Weight space</span>
+    <strong>Weight Patches →</strong><span>Repairing neural network behavior with a single parameter edit.</span>
+    <small>Completed run · Mechanically proven (model)</small></a></div></article></main>
+<footer><a href="https://research.getmoist.dev/">← Moist Research</a><p>Rattle Labs is an independent Moist Research project and is not affiliated with Anthropic. Third-party project names are used descriptively.</p><a href="https://github.com/ducks/rattle-lab">Source ↗</a></footer></body></html>

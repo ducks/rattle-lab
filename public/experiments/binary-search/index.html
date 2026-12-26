@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Search · Rattle Labs — Moist Research</title><meta name="description" content="Proving which match a search returns when keys repeat.">
+<link rel="canonical" href="https://research.getmoist.dev/rattle/experiments/binary-search/">
+<meta property="og:title" content="Binary Search · Rattle Labs — Moist Research"><meta property="og:description" content="Proving which match a search returns when keys repeat.">
+<meta property="og:url" content="https://research.getmoist.dev/rattle/experiments/binary-search/"><meta property="og:type" content="website">
+<meta property="og:image" content="https://research.getmoist.dev/rattle/assets/rattle-hero.png">
+<script src="../../theme.js"></script><link rel="stylesheet" href="../../style.css"><script defer src="../../lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="https://research.getmoist.dev/" class="parent"><img width="230" height="62" src="../../assets/moist-research.png" alt="Moist Research"></a>
+<span class="slash" aria-hidden="true">/</span><a href="../../" class="brand">Rattle Labs</a>
+<nav aria-label="Research"><a href="../../experiments/" aria-current="location">Experiments</a><a href="../../examples/">Examples</a><a href="../../notes/">Notes</a><a href="../../papers/">Papers</a><a href="../../about/">About</a><a class="terminal" href="https://github.com/ducks/rattle-lab" aria-label="Rattle Lab source on GitHub">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="m4 6 6 6-6 6M15 6v12"/>
+</svg></a></nav>
+<button class="theme" hidden aria-label="Dark mode" aria-pressed="false">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+<g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+</svg></button></header>
+<main id="main"><article class="sheet"><div class="heading"><p class="eyebrow">RL-002 / Verify</p><h1>Binary Search</h1><p>If two entries match, can a search quietly return the wrong one?</p></div><div class="paper"><p class="stamp">Completed run · Mechanically proven · model only</p>
+    <h2>Contract</h2><p>For a nondecreasing sequence of bytes, return the first matching index or the sequence length if absent. The model must terminate for every finite length.</p>
+    <h2>Implementation</h2><p>The search cuts the remaining interval in half. On equality it keeps looking to the left. The distance between the two ends decreases on every step.</p>
+    <pre><code>#[total]
+<b>pub</b> <b>fn</b> run(xs: &amp;[<b>u8</b>], key: <b>u8</b>) -&gt; <b>usize</b>
+    <b>requires</b> { specs.ordered <b>0</b> xs.now ≡ true }
+    <b>ensures</b> { result ≡ specs.run (λ i. get_or xs.now i <b>0</b>) (length xs.now) key }
+{
+    <b>let</b> <b>mut</b> lo = <b>0</b>;
+    <b>let</b> <b>mut</b> hi = xs.len();
+    <b>while</b> lo &lt; hi {
+        <b>let</b> mid = lo + (hi - lo) / <b>2</b>;
+        <b>if</b> xs[mid] &lt; key { lo = mid + <b>1</b>; } <b>else</b> { hi = mid; }
+    }
+    <b>if</b> lo &lt; xs.len() &amp;&amp; xs[lo] == key { lo } <b>else</b> { xs.len() }
+}</code></pre>
+    <h2>Evidence</h2><p>AnTT and antt-core checked the model’s bounds, first match, absence and termination. Claiming index 1 for two identical matching keys failed. The model replay includes 173 concrete equalities. Separately, the compiler accepted the run contract and the binary matched all 191 observations.</p><ul><li><a href="../../records/examples/search/src/main.rt.txt">examples/search/src/main.rt</a> <small>SHA256 d027c51f6b2f</small></li><li><a href="../../records/examples/search/specs/Lib.antt.txt">examples/search/specs/Lib.antt</a> <small>SHA256 a75076479771</small></li><li><a href="../../records/examples/search/Property.antt.txt">examples/search/Property.antt</a> <small>SHA256 26eb0dd4269c</small></li><li><a href="../../records/examples/search/Reject.antt.txt">examples/search/Reject.antt</a> <small>SHA256 2c55526f8c19</small></li><li><a href="../../records/examples/search/artifacts/checker.log.txt">examples/search/artifacts/checker.log</a> <small>SHA256 26884bfa9b4f</small></li><li><a href="../../records/docs/toolchain.md.txt">docs/toolchain.md</a> <small>SHA256 e472f69e75fd</small></li><li><a href="../../records/examples/search/artifacts/binary.log.txt">examples/search/artifacts/binary.log</a> <small>SHA256 55779e720e59</small></li><li><a href="../../records/examples/search/artifacts/verification.md.txt">examples/search/artifacts/verification.md</a> <small>SHA256 47fb4cdb88e6</small></li></ul>
+    <h2>What we trust</h2><p>Sorted input, the mapping from a byte slice to the model’s index function, and the pinned checker with native natural numbers.</p>
+    <h2>Limits</h2><p>The theorem concerns the mathematical search. The 18 longer fixtures enter executable comparisons only. The harness and compiler were not independently verified.</p>
+    <h2>Reproduce the check</h2><p>From the <a href="https://github.com/ducks/rattle-lab">rattle-lab repository</a> on x86-64 Linux, use the pinned Nix shell. Match the local files to the linked records first.</p>
+    <pre class="commands"><code>nix develop . -c bash -ec 'python3 scripts/lab.py test search
+python3 scripts/lab.py prove search'</code></pre>
+    <p>Executable comparisons require a separate compiler bootstrap. See the linked toolchain instructions before running <code>make compare</code>.</p>
+    <p class="meta">Lab snapshot · see file hashes below<br>Rattle / AnTT 3237c1496bb7566637d2bacf51c67d8c984d4e56<br>Reviewed 2026-12-25</p>
+    <h2>Related experiments</h2><a class="row" href="../../experiments/proof-first-engineering/"><span class="eyebrow">RL-004 / Engineering²</span>
+    <strong>Proof-First Engineering →</strong><span>How formal guarantees change the way we build, test and iterate.</span>
+    <small>Active · Tested</small></a><a class="row" href="../../experiments/rewrite-in-rattle/"><span class="eyebrow">RL-001 / Rewrite</span>
+    <strong>rewrite-in-rattle →</strong><span>A proof-oriented toolkit for rewriting existing software in Rattle.</span>
+    <small>Active · Tested</small></a></div></article></main>
+<footer><a href="https://research.getmoist.dev/">← Moist Research</a><p>Rattle Labs is an independent Moist Research project and is not affiliated with Anthropic. Third-party project names are used descriptively.</p><a href="https://github.com/ducks/rattle-lab">Source ↗</a></footer></body></html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight Patches · Rattle Labs — Moist Research</title><meta name="description" content="Repairing neural network behavior with a single parameter edit.">
+<link rel="canonical" href="https://research.getmoist.dev/rattle/experiments/weight-patches/">
+<meta property="og:title" content="Weight Patches · Rattle Labs — Moist Research"><meta property="og:description" content="Repairing neural network behavior with a single parameter edit.">
+<meta property="og:url" content="https://research.getmoist.dev/rattle/experiments/weight-patches/"><meta property="og:type" content="website">
+<meta property="og:image" content="https://research.getmoist.dev/rattle/assets/rattle-hero.png">
+<script src="../../theme.js"></script><link rel="stylesheet" href="../../style.css"><script defer src="../../lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="https://research.getmoist.dev/" class="parent"><img width="230" height="62" src="../../assets/moist-research.png" alt="Moist Research"></a>
+<span class="slash" aria-hidden="true">/</span><a href="../../" class="brand">Rattle Labs</a>
+<nav aria-label="Research"><a href="../../experiments/" aria-current="location">Experiments</a><a href="../../examples/">Examples</a><a href="../../notes/">Notes</a><a href="../../papers/">Papers</a><a href="../../about/">About</a><a class="terminal" href="https://github.com/ducks/rattle-lab" aria-label="Rattle Lab source on GitHub">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="m4 6 6 6-6 6M15 6v12"/>
+</svg></a></nav>
+<button class="theme" hidden aria-label="Dark mode" aria-pressed="false">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+<g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+</svg></button></header>
+<main id="main"><article class="sheet"><div class="heading"><p class="eyebrow">RL-003 / Weight space</p><h1>Weight Patches</h1><p>Can we fix a tiny network and show exactly which answers stayed the same?</p></div><div class="paper"><p class="stamp">Completed run · Mechanically proven · model only</p>
+    <h2>Contract</h2><p>Change one of five numbers in a single-unit network. For inputs u and v from 0 to 16, keep zero cost when v ≤ u. Otherwise charge six times the gap minus three.</p>
+    <h2>Implementation</h2><p>A weight scales a signal. A bias shifts the point where the unit starts responding. This Ollo repair changes the bias. The Rattle version below computes the repaired cost using unsigned arithmetic.</p>
+    <pre><code>#[total]
+<b>pub</b> <b>fn</b> run(u: <b>u8</b>, v: <b>u8</b>) -&gt; <b>u8</b>
+    <b>requires</b> { u ≤ <b>16</b> }
+    <b>requires</b> { v ≤ <b>16</b> }
+    <b>ensures</b> { result ≡ specs.run u v }
+{
+    <b>let</b> drive = <b>2</b> * v;
+    <b>let</b> threshold = <b>2</b> * u + <b>1</b>;
+    <b>if</b> drive &gt; threshold { <b>3</b> * (drive - threshold) } <b>else</b> { <b>0</b> }
+}</code></pre>
+    <h2>Evidence</h2><p>AnTT and antt-core checked the two parameter records, one-edit budget, preservation, repair and bound of 93 in the model. A substituted scale failed. The compiled run matched 289 observations. Of those, 153 stayed unchanged and 136 were repaired.</p><ul><li><a href="../../records/examples/patch/src/main.rt.txt">examples/patch/src/main.rt</a> <small>SHA256 59e50b0467c9</small></li><li><a href="../../records/examples/patch/specs/Lib.antt.txt">examples/patch/specs/Lib.antt</a> <small>SHA256 78c7ea03a536</small></li><li><a href="../../records/examples/patch/Property.antt.txt">examples/patch/Property.antt</a> <small>SHA256 af2e7f477658</small></li><li><a href="../../records/examples/patch/Reject.antt.txt">examples/patch/Reject.antt</a> <small>SHA256 abbc455a8d07</small></li><li><a href="../../records/examples/patch/artifacts/checker.log.txt">examples/patch/artifacts/checker.log</a> <small>SHA256 efe6992873b1</small></li><li><a href="../../records/docs/toolchain.md.txt">docs/toolchain.md</a> <small>SHA256 e472f69e75fd</small></li><li><a href="../../records/examples/patch/artifacts/binary.log.txt">examples/patch/artifacts/binary.log</a> <small>SHA256 75abf01bf7f3</small></li><li><a href="../../records/examples/patch/artifacts/verification.md.txt">examples/patch/artifacts/verification.md</a> <small>SHA256 2ec3930b1b67</small></li><li><a href="../../records/examples/patch/artifacts/rejection.log.txt">examples/patch/artifacts/rejection.log</a> <small>SHA256 f73dae65c07e</small></li></ul>
+    <h2>What we trust</h2><p>The signed Ollo adapter, input shift, fixed network shape and mapping of parameters into the model are trusted.</p>
+    <h2>Limits</h2><p>The result covers these exact parameters and this domain. It gives no guarantee about other networks or floating-point inference.</p>
+    <h2>Reproduce the check</h2><p>From the <a href="https://github.com/ducks/rattle-lab">rattle-lab repository</a> on x86-64 Linux, use the pinned Nix shell. Match the local files to the linked records first.</p>
+    <pre class="commands"><code>nix develop . -c bash -ec 'python3 scripts/lab.py test patch
+python3 scripts/lab.py prove patch'</code></pre>
+    <p>Executable comparisons require a separate compiler bootstrap. See the linked toolchain instructions before running <code>make compare</code>.</p>
+    <p class="meta">Lab snapshot · see file hashes below<br>Rattle / AnTT 3237c1496bb7566637d2bacf51c67d8c984d4e56<br>Reviewed 2026-12-25</p>
+    <h2>Related experiments</h2><a class="row" href="../../experiments/seven-tests/"><span class="eyebrow">RL-005 / Verify</span>
+    <strong>The Seventh Test →</strong><span>Six indispensable answers still leave twelve wrong pictures in play.</span>
+    <small>Reproduction · Tested</small></a><a class="row" href="../../experiments/last-change/"><span class="eyebrow">RL-006 / Weight space</span>
+    <strong>The Last Change →</strong><span>Can nearby weights predict when a test suite stops growing?</span>
+    <small>Exploratory · Tested</small></a></div></article></main>
+<footer><a href="https://research.getmoist.dev/">← Moist Research</a><p>Rattle Labs is an independent Moist Research project and is not affiliated with Anthropic. Third-party project names are used descriptively.</p><a href="https://github.com/ducks/rattle-lab">Source ↗</a></footer></body></html>

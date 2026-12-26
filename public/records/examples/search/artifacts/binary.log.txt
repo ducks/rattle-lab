@@ -1,0 +1,6 @@
+search source observations 191
+compiler f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+INFO: Analyzed 6 targets (179 packages loaded, 8329 targets configured).
+INFO: Elapsed time: 586.218s, Critical Path: 401.16s
+INFO: Build completed successfully, 104 total actions
+search binary matched 191 sha256 619a2f4eb66bd65955ed855a3f92dafc614431fbaf16c161c68cf46c65a3bac8

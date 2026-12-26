@@ -1,0 +1,7 @@
+compiler f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+error: `run` has goals that its tactic doesn't prove
+    goal returns, line 11 : ⟦result ≡ specs.run u v⟧ where u = args.u, v = args.v, result = if-drive-threshold.value
+found 1 error
+Target //patch:patch failed to build
+INFO: 4 processes: 52 action cache hit, 2 internal, 2 linux-sandbox.
+Rattle left the mutated patch return obligation open.

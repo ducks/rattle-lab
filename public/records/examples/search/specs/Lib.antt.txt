@@ -1,0 +1,71 @@
+from std.List use List, [], ◌∷◌
+from native.List use length, get_or
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌
+from native.Bool use ltb, eqb, leb
+from std.Bool use cond, Bool, true, ◌&&◌
+from std.Path use refl, ◌≡◌
+
+abbrev pub sorted : (ℕ → ℕ) → ℕ → Type 0
+sorted f n = (i j : ℕ) → i ≤ j → j < n → f i ≤ f j
+
+abbrev mid : ℕ → ℕ → ℕ
+mid l h = l + (h - l) / 2
+
+abbrev pub lower : ℕ → (ℕ → ℕ) → ℕ → ℕ → ℕ → ℕ
+lower zero f k l h = l
+lower (suc fuel) f k l h =
+  cond (ltb l h)
+    (cond (ltb (f (mid l h)) k)
+      (lower fuel f k (suc (mid l h)) h)
+      (lower fuel f k l (mid l h))) l
+
+abbrev pub answer : (ℕ → ℕ) → ℕ → ℕ → ℕ → ℕ
+answer f n k p = cond (ltb p n) (cond (eqb (f p) k) p n) n
+
+abbrev pub run : (ℕ → ℕ) → ℕ → ℕ → ℕ
+run f n k = answer f n k (lower n f k 0 n)
+pub bounds : (fuel : ℕ) (f : ℕ → ℕ) (k l h : ℕ) → l ≤ h → h ≤ l + fuel →
+  (l ≤ lower fuel f k l h) × (lower fuel f k l h ≤ h)
+bounds zero f k l h a b = (omega, omega)
+bounds (suc fuel) f k l h a b = grind (bounds fuel f k (suc (mid l h)) h, bounds fuel f k l (mid l h))
+
+-- Every in-range probe lies on the correct side of the cut.
+pub partition : (fuel : ℕ) (f : ℕ → ℕ) (n k l h i : ℕ) → sorted f n →
+  l ≤ i → i < h → h ≤ n → h ≤ l + fuel →
+  (i < lower fuel f k l h → f i < k) × (lower fuel f k l h ≤ i → k ≤ f i)
+partition zero f n k l h i s a b c d = absurd omega
+partition (suc fuel) f n k l h i s a b c d =
+  grind (s i (mid l h), s (mid l h) i,
+    bounds fuel f k (suc (mid l h)) h, bounds fuel f k l (mid l h),
+    partition fuel f n k (suc (mid l h)) h i s,
+    partition fuel f n k l (mid l h) i s)
+
+
+abbrev pub ordered : ℕ → List ℕ → Bool
+ordered p [] = true
+ordered p (x ∷ xs) = leb p x && ordered x xs
+
+pub floor : (p : ℕ) (xs : List ℕ) (i : ℕ) →
+  ordered p xs ≡ true → i < length xs → p ≤ get_or xs i 0
+floor p [] i h b = absurd omega
+floor p (x ∷ xs) zero h b = grind
+floor p (x ∷ xs) (suc i) h b = grind (floor x xs i)
+
+pub monotone : (p : ℕ) (xs : List ℕ) → ordered p xs ≡ true →
+  sorted (λ i. get_or xs i 0) (length xs)
+monotone p [] h i j a b = absurd omega
+monotone p (x ∷ xs) h zero zero a b = omega
+monotone p (x ∷ xs) h zero (suc j) a b = grind (floor x xs j)
+monotone p (x ∷ xs) h (suc i) zero a b = absurd omega
+monotone p (x ∷ xs) h (suc i) (suc j) a b = monotone x xs grind i j omega omega
+
+abbrev pub cut : List ℕ → ℕ → ℕ
+cut xs k = lower (length xs) (λ i. get_or xs i 0) k 0 (length xs)
+
+pub cutBound : (xs : List ℕ) (k : ℕ) → cut xs k ≤ length xs
+cutBound xs k = (bounds (length xs) (λ i. get_or xs i 0) k 0 (length xs) omega omega).1
+
+pub cutLaw : (xs : List ℕ) (k i : ℕ) → ordered 0 xs ≡ true → i < length xs →
+  (i < cut xs k → get_or xs i 0 < k) × (cut xs k ≤ i → k ≤ get_or xs i 0)
+cutLaw xs k i h b = partition (length xs) (λ j. get_or xs j 0) (length xs) k 0 (length xs) i
+  (monotone 0 xs h) omega b omega omega

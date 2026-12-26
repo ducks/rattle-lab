@@ -1,0 +1,41 @@
+name: Publish Rattle Labs
+on:
+  push:
+    branches: [gh-pages]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: rattle-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Restore web fonts and verify the reviewed project
+        working-directory: public
+        env:
+          BOLD: ${{ secrets.TURBEAU_BOLD }}
+          SEMIBOLD: ${{ secrets.TURBEAU_SEMIBOLD }}
+        run: |
+          printf %s "$BOLD" | base64 --decode > assets/Turbeau-Bold.woff2
+          printf %s "$SEMIBOLD" | base64 --decode > assets/Turbeau-Semibold.woff2
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          files = {str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+                   for path in pathlib.Path(".").rglob("*")
+                   if path.is_file() and path.name != "project.json"}
+          assert files == json.loads(pathlib.Path("project.json").read_text())["files"]
+          PY
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

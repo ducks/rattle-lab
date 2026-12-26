@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Change · Rattle Labs — Moist Research</title><meta name="description" content="Can nearby weights predict when a test suite stops growing?">
+<link rel="canonical" href="https://research.getmoist.dev/rattle/experiments/last-change/">
+<meta property="og:title" content="The Last Change · Rattle Labs — Moist Research"><meta property="og:description" content="Can nearby weights predict when a test suite stops growing?">
+<meta property="og:url" content="https://research.getmoist.dev/rattle/experiments/last-change/"><meta property="og:type" content="website">
+<meta property="og:image" content="https://research.getmoist.dev/rattle/assets/rattle-hero.png">
+<script src="../../theme.js"></script><link rel="stylesheet" href="../../style.css"><script defer src="../../lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a href="https://research.getmoist.dev/" class="parent"><img width="230" height="62" src="../../assets/moist-research.png" alt="Moist Research"></a>
+<span class="slash" aria-hidden="true">/</span><a href="../../" class="brand">Rattle Labs</a>
+<nav aria-label="Research"><a href="../../experiments/" aria-current="location">Experiments</a><a href="../../examples/">Examples</a><a href="../../notes/">Notes</a><a href="../../papers/">Papers</a><a href="../../about/">About</a><a class="terminal" href="https://github.com/ducks/rattle-lab" aria-label="Rattle Lab source on GitHub">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="m4 6 6 6-6 6M15 6v12"/>
+</svg></a></nav>
+<button class="theme" hidden aria-label="Dark mode" aria-pressed="false">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+<g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+</svg></button></header>
+<main id="main"><article class="sheet"><div class="heading"><p class="eyebrow">RL-006 / Weight space</p><h1>The Last Change</h1><p>As we enlarge the input grid, when does the minimum number of tests stop changing?</p></div><div class="paper"><p class="stamp">Exploratory · Tested</p>
+    <h2>Contract</h2><p>Predict the last change on eight nested squares with sides 3 through 17. Count a forecast as correct only when it names the exact sampled side.</p>
+    <h2>Implementation</h2><p>We first tried changing up to two parameters near the target. A follow-up rule also uses evidence from smaller grids and can decline to predict. The function below checks whether rival networks still force the same test count.</p>
+    <pre><code><b>def</b> survives(target, rivals, cost):
+    labels = [evaluate(target, *p) <b>for</b> p <b>in</b> GRID]
+    conflicts = []
+    <b>for</b> rival <b>in</b> rivals:
+        d = sum(<b>1</b> &lt;&lt; i <b>for</b> i, p <b>in</b> enumerate(GRID) <b>if</b> evaluate(rival, *p) != labels[i])
+        conflicts.append(list(bits(d)))
+    <b>return</b> minimum(conflicts) == cost</code></pre>
+    <h2>Evidence</h2><p>The first forecast got 3 of 24 cases right. On a separate stress set of 24 distinct nonconstant targets the cautious rule gave seven correct answers and declined the other 17. AnTT checked target outputs. A Rust sweep tested the suites.</p><ul><li><a href="../../records/solver/plateau_filter.py.txt">solver/plateau_filter.py</a> <small>SHA256 38425fa58a69</small></li><li><a href="../../records/docs/plateau.md.txt">docs/plateau.md</a> <small>SHA256 475c9acfc8db</small></li><li><a href="../../records/docs/plateau-protocol.md.txt">docs/plateau-protocol.md</a> <small>SHA256 9054f293cd85</small></li><li><a href="../../records/solver/plateau.log.txt">solver/plateau.log</a> <small>SHA256 3191ab7e5afb</small></li><li><a href="../../records/solver/plateau.rs.txt">solver/plateau.rs</a> <small>SHA256 08435b69a44f</small></li><li><a href="../../records/solver/plateau.py.txt">solver/plateau.py</a> <small>SHA256 a6c7a7538674</small></li></ul>
+    <h2>What we trust</h2><p>Two hidden layers of width two. Each of 15 parameters takes one of three values. We trust the enumeration and scoring code.</p>
+    <h2>Limits</h2><p>Seven answers leave most cases unresolved. The two batches differ. No result establishes stability beyond side 17 or proves the forecasting rule.</p>
+    <h2>Reproduce the check</h2><p>From the <a href="https://github.com/ducks/rattle-lab">rattle-lab repository</a> on x86-64 Linux, use the pinned Nix shell. Match the local files to the linked records first.</p>
+    <pre class="commands"><code>nix develop . -c bash -ec 'make plateau'</code></pre>
+    
+    <p class="meta">Lab snapshot · see file hashes below<br>Rattle / AnTT 3237c1496bb7566637d2bacf51c67d8c984d4e56<br>Reviewed 2026-12-25</p>
+    <h2>Related experiments</h2><a class="row" href="../../experiments/weight-patches/"><span class="eyebrow">RL-003 / Weight space</span>
+    <strong>Weight Patches →</strong><span>Repairing neural network behavior with a single parameter edit.</span>
+    <small>Completed run · Mechanically proven (model)</small></a><a class="row" href="../../experiments/seven-tests/"><span class="eyebrow">RL-005 / Verify</span>
+    <strong>The Seventh Test →</strong><span>Six indispensable answers still leave twelve wrong pictures in play.</span>
+    <small>Reproduction · Tested</small></a></div></article></main>
+<footer><a href="https://research.getmoist.dev/">← Moist Research</a><p>Rattle Labs is an independent Moist Research project and is not affiliated with Anthropic. Third-party project names are used descriptively.</p><a href="https://github.com/ducks/rattle-lab">Source ↗</a></footer></body></html>

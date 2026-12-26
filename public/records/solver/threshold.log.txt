@@ -1,0 +1,3 @@
+174 half-planes, 1620 intersections, 12 rivals after six tests
+AnTT and core passed a737c49aca1094d76cf6f3fdd813e6e0d79266c4d65f5b8c3741ce24ddea21a2
+Rejected sufficiency of six tests
