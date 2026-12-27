@@ -1,0 +1,99 @@
+sha256sum -c solver/disagreement-frozen.sha256
+docs/disagreement-protocol.md: OK
+solver/disagreement_predict.py: OK
+solver/disagreement_score.py: OK
+solver/disagreement-choices.json: OK
+solver/abstain_score.py: OK
+solver/abstain_predict.py: OK
+solver/net_predict.py: OK
+solver/net_score.py: OK
+solver/switch_predict.py: OK
+solver/group_predict.py: OK
+solver/pair_predict.py: OK
+solver/pair_score.py: OK
+solver/pair_layers.rs: OK
+solver/plateau_predict.py: OK
+solver/plateau.py: OK
+solver/plateau_stress.py: OK
+solver/plateau_filter.py: OK
+solver/deep.py: OK
+solver/plateau.rs: OK
+python3 -m solver.disagreement_predict
+Frozen votes matched
+python3 -m solver.disagreement_score
+Index local_sum old_count selected_id signed_gain
+0 0 10 237 2
+1 3 4 50 0
+2 -3 4 109 0
+3 3 8 286 1
+4 5 5 228 0
+5 0 6 173 0
+6 0 11 93 0
+7 6 9 140 1
+8 0 7 90 0
+9 0 4 220 0
+10 0 4 205 0
+11 0 7 250 -1
+12 6 6 236 0
+13 9 3 270 1
+14 4 7 281 0
+15 4 4 204 0
+16 0 8 108 0
+17 0 12 115 1
+18 1 7 171 0
+19 0 8 131 0
+20 0 5 207 0
+21 0 4 111 0
+22 1 5 226 0
+23 0 10 191 0
+24 0 10 210 0
+25 0 4 284 0
+26 1 5 155 1
+27 0 6 124 1
+28 3 5 230 0
+29 0 4 51 0
+30 -3 5 97 0
+31 5 8 231 -1
+32 0 4 177 0
+33 0 4 243 0
+34 2 6 275 1
+35 0 5 231 0
+36 0 5 92 0
+37 8 7 180 1
+38 14 9 279 0
+39 1 6 167 1
+40 9 10 248 3
+41 2 12 245 2
+42 0 4 57 0
+43 0 6 152 1
+44 0 5 108 0
+45 1 6 283 1
+46 0 4 270 0
+47 0 11 169 1
+Tie average
+panel disagreement lowerMean losses warnings avoided missed policy always positive random
+A 0.21925 0.71056 1.88987 6.0 0.0 2.18056 2.12586 4.30641 3.13273 3.22981
+B 0.50384 0.52182 2.22194 5.0 0.68966 4.71034 5.02392 9.0446 8.2068 7.16031
+pooled 0.37285 0.60869 4.11181 11.0 0.68966 6.8909 7.14977 13.35102 11.33953 10.39012
+Ranking win False
+Policy win False
+Frozen
+panel disagreement lowerMean losses warnings avoided missed policy always positive random
+A 0.23913 0.69565 1.0 6.0 0.0 2.0 3.0 5.0 3.0 3.75
+B 0.95652 0.13043 1.0 5.0 1.0 5.0 8.0 12.0 9.0 9.5
+pooled 0.59783 0.41304 2.0 11.0 1.0 7.0 11.0 17.0 12.0 13.25
+Ranking win False
+Policy win False
+48 unique selected and best suites checked against all vectors
+48 old suites checked against all vectors
+python3 -m solver.disagreement_audit
+Pointwise ranking matched 40.389079625702436 weighted pairs
+Pointwise ranking matched 47.35893904939422 weighted pairs
+0 5937187 (-8, 4) votes [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] AnTT and core checked 10 disjoint rivals, hits 3 937eed3dc79a04ba588f03a880427be70268dd2f3abb0624bc99d69703dc56a5
+Rejected one hit
+11 12426340 (-3, -8) votes [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] AnTT and core checked 7 disjoint rivals, hits 0 6699a8c9c61bd1708ad67d6aef81506cf49e286a08e735fc24990e56b7d2ee23
+Rejected one hit
+40 1126100 (-4, -8) votes [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, -1, 0, 1] AnTT and core checked 10 disjoint rivals, hits 5 340b93c0f7f88c57d3b8a8323abc6afff9458a2222af40416a6dfed55d9edb44
+Rejected one hit
+40 1126100 (-4, -8) votes [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, -1, 0, 1] AnTT and core checked 6 disjoint rivals, hits 0 295eeec5ea3b6d1f845b298266d28357f7fcfbc03cd3d4c6227c1a99388c957d
+Rejected one hit

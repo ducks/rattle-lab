@@ -1,0 +1,141 @@
+sha256sum -c solver/holdout-frozen.sha256
+docs/holdout-protocol.md: OK
+solver/holdout_predict.py: OK
+solver/holdout_score.py: OK
+solver/holdout-choices.json: OK
+solver/disagreement_predict.py: OK
+solver/abstain_score.py: OK
+solver/abstain_predict.py: OK
+solver/net_predict.py: OK
+solver/net_score.py: OK
+solver/switch_predict.py: OK
+solver/group_predict.py: OK
+solver/pair_predict.py: OK
+solver/pair_score.py: OK
+solver/pair_layers.rs: OK
+solver/plateau_predict.py: OK
+solver/plateau.py: OK
+solver/plateau_stress.py: OK
+solver/plateau_filter.py: OK
+solver/deep.py: OK
+solver/plateau.rs: OK
+python3 -m solver.holdout_predict
+Frozen local and holdout votes matched
+python3 -m solver.holdout_score
+Index local_sum old_count selected_id signed_gain
+0 2 3 205 0
+1 0 5 49 0
+2 0 8 183 0
+3 1 5 212 1
+4 0 5 101 0
+5 -1 6 152 0
+6 7 4 207 0
+7 0 7 73 0
+8 16 10 219 2
+9 3 6 133 0
+10 0 5 154 0
+11 4 5 204 0
+12 8 6 267 0
+13 0 6 106 0
+14 0 6 245 0
+15 0 8 171 0
+16 2 8 152 0
+17 0 7 281 0
+18 -1 4 121 0
+19 4 5 221 -1
+20 5 10 187 1
+21 2 4 99 0
+22 0 3 213 0
+23 3 6 186 0
+24 3 8 186 0
+25 0 10 245 2
+26 0 5 241 0
+27 9 6 264 0
+28 0 4 259 0
+29 -2 8 181 0
+30 1 6 89 0
+31 3 5 123 0
+32 25 5 208 2
+33 -3 6 283 1
+34 10 8 228 -1
+35 16 11 166 2
+36 2 9 123 0
+37 0 8 171 1
+38 2 6 230 1
+39 4 4 263 0
+40 3 9 208 1
+41 0 4 112 0
+42 -1 4 131 0
+43 14 5 236 0
+44 0 4 283 0
+45 1 5 189 0
+46 0 11 148 0
+47 0 6 225 0
+48 1 8 69 0
+49 6 4 185 0
+50 17 7 189 1
+51 0 7 83 -1
+52 0 12 76 1
+53 7 4 181 -1
+54 0 4 277 1
+55 0 5 59 0
+56 2 6 226 1
+57 0 4 74 0
+58 -1 4 213 -1
+59 -1 9 230 1
+60 0 7 249 1
+61 9 8 186 1
+62 0 12 257 1
+63 0 7 188 0
+64 8 5 277 1
+65 0 3 251 1
+66 5 7 266 0
+67 3 8 193 0
+68 6 8 235 0
+69 8 6 262 0
+70 1 4 207 1
+71 14 5 204 1
+72 3 4 129 0
+73 11 10 265 0
+74 13 10 273 1
+75 1 6 250 0
+76 0 6 163 0
+77 9 5 258 0
+78 1 9 219 1
+79 9 7 243 1
+80 17 5 238 1
+81 0 4 166 -1
+82 1 4 111 -1
+83 4 4 179 0
+84 0 5 260 0
+85 5 7 158 3
+86 0 10 240 0
+87 0 7 284 0
+88 4 4 244 0
+89 0 8 265 1
+90 0 9 228 0
+91 0 10 80 0
+92 0 4 255 0
+93 17 6 275 0
+94 0 5 91 0
+95 0 5 74 0
+Tie average
+panel holdout spread lowerMean pairs losses warnings avoided missed policy always positive local random
+A 0.71294 0.54708 0.60541 158.57838 3.61965 0.08421 0.01754 0.13333 12.69374 12.80953 10.3369 12.19286 12.78705
+B 0.55478 0.62026 0.53302 233.83458 5.56493 0.25649 0.0 0.14286 16.7789 16.92176 10.9543 12.05362 16.83134
+pooled 0.61869 0.59069 0.56228 392.41295 9.18457 0.3407 0.01754 0.27619 29.47264 29.73129 21.29121 24.24648 29.61839
+Ranking win False
+Policy win False
+Frozen
+panel holdout spread lowerMean pairs losses warnings avoided missed policy always positive local random
+A 0.76087 0.84783 0.1413 92.0 2.0 0.0 0.0 0.0 12.0 12.0 8.0 13.0 12.0
+B 0.47209 0.47209 0.65814 215.0 5.0 0.0 0.0 0.0 15.0 15.0 11.0 9.0 15.0
+pooled 0.55863 0.58469 0.50326 307.0 7.0 0.0 0.0 0.0 27.0 27.0 19.0 22.0 27.0
+Ranking win False
+Policy win False
+96 unique selected and best suites checked against all vectors
+96 old suites checked against all vectors
+python3 -m solver.holdout_audit
+Best among local ties 69 all points 109
+81 AnTT and core checked seven rivals, at most two per old point, zero at (6, 4) 6b70f0e95b1182b266b001a4677b9e57b79f424f4ec67bd1649f63ca93e8e4ef
+Rejected one outside hit at result0

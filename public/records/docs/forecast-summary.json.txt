@@ -1,0 +1,44 @@
+{
+  "tiebreak": {
+    "targets": 96,
+    "baseline": 41.4344,
+    "challenger": 42.66355,
+    "panel_changes": [
+      0.42666,
+      0.80248
+    ],
+    "change_per_target": 0.0128,
+    "bootstrap_95": [
+      -0.039,
+      0.0607
+    ]
+  },
+  "replication": {
+    "targets": 192,
+    "baseline": 65.39486,
+    "challenger": 72.6449,
+    "panel_changes": [
+      0.93678,
+      6.31327
+    ],
+    "change_per_target": 0.03776,
+    "bootstrap_95": [
+      0.00272,
+      0.07456
+    ]
+  },
+  "blend": {
+    "targets": 192,
+    "baseline": 48.80991,
+    "challenger": 48.49637,
+    "panel_changes": [
+      0.78846,
+      -1.102
+    ],
+    "change_per_target": -0.00163,
+    "bootstrap_95": [
+      -0.02101,
+      0.0151
+    ]
+  }
+}
