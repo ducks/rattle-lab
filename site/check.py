@@ -65,7 +65,7 @@ for name, digest in manifest["files"].items():
             ), (name, href)
 
 studies = tomllib.loads(Path("site/catalog.toml").read_text())["study"]
-assert len(urls) == len(titles) == len(descriptions) == len(studies) + 6
+assert len(urls) == len(titles) == len(descriptions) == len(studies) + 7
 assert len({s["id"] for s in studies}) == len(studies)
 for study in studies:
     assert study["status"] in {"Proposed", "Tested", "Mechanically proven", "Blocked"}
@@ -87,3 +87,14 @@ for s in series:
     assert '<figure class="comparison">' in markup
     if s["id"] == "RL-010":
         assert '<p class="stamp">Negative Result · Tested</p>' in markup
+
+for route in ("", "notes", "papers"):
+    assert "papers/forecasting/" in (ROOT / route / "index.html").read_text()
+article = (ROOT / "papers/forecasting/index.html").read_text()
+for name in ("tiebreak", "replication", "blend"):
+    assert f"{name}-results.json.txt" in article
+stats = json.loads(Path("docs/forecast-summary.json").read_text())
+for row in stats.values():
+    values = [row["change_per_target"], *row["bootstrap_95"]]
+    m, lo, hi = [f"{v:+.3f}".replace("-", "−") for v in values]
+    assert f"{m} [{lo}, {hi}]" in article

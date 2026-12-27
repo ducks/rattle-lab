@@ -126,3 +126,8 @@ Tomorrow 700 and
 IBM Plex Sans 400/700 are Latin WOFF2 files from the corresponding
 @fontsource packages at 6.0.0. IBM Plex Mono comes from the parent archive.
 The OFL notices travel with the fonts.
+
+The research note at /rattle/papers/forecasting/ renders the heading
+and paragraph blocks in docs/forecasting.md. The build recalculates
+the target bootstrap intervals from the recorded choices and outcomes.
+Keep the study files selected in forecasting_note() public-safe.

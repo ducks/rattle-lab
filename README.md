@@ -329,3 +329,26 @@ real savings. Run `make abstention` to replay both outcomes.
 [Can the predictor tell when it is wrong?](docs/disagreement.md)
 tests a warning based on disagreement among 16 samples. Skipping
 warnings cost six tests on the frozen picks. Run `make disagreement`.
+
+[Do separate rivals expose losses?](docs/holdout.md) tests four
+groups outside the local neighborhood. The majority rule missed all
+seven frozen losses. Run `make holdout` to replay the panels and
+the checked example where all twenty forecasts were zero.
+
+[Can three-edit forecasts resolve local ties?](docs/tiebreak.md)
+keeps the purchase fixed and chooses among tied proposals. It saved
+1.23 additional tests across 96 targets after averaging over ties.
+Run `make tiebreak` to replay the comparison and two checked switches.
+
+[Replication on 192 fresh targets](docs/replication.md) found a
+7.25-test gain from three-edit tie-breaking. Both panels stayed
+positive after dropping their single largest gain. Run `make replication`.
+
+[Should three-edit evidence override local winners?](docs/blend.md)
+compares pooling twenty forecasts with the replicated tie-breaker.
+Pooling lost 0.31 tests overall and improved only one panel.
+Run `make blend` to replay both panels and two checked examples.
+
+[When one more question saves a test](docs/forecasting.md) brings the
+forecasting studies together. Run `make forecast-summary` for the
+paired changes and descriptive bootstrap intervals.

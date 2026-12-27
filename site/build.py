@@ -104,6 +104,73 @@ def rows(studies, field="summary"):
     )
 
 
+NOTE_LINK = '<a class="row" href="@/papers/forecasting/"><span class="eyebrow">Research note · 27 December 2026</span><strong>When one more question saves a test →</strong><span>What 20 forecasts can tell us about the cost of a new question.</span></a>'
+
+
+def forecasting_note():
+    from solver.forecast_summary import OUTPUT, report
+
+    data = report()
+    assert data == json.loads(OUTPUT.read_text())
+    title, date, *paragraphs = (
+        (ROOT / "docs/forecasting.md").read_text().strip().split("\n\n")
+    )
+    title = title.removeprefix("# ")
+    description = "Using more distant rivals to break ties saved about one extra test per 26 targets in a replication."
+    body = heading(e(date), title, description)
+    body += '<div class="paper">'
+    for text in paragraphs:
+        if text.startswith("## "):
+            body += f"<h2>{e(text[3:])}</h2>"
+        else:
+            body += f"<p>{e(text)}</p>"
+    body += "<h2>Records and replay</h2><p>In the pinned Nix shell, run <code>make forecast-summary</code> to recompute the intervals. Each study can be replayed with its own Make target.</p>"
+
+    def record(path, label):
+        dest = OUT / "records" / (path + ".txt")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / path, dest)
+        return f'<a href="@/records/{path}.txt">{e(label)}</a>'
+
+    body += (
+        "<p>"
+        + " · ".join(
+            record(path, label)
+            for path, label in [
+                ("docs/forecasting.md", "Source note"),
+                ("solver/forecast_summary.py", "Analysis"),
+                ("docs/forecast-summary.json", "Interval data"),
+            ]
+        )
+        + "</p>"
+    )
+    body += '<ul><li><a href="@/experiments/abstention/">Abstention study and records</a></li>'
+    for name in ("disagreement", "holdout", "tiebreak", "replication", "blend"):
+        files = [
+            (f"docs/{name}.md", "Study"),
+            (f"docs/{name}-protocol.md", "Protocol"),
+            (f"solver/{name}-choices.json", "Choices"),
+            (f"solver/{name}-results.json", "Results"),
+            (f"solver/{name}.log", "Log"),
+            (f"solver/{name}-frozen.sha256", "Manifest"),
+            (f"solver/{name}_predict.py", "Predictor"),
+            (f"solver/{name}_score.py", "Scorer"),
+            (f"solver/{name}_audit.py", "Audit"),
+        ]
+        body += (
+            f"<li><code>make {name}</code><br>"
+            + " · ".join(record(path, label) for path, label in files)
+            + "</li>"
+        )
+    body += "</ul></div>"
+    page(
+        "papers/forecasting/",
+        title,
+        description,
+        '<article class="sheet">' + body + "</article>",
+    )
+
+
 def home():
     features = [
         ("formal", "Formal Methods", "Specify behavior, not just implementation."),
@@ -139,7 +206,7 @@ def home():
     <h2>Current Experiments</h2></div><a href="@/experiments/">View All Experiments →</a></div>
     {cards(studies[:4])}</section>
     <section class="sheet"><p class="eyebrow">FORECASTING SERIES</p>
-    <h2>Is one more question worth asking?</h2>{rows(SERIES)}
+    <h2>Is one more question worth asking?</h2>{NOTE_LINK}{rows(SERIES)}
     <h2>How many tests are enough?</h2>{rows(reversed([s for s in studies[4:] if s not in SERIES]))}
     <a class="button primary" href="@/examples/">Try the grid experiment →</a></section>""",
     )
@@ -343,6 +410,7 @@ def build():
     home()
     for s in STUDIES.values():
         detail(s)
+    forecasting_note()
     pages = [
         (
             "Experiments",
@@ -357,12 +425,12 @@ def build():
         (
             "Notes",
             "Observations from the lab notebook, newest first.",
-            f"<h2>26 December 2026</h2>{rows([*SERIES, STUDIES['RL-007']], 'result')}<h2>25 December 2026</h2>{rows([STUDIES['RL-006'], STUDIES['RL-005']], 'result')}<h2>20 December 2026</h2>{rows([STUDIES['RL-003'], STUDIES['RL-002']], 'result')}",
+            f"{NOTE_LINK}<h2>26 December 2026</h2>{rows([*SERIES, STUDIES['RL-007']], 'result')}<h2>25 December 2026</h2>{rows([STUDIES['RL-006'], STUDIES['RL-005']], 'result')}<h2>20 December 2026</h2>{rows([STUDIES['RL-003'], STUDIES['RL-002']], 'result')}",
         ),
         (
             "Papers",
-            "No Rattle Labs papers have been published yet.",
-            '<p>The <a href="@/notes/">lab notes</a> include preliminary findings and independent reproductions. Each experiment links to its supporting records.</p>',
+            "Research notes, methods and evidence from Rattle Labs.",
+            NOTE_LINK,
         ),
         (
             "About",

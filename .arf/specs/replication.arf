@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Check whether three-edit tie-breaking improves savings again."
+why = "Removing one target reversed the gain in each earlier panel."
+how = "Keep the predictor fixed and double panel size on fresh behaviors."
+backup = "Report panel reversals and sensitivity to the largest gain."
+[context]
+scope = ["Two 96-target panels", "All local ties included"]
+non_goals = ["Tuning", "Executable verification"]
+inputs = "docs/replication-protocol.md"
+outputs = "Paired savings and sensitivity"
+acceptance = ["Compare signed tie averages", "Replay both frozen picks and old suites"]
+tests = ["make replication", "make check"]
+evidence = ["solver/replication-choices.json", "solver/replication-results.json", "docs/replication.md"]
+risks = ["Rare large gains", "Shared behavior across nearby rivals"]
+open_questions = []

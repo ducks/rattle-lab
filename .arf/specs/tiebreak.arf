@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Resolve tied local forecasts before paying for one outside question."
+why = "Many tied points yield different true savings."
+how = "Maximize signed savings across four three-edit groups within local ties."
+backup = "Report unchanged choices and panel reversals."
+[context]
+scope = ["Two 48-target panels", "Always ask one question"]
+non_goals = ["Threshold tuning", "Executable verification"]
+inputs = "docs/tiebreak-protocol.md"
+outputs = "Paired savings, frozen choices and opportunity inside local ties"
+acceptance = ["Compare uniform tie averages", "Replay old suites and both frozen picks"]
+tests = ["make tiebreak", "make check"]
+evidence = ["solver/tiebreak-choices.json", "solver/tiebreak-results.json", "docs/tiebreak.md"]
+risks = ["Residual ties", "Rare large gains"]
+open_questions = []

@@ -341,3 +341,35 @@ disagreement: target/pair-layers target/plateau ## Test whether local vote disag
 	python3 -m solver.disagreement_predict
 	python3 -m solver.disagreement_score
 	python3 -m solver.disagreement_audit
+
+.PHONY: holdout
+holdout: target/pair-layers target/plateau ## Test warnings from disjoint three-edit rivals
+	sha256sum -c solver/holdout-frozen.sha256
+	python3 -m solver.holdout_predict
+	python3 -m solver.holdout_score
+	python3 -m solver.holdout_audit
+
+.PHONY: tiebreak
+tiebreak: target/pair-layers target/plateau ## Resolve local ties using signed three-edit forecasts
+	sha256sum -c solver/tiebreak-frozen.sha256
+	python3 -m solver.tiebreak_predict
+	python3 -u -m solver.tiebreak_score
+	python3 -m solver.tiebreak_audit
+
+.PHONY: replication
+replication: target/pair-layers target/plateau ## Replicate three-edit tie-breaking on two 96-target panels
+	sha256sum -c solver/replication-frozen.sha256
+	python3 -m solver.replication_predict
+	python3 -u -m solver.replication_score
+	python3 -m solver.replication_audit
+
+.PHONY: blend
+blend: target/pair-layers target/plateau ## Let three-edit forecasts override a local lead
+	sha256sum -c solver/blend-frozen.sha256
+	python3 -m solver.blend_predict
+	python3 -u -m solver.blend_score
+	python3 -m solver.blend_audit
+
+.PHONY: forecast-summary
+forecast-summary: ## Recompute the research note's paired bootstrap intervals
+	python3 -m solver.forecast_summary

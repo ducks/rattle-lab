@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Compare averaging twenty forecasts with local selection then three-edit tie-breaking."
+why = "The best outside question can rank below the top local choices."
+how = "Keep samples fixed within each target and let three-edit votes outweigh a local lead."
+backup = "Separate forced departures from expanded ties."
+[context]
+scope = ["Two fresh 96-target panels", "One paid question"]
+non_goals = ["Tuning", "Executable verification"]
+inputs = "docs/blend-protocol.md"
+outputs = "Paired savings and departures from local winners"
+acceptance = ["Compare signed tie averages", "Replay original suites and both frozen choices"]
+tests = ["make blend", "make check"]
+evidence = ["solver/blend-choices.json", "solver/blend-results.json", "docs/blend.md"]
+risks = ["Rare large gains", "Correlated forecasts"]
+open_questions = []

@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Rank loss risk using rivals outside the proposal neighborhood."
+why = "Local samples can agree and still miss a loss."
+how = "Freeze four disjoint three-edit groups per target and warn on three losses."
+backup = "Keep undefined rankings and quantify forfeited gains."
+[context]
+scope = ["Two 48-target panels", "Fixed sampled proposals"]
+non_goals = ["Tuning", "Executable verification"]
+inputs = "docs/holdout-protocol.md"
+outputs = "Frozen votes, rankings and policy savings"
+acceptance = ["Replay original and proposed suites", "Compare paired policies"]
+tests = ["make holdout", "make check"]
+evidence = ["solver/holdout-choices.json", "solver/holdout-results.json", "docs/holdout.md"]
+risks = ["Rare losses", "Shared behaviors across groups"]
+open_questions = []

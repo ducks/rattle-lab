@@ -278,3 +278,27 @@ order = 46
 spec = "disagreement"
 summary = "Test whether disagreement among local samples identifies costly questions."
 depends_on = ["abstention"]
+
+[[steps]]
+order = 47
+spec = "holdout"
+summary = "Test whether separate three-edit rivals detect costly outside questions."
+depends_on = ["disagreement"]
+
+[[steps]]
+order = 48
+spec = "tiebreak"
+summary = "Choose between tied local questions using three-edit forecasts."
+depends_on = ["holdout"]
+
+[[steps]]
+order = 49
+spec = "replication"
+summary = "Replicate the frozen three-edit tie-breaker on twice as many targets."
+depends_on = ["tiebreak"]
+
+[[steps]]
+order = 50
+spec = "blend"
+summary = "Test whether averaging all twenty forecasts improves on three-edit tie-breaking."
+depends_on = ["replication"]

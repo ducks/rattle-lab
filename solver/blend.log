@@ -1,0 +1,252 @@
+docs/blend-protocol.md: OK
+solver/blend_predict.py: OK
+solver/blend_score.py: OK
+solver/blend-choices.json: OK
+docs/replication-protocol.md: OK
+solver/replication_predict.py: OK
+solver/replication_score.py: OK
+solver/replication-choices.json: OK
+docs/tiebreak-protocol.md: OK
+solver/tiebreak_predict.py: OK
+solver/tiebreak_score.py: OK
+solver/tiebreak-choices.json: OK
+solver/holdout_predict.py: OK
+solver/disagreement_predict.py: OK
+solver/abstain_score.py: OK
+solver/abstain_predict.py: OK
+solver/net_predict.py: OK
+solver/net_score.py: OK
+solver/switch_predict.py: OK
+solver/group_predict.py: OK
+solver/pair_predict.py: OK
+solver/pair_score.py: OK
+solver/pair_layers.rs: OK
+solver/plateau_predict.py: OK
+solver/plateau.py: OK
+solver/plateau_stress.py: OK
+solver/plateau_filter.py: OK
+solver/deep.py: OK
+solver/plateau.rs: OK
+python3 -u -m solver.blend_score --record
+index baseline_count blend_count baseline_gain blend_gain
+0 18 18 0 0
+1 5 5 1 1
+2 5 5 0 0
+3 1 1 0 0
+4 14 43 0 0
+5 16 16 0 0
+6 14 14 0 0
+7 2 2 0 0
+8 4 4 1 1
+9 15 15 0 0
+10 15 15 0 0
+11 15 15 0 0
+12 5 5 0 0
+13 11 11 1 1
+14 10 10 0 0
+15 20 20 0 0
+16 65 65 1 1
+17 8 8 1 1
+18 2 2 0 0
+19 3 3 0 0
+20 30 30 1 1
+21 8 8 2 2
+22 1 1 -1 -1
+23 18 18 1 1
+24 18 18 0 0
+25 12 12 0 0
+26 5 5 0 0
+27 5 5 0 0
+28 39 39 0 0
+29 15 15 0 0
+30 75 75 0 0
+31 10 10 0 0
+32 39 39 1 1
+33 3 3 0 0
+34 2 2 1 1
+35 10 10 0 0
+36 20 20 0 0
+37 4 11 0 0
+38 1 1 -1 -1
+39 1 4 0 0
+40 3 3 0 0
+41 30 30 -1 -1
+42 11 22 0 0
+43 1 1 0 0
+44 13 13 0 0
+45 3 3 2 2
+46 8 8 1 1
+47 40 40 0 0
+48 25 25 1 1
+49 2 2 -1 -1
+50 48 48 0 0
+51 90 90 0 0
+52 11 11 0 0
+53 101 101 0 0
+54 10 10 0 0
+55 6 6 0 0
+56 5 5 -1 -1
+57 1 2 -1 0
+58 5 5 0 0
+59 65 65 -1 -1
+60 17 17 0 0
+61 3 3 0 0
+62 158 158 0 0
+63 5 5 0 0
+64 50 50 0 0
+65 2 2 1 1
+66 8 8 -1 -1
+67 13 4 2 2
+68 47 47 1 1
+69 3 3 1 1
+70 5 5 -1 -1
+71 110 110 0 0
+72 110 110 0 0
+73 5 5 0 0
+74 13 13 1 1
+75 11 11 0 0
+76 20 20 0 0
+77 3 3 0 0
+78 1 1 0 0
+79 5 5 -1 -1
+80 11 11 1 1
+81 40 40 0 0
+82 3 3 0 0
+83 4 1 0 0
+84 15 15 0 0
+85 141 141 0 0
+86 2 2 0 0
+87 17 17 0 0
+88 2 2 3 3
+89 1 1 0 0
+90 80 80 1 1
+91 1 1 0 0
+92 1 1 2 2
+93 100 100 0 0
+94 67 67 0 0
+95 6 6 0 0
+96 5 5 4 4
+97 5 5 1 1
+98 127 127 -1 -1
+99 2 2 0 0
+100 13 13 1 1
+101 25 25 0 0
+102 10 10 1 1
+103 195 195 0 0
+104 2 2 3 3
+105 53 53 0 0
+106 20 20 0 0
+107 1 2 0 0
+108 15 15 1 1
+109 20 25 2 2
+110 62 62 0 0
+111 1 1 0 0
+112 24 24 0 0
+113 39 39 -1 -1
+114 36 36 2 2
+115 8 43 2 1
+116 30 30 0 0
+117 30 30 0 0
+118 4 83 0 0
+119 7 7 0 0
+120 5 5 -1 -1
+121 11 11 0 0
+122 30 30 1 1
+123 73 73 1 1
+124 6 6 0 0
+125 1 8 -1 0
+126 2 2 -1 -1
+127 2 2 0 0
+128 10 10 0 0
+129 25 25 0 0
+130 3 3 2 2
+131 1 1 0 0
+132 6 6 1 1
+133 149 149 0 0
+134 187 187 0 0
+135 38 38 0 0
+136 5 5 0 0
+137 8 8 0 0
+138 2 2 0 0
+139 110 110 0 0
+140 65 65 0 0
+141 10 10 0 0
+142 1 1 0 0
+143 3 3 0 0
+144 10 10 0 0
+145 125 125 0 0
+146 1 1 0 0
+147 68 68 1 1
+148 6 6 0 0
+149 10 10 -1 -1
+150 11 11 0 0
+151 10 10 2 2
+152 3 3 0 0
+153 1 5 -1 -1
+154 5 7 1 1
+155 1 8 0 0
+156 194 194 0 0
+157 66 66 0 0
+158 64 64 0 0
+159 3 3 0 0
+160 2 2 1 1
+161 4 4 0 0
+162 25 25 0 0
+163 3 3 1 1
+164 10 10 0 0
+165 110 110 0 0
+166 8 8 1 1
+167 5 5 0 0
+168 2 2 1 1
+169 21 21 1 1
+170 1 1 0 0
+171 1 1 0 0
+172 9 17 1 1
+173 27 27 0 0
+174 1 1 0 0
+175 175 175 1 1
+176 1 1 1 1
+177 2 2 1 1
+178 2 2 0 0
+179 22 22 0 0
+180 9 9 1 1
+181 2 2 0 0
+182 1 1 0 0
+183 5 9 0 0
+184 2 2 0 0
+185 8 8 0 0
+186 4 4 0 0
+187 4 4 1 1
+188 6 6 0 0
+189 1 1 -1 -1
+190 1 1 -1 -1
+191 1 1 3 3
+Tie average
+panel multiple narrowed wins ties losses baseline blend delta bestBaseline bestAny
+A 86.0 2.0 2.0 94.0 0.0 18.82045 19.60892 0.78846 41.0 72.0
+B 80.0 0.0 2.0 90.0 4.0 29.98946 28.88746 -1.102 54.0 89.0
+pooled 166.0 2.0 4.0 184.0 4.0 48.80991 48.49637 -0.31354 95.0 161.0
+Both improved False
+Frozen
+panel multiple narrowed wins ties losses baseline blend delta bestBaseline bestAny
+A 86.0 2.0 1.0 95.0 0.0 18.0 19.0 1.0 41.0 72.0
+B 80.0 0.0 1.0 94.0 1.0 31.0 31.0 0.0 54.0 89.0
+pooled 166.0 2.0 2.0 189.0 1.0 49.0 50.0 1.0 95.0 161.0
+Both improved False
+A largest row 57 change 0.5 remaining 0.28846
+A {'localOnly': 19.27478, 'bestLocal': 52.0, 'outside': 6.42442, 'canLeave': 8.0, 'mustLeave': 4.0, 'otherDelta': 0.5, 'frozenLeft': 6.0, 'forcedDelta': 0.28846}
+B largest row 125 change 0.75 remaining -1.852
+B {'localOnly': 28.65779, 'bestLocal': 59.0, 'outside': 6.21651, 'canLeave': 10.0, 'mustLeave': 0.0, 'otherDelta': -1.102, 'frozenLeft': 6.0}
+204 unique selected and best suites checked against all vectors
+64 old suites checked against all vectors
+64 old suites checked against all vectors
+64 old suites checked against all vectors
+python3 -m solver.blend_audit
+115 point (5, 7) AnTT and core checked 10 disjoint rivals, hits 3 bd084814317a60d0473da67032f9d0036c327dfc9e5bae0c8937063f887e4d7c
+Rejected one extra hit at result0
+115 pick (-6, -7) AnTT and core checked 10 disjoint rivals, hits 2 0da71567b362753d7ab9d03d17ef8f2ded05104828453971ee865c0d9f86dd68
+Rejected one extra hit at result0
+125 point (5, -8) AnTT and core checked 2 disjoint rivals, hits 0 6bc87e159b4d29c70e25c5c6559e8c721cbad1690d02083619966fc61c14a649
+Rejected one extra hit at result0
+125 pick (7, -4) AnTT and core checked 2 disjoint rivals, hits 1 f8819e2ccb5cc0821bc3a3a7d2e1d9fdeb4a29c52e9001e5252c0efee426f26e
+Rejected one extra hit at result0
