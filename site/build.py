@@ -107,6 +107,70 @@ def rows(studies, field="summary"):
 NOTE_LINK = '<a class="row" href="@/papers/forecasting/"><span class="eyebrow">Research note · 27 December 2026</span><strong>When one more question saves a test →</strong><span>What 20 forecasts can tell us about the cost of a new question.</span></a>'
 
 
+def record(path, label):
+    dest = OUT / "records" / (path + ".txt")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / path, dest)
+    return f'<a href="@/records/{path}.txt">{e(label)}</a>'
+
+
+REPAIR_LINK = '<a class="row" href="@/papers/controlled-repair/"><span class="eyebrow">Research note · 30 December 2026</span><strong>Can we repair a neural network without breaking what already works? →</strong><span>One edit fixed all 15 errors and spoiled all ten correct answers.</span></a>'
+
+
+def repair_note():
+    title, date, *paragraphs = (
+        (ROOT / "docs/controlled.md").read_text().strip().split("\n\n")
+    )
+    title = title.removeprefix("# ")
+    description = "Six bounded searches show why it matters where a change is made."
+    body = heading(e(date), title, description) + '<div class="paper">'
+    for text in paragraphs:
+        body += (
+            f"<h2>{e(text[3:])}</h2>" if text.startswith("## ") else f"<p>{e(text)}</p>"
+        )
+    body += f'<h2>Records and replay</h2><p>In the <a href="{LAB}">lab repository</a>, run <code>nix develop</code> and <code>make controlled-proofs</code> to replay the searches and check the models.</p>'
+    body += (
+        "<p>"
+        + " · ".join(
+            record("controlled/" + name, label)
+            for name, label in [
+                ("contracts.json", "Contracts"),
+                ("lock.json", "Input hashes"),
+                ("evidence/manifest.json", "Manifest"),
+                ("evidence/baseline.json", "Linked comparison"),
+                ("evidence/mutations.json", "Controls"),
+            ]
+        )
+        + "</p><ol>"
+    )
+    for case in json.loads((ROOT / "controlled/contracts.json").read_text())[
+        "experiments"
+    ]:
+        folder = "controlled/evidence/" + case["id"] + "/"
+        run = json.loads((ROOT / folder / "run.json").read_text())
+        assert run["contract"] == case
+        cert = run["certificate"]
+        body += f"<li><strong>{e(case['title'])}</strong> · {cert['feasible']} of {cert['attempted']} valid<br>"
+        body += (
+            " · ".join(
+                record(folder + name, label)
+                for name, label in [
+                    ("run.json", "Result"),
+                    ("attempts.jsonl", "Candidates"),
+                    ("points.csv", "Points"),
+                    ("model.antt", "Model"),
+                ]
+            )
+            + "</li>"
+        )
+    page(
+        "papers/controlled-repair/",
+        title,
+        description,
+        '<article class="sheet">' + body + "</ol></div></article>",
+    )
+
+
 def forecasting_note():
     from solver.forecast_summary import OUTPUT, report
 
@@ -125,12 +189,6 @@ def forecasting_note():
         else:
             body += f"<p>{e(text)}</p>"
     body += "<h2>Records and replay</h2><p>In the pinned Nix shell, run <code>make forecast-summary</code> to recompute the intervals. Each study can be replayed with its own Make target.</p>"
-
-    def record(path, label):
-        dest = OUT / "records" / (path + ".txt")
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / path, dest)
-        return f'<a href="@/records/{path}.txt">{e(label)}</a>'
 
     body += (
         "<p>"
@@ -205,7 +263,8 @@ def home():
     <section class="experiments"><div class="section-head"><div><p class="eyebrow">EXPERIMENTS</p>
     <h2>Current Experiments</h2></div><a href="@/experiments/">View All Experiments →</a></div>
     {cards(studies[:4])}</section>
-    <section class="sheet"><p class="eyebrow">FORECASTING SERIES</p>
+    <section class="sheet"><h2>Network repair</h2>{REPAIR_LINK}
+    <p class="eyebrow">FORECASTING SERIES</p>
     <h2>Is one more question worth asking?</h2>{NOTE_LINK}{rows(SERIES)}
     <h2>How many tests are enough?</h2>{rows(reversed([s for s in studies[4:] if s not in SERIES]))}
     <a class="button primary" href="@/examples/">Try the grid experiment →</a></section>""",
@@ -410,6 +469,7 @@ def build():
     home()
     for s in STUDIES.values():
         detail(s)
+    repair_note()
     forecasting_note()
     pages = [
         (
@@ -425,12 +485,12 @@ def build():
         (
             "Notes",
             "Observations from the lab notebook, newest first.",
-            f"{NOTE_LINK}<h2>26 December 2026</h2>{rows([*SERIES, STUDIES['RL-007']], 'result')}<h2>25 December 2026</h2>{rows([STUDIES['RL-006'], STUDIES['RL-005']], 'result')}<h2>20 December 2026</h2>{rows([STUDIES['RL-003'], STUDIES['RL-002']], 'result')}",
+            f"{REPAIR_LINK}{NOTE_LINK}<h2>26 December 2026</h2>{rows([*SERIES, STUDIES['RL-007']], 'result')}<h2>25 December 2026</h2>{rows([STUDIES['RL-006'], STUDIES['RL-005']], 'result')}<h2>20 December 2026</h2>{rows([STUDIES['RL-003'], STUDIES['RL-002']], 'result')}",
         ),
         (
             "Papers",
             "Research notes, methods and evidence from Rattle Labs.",
-            NOTE_LINK,
+            REPAIR_LINK + NOTE_LINK,
         ),
         (
             "About",

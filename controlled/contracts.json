@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "lab_baseline": "de38fcedc056d5b7c1c71e43c5019ff7c35a3a39",
+  "ollo_revision": "433223b371b13bfec29abcb5da53c54f78f92d82",
+  "toolkit_revision": "300d0bc6ae16853f44b4f51731daf72f05d1d17f",
+  "rattle_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "numeric": "Exact integers, hidden ReLU, linear output, exact equality. Parameter range [-3,3], absolute scalar change at most 6.",
+  "domain": "All ordered integer pairs in [-radius,radius]^2. Repair where base differs from target, preserve the complement. Outer ring excluded from selection.",
+  "objective": "Require exact repair and preservation. Minimize distinct scalar changes, then L1 change, then lexicographic signed vector. Enumerate all unless capped.",
+  "layouts": {
+    "unit": ["hidden.x","hidden.y","hidden.bias","output.weight","output.bias"],
+    "deep": ["h0.x","h0.y","h0.bias","h1.x","h1.y","h1.bias","a.h0","a.h1","a.bias","b.h0","b.h1","b.bias","output.a","output.b","output.bias"]
+  },
+  "experiments": [
+    {"id":"CP-001","title":"Single Edit","hypothesis":"One hidden bias restores the published cost on every point.","layout":"unit","base":[-2,2,-3,-3,2],"oracle":"gap","radius":8,"budget":1,"allowed":[2],"witness":[-2,2,-1,-3,2]},
+    {"id":"CP-002","title":"Weight vs. Bias","hypothesis":"A single weight can match the one-bias repair.","layout":"unit","base":[-2,2,-3,-3,2],"oracle":"gap","radius":8,"budget":1,"allowed":[0,1,2,3,4],"witness":[-2,2,-1,-3,2],"classes":{"bias":[2,4],"weight":[0,1,3],"mixed":[0,1,2,3,4]}},
+    {"id":"CP-003","title":"Deep Cuts","hypothesis":"Restoring the first hidden unit alone restores the output.","layout":"deep","base":[0,0,0,-1,0,0,1,0,0,0,1,0,0,1,0],"oracle":"absolute","radius":2,"budget":2,"allowed":[0,12],"witness":[1,0,0,-1,0,0,1,0,0,0,1,0,1,1,0],"control":[1,0,0,-1,0,0,1,0,0,0,1,0,0,1,0]},
+    {"id":"CP-004","title":"Collateral Damage","hypothesis":"An output offset can fix every repair case and still cause regressions.","layout":"unit","base":[1,0,0,1,0],"oracle":"shift","radius":2,"heldout_radius":3,"budget":1,"allowed":[2,4],"witness":[1,0,1,1,0],"control":[1,0,0,1,1]},
+    {"id":"CP-005","title":"Impossible Repairs","hypothesis":"No output bias alone meets the shifted contract.","layout":"unit","base":[1,0,0,1,0],"oracle":"shift","radius":2,"budget":1,"allowed":[4],"control":[1,0,0,1,1]},
+    {"id":"CP-006","title":"Minimal Intervention","hypothesis":"A single edit suffices for a shifted and doubled response.","layout":"unit","base":[1,0,0,1,0],"oracle":"double","radius":2,"budget":2,"allowed":[0,1,2,3,4],"witness":[1,0,1,2,0],"control":[1,0,1,1,0]}
+  ]
+}

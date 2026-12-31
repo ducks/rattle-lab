@@ -1,0 +1,32 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌
+from native.Bool use eqb, all_below
+from std.Bool use true, false, cond
+from std.Path use refl, ◌≡◌
+
+abbrev delta : ℕ → ℕ → ℕ
+delta a b = cond (eqb a b) 0 1
+
+abbrev net1 : ℕ → ℕ → ℕ
+net1 u v = 459 + 1 * (0 + 1 * u + 0 * v - (8)) - (0)
+result0 : eqb (net1 6 6) 462 ≡ false
+result0 = refl
+abbrev net2 : ℕ → ℕ → ℕ
+net2 u v = 460 + 1 * (0 + 1 * u + 0 * v - (8)) - (0)
+result1 : eqb (net2 6 6) 462 ≡ false
+result1 = refl
+abbrev net3 : ℕ → ℕ → ℕ
+net3 u v = 461 + 1 * (0 + 1 * u + 0 * v - (8)) - (0)
+result2 : eqb (net3 6 6) 462 ≡ false
+result2 = refl
+abbrev net4 : ℕ → ℕ → ℕ
+net4 u v = 463 + 1 * (0 + 1 * u + 0 * v - (8)) - (0)
+result3 : eqb (net4 6 6) 462 ≡ false
+result3 = refl
+abbrev net5 : ℕ → ℕ → ℕ
+net5 u v = 464 + 1 * (0 + 1 * u + 0 * v - (8)) - (0)
+result4 : eqb (net5 6 6) 462 ≡ false
+result4 = refl
+abbrev net6 : ℕ → ℕ → ℕ
+net6 u v = 465 + 1 * (0 + 1 * u + 0 * v - (8)) - (0)
+result5 : eqb (net6 6 6) 462 ≡ false
+result5 = refl

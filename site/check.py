@@ -65,7 +65,7 @@ for name, digest in manifest["files"].items():
             ), (name, href)
 
 studies = tomllib.loads(Path("site/catalog.toml").read_text())["study"]
-assert len(urls) == len(titles) == len(descriptions) == len(studies) + 7
+assert len(urls) == len(titles) == len(descriptions) == len(studies) + 8
 assert len({s["id"] for s in studies}) == len(studies)
 for study in studies:
     assert study["status"] in {"Proposed", "Tested", "Mechanically proven", "Blocked"}
@@ -98,3 +98,14 @@ for row in stats.values():
     values = [row["change_per_target"], *row["bootstrap_95"]]
     m, lo, hi = [f"{v:+.3f}".replace("-", "−") for v in values]
     assert f"{m} [{lo}, {hi}]" in article
+
+for route in ("", "notes", "papers"):
+    assert "papers/controlled-repair/" in (ROOT / route / "index.html").read_text()
+repair = (ROOT / "papers/controlled-repair/index.html").read_text()
+for i in range(1, 7):
+    for name in ("run.json", "attempts.jsonl", "points.csv", "model.antt"):
+        path = f"controlled/evidence/CP-{i:03}/{name}"
+        assert path + ".txt" in repair
+        assert (ROOT / "records" / (path + ".txt")).read_bytes() == Path(
+            path
+        ).read_bytes()

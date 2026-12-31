@@ -1,0 +1,16 @@
+schema_version = 2
+status = "ready"
+what = "Enumerate legal parameter changes for six integer network repair contracts."
+why = "An edit that fixes every error may also break previously correct answers."
+how = "Replay enumeration independently and check selected outputs or counterexamples in AnTT."
+backup = "Report incomplete searches as unknown."
+[context]
+scope = ["Fixed integer grids", "One or two edits"]
+non_goals = ["Unbounded optimality", "Compiled comparisons beyond CP-001"]
+inputs = "controlled/contracts.json"
+outputs = "Attempt records, grid observations and fixed-vector checks"
+acceptance = ["Replay six searches", "Reject false equalities", "Keep held-out points outside selection"]
+tests = ["make controlled-check", "make controlled-proofs"]
+evidence = ["controlled/evidence/manifest.json", "docs/controlled.md"]
+risks = ["Known witnesses", "Trusted model generation"]
+open_questions = []

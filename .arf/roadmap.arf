@@ -302,3 +302,9 @@ order = 50
 spec = "blend"
 summary = "Test whether averaging all twenty forecasts improves on three-edit tie-breaking."
 depends_on = ["replication"]
+
+[[steps]]
+order = 51
+spec = "controlled"
+summary = "Measure repair and preservation under six fixed edit contracts."
+depends_on = ["patch"]

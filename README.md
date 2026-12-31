@@ -352,3 +352,16 @@ Run `make blend` to replay both panels and two checked examples.
 [When one more question saves a test](docs/forecasting.md) brings the
 forecasting studies together. Run `make forecast-summary` for the
 paired changes and descriptive bootstrap intervals.
+
+[Can we repair a neural network without breaking what already works?](docs/controlled.md)
+reports six bounded searches. In the Nix shell, run `make controlled-check`
+to replay the searches and audit the recorded evidence. Run
+`make controlled-proofs` to check all six models, replay core terms and
+reject one false equality per model.
+
+The frozen inputs and archive live in `controlled/`. With the pinned
+compiler configured as in [the toolchain guide](docs/toolchain.md),
+run `python3 -B -m controlled.baseline` followed by
+`python3 -B -m controlled.run run` for a fresh run in `target/controlled/`.
+Only CP-001 uses the linked patch harness. Without the compiler the
+baseline records a blocked comparison. The archived results stay unchanged.

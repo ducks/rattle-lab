@@ -1,0 +1,341 @@
+{
+  "certificate": {
+    "attempted": 390,
+    "best": {
+      "counterexample": null,
+      "counts": {
+        "heldout": [
+          0,
+          0
+        ],
+        "preserve": [
+          10,
+          10
+        ],
+        "repair": [
+          15,
+          15
+        ]
+      },
+      "edits": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "l1": 2,
+      "valid": true,
+      "vector": [
+        1,
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    "feasible": 2,
+    "space": 390,
+    "status": "SAT"
+  },
+  "checks": [
+    {
+      "case": "positive",
+      "command": [
+        "antt",
+        "check",
+        "src"
+      ],
+      "exit": 0,
+      "seconds": 0.7,
+      "stderr": "07ac3489d599e66d574bf3c333ea8ab11a00122fdbf56ae623fe1213d790502d",
+      "stdout": "d8d38030f96b060e1b5b5876d8c878e9ab5e52fc48a99efefd8d5ba91d9e8f91"
+    },
+    {
+      "case": "core",
+      "command": [
+        "antt-core",
+        "--allow-native-ext",
+        "nat",
+        "cache"
+      ],
+      "exit": 0,
+      "seconds": 0.131,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "c9493d66548fb94b3e0467d214dfde69fc5753e0fe2b7b162b90ea362bd12cf8"
+    },
+    {
+      "case": "wrong",
+      "command": [
+        "antt",
+        "check",
+        "src"
+      ],
+      "exit": 1,
+      "seconds": 0.666,
+      "stderr": "b5d667aecc73f85378681eaf91affbf98e48f783075b364731f71bcd00445231",
+      "stdout": "6db31ca675a4e680eea4aa94a96cbdff06cef3cd930eb7ea2b5beec0cc2d47ad"
+    }
+  ],
+  "claim_count": 25,
+  "compiled": "NOT_RUN",
+  "contract": {
+    "allowed": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "base": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "budget": 2,
+    "control": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "hypothesis": "A single edit suffices for a shifted and doubled response.",
+    "id": "CP-006",
+    "layout": "unit",
+    "oracle": "double",
+    "radius": 2,
+    "title": "Minimal Intervention",
+    "witness": [
+      1,
+      0,
+      1,
+      2,
+      0
+    ]
+  },
+  "control": {
+    "counterexample": [
+      0,
+      -2,
+      0,
+      2,
+      "repair",
+      1,
+      false
+    ],
+    "counts": {
+      "heldout": [
+        0,
+        0
+      ],
+      "preserve": [
+        10,
+        10
+      ],
+      "repair": [
+        0,
+        15
+      ]
+    },
+    "edits": [
+      [
+        2,
+        1
+      ]
+    ],
+    "l1": 1,
+    "valid": false,
+    "vector": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "control_failures": [
+    [
+      0,
+      -2,
+      0,
+      2,
+      "repair",
+      1,
+      false
+    ],
+    [
+      0,
+      -1,
+      0,
+      2,
+      "repair",
+      1,
+      false
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      "repair",
+      1,
+      false
+    ],
+    [
+      0,
+      1,
+      0,
+      2,
+      "repair",
+      1,
+      false
+    ],
+    [
+      0,
+      2,
+      0,
+      2,
+      "repair",
+      1,
+      false
+    ],
+    [
+      1,
+      -2,
+      1,
+      4,
+      "repair",
+      2,
+      false
+    ],
+    [
+      1,
+      -1,
+      1,
+      4,
+      "repair",
+      2,
+      false
+    ],
+    [
+      1,
+      0,
+      1,
+      4,
+      "repair",
+      2,
+      false
+    ],
+    [
+      1,
+      1,
+      1,
+      4,
+      "repair",
+      2,
+      false
+    ],
+    [
+      1,
+      2,
+      1,
+      4,
+      "repair",
+      2,
+      false
+    ],
+    [
+      2,
+      -2,
+      2,
+      6,
+      "repair",
+      3,
+      false
+    ],
+    [
+      2,
+      -1,
+      2,
+      6,
+      "repair",
+      3,
+      false
+    ],
+    [
+      2,
+      0,
+      2,
+      6,
+      "repair",
+      3,
+      false
+    ],
+    [
+      2,
+      1,
+      2,
+      6,
+      "repair",
+      3,
+      false
+    ],
+    [
+      2,
+      2,
+      2,
+      6,
+      "repair",
+      3,
+      false
+    ]
+  ],
+  "displayed": {
+    "counterexample": null,
+    "counts": {
+      "heldout": [
+        0,
+        0
+      ],
+      "preserve": [
+        10,
+        10
+      ],
+      "repair": [
+        15,
+        15
+      ]
+    },
+    "edits": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "l1": 2,
+    "valid": true,
+    "vector": [
+      1,
+      0,
+      1,
+      2,
+      0
+    ]
+  },
+  "model_sha256": "4d0091197a978122a4acb3cf3d9f7f9c6f64ae6219e5a32eecd459c5c459f47b",
+  "search_and_replay_seconds": [
+    0.0577,
+    0.058378,
+    0.063981
+  ]
+}

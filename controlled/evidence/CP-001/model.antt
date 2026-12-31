@@ -1,0 +1,588 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌
+from native.Bool use eqb, all_below
+from std.Bool use true, false, cond
+from std.Path use refl, ◌≡◌
+
+abbrev delta : ℕ → ℕ → ℕ
+delta a b = cond (eqb a b) 0 1
+
+abbrev net1 : ℕ → ℕ → ℕ
+net1 u v = 464 - (0 + 3 * (0 + 2 * v - (1 + 2 * u)))
+result0 : eqb (net1 0 0) 464 ≡ true
+result0 = refl
+result1 : eqb (net1 0 1) 461 ≡ true
+result1 = refl
+result2 : eqb (net1 0 2) 455 ≡ true
+result2 = refl
+result3 : eqb (net1 0 3) 449 ≡ true
+result3 = refl
+result4 : eqb (net1 0 4) 443 ≡ true
+result4 = refl
+result5 : eqb (net1 0 5) 437 ≡ true
+result5 = refl
+result6 : eqb (net1 0 6) 431 ≡ true
+result6 = refl
+result7 : eqb (net1 0 7) 425 ≡ true
+result7 = refl
+result8 : eqb (net1 0 8) 419 ≡ true
+result8 = refl
+result9 : eqb (net1 0 9) 413 ≡ true
+result9 = refl
+result10 : eqb (net1 0 10) 407 ≡ true
+result10 = refl
+result11 : eqb (net1 0 11) 401 ≡ true
+result11 = refl
+result12 : eqb (net1 0 12) 395 ≡ true
+result12 = refl
+result13 : eqb (net1 0 13) 389 ≡ true
+result13 = refl
+result14 : eqb (net1 0 14) 383 ≡ true
+result14 = refl
+result15 : eqb (net1 0 15) 377 ≡ true
+result15 = refl
+result16 : eqb (net1 0 16) 371 ≡ true
+result16 = refl
+result17 : eqb (net1 1 0) 464 ≡ true
+result17 = refl
+result18 : eqb (net1 1 1) 464 ≡ true
+result18 = refl
+result19 : eqb (net1 1 2) 461 ≡ true
+result19 = refl
+result20 : eqb (net1 1 3) 455 ≡ true
+result20 = refl
+result21 : eqb (net1 1 4) 449 ≡ true
+result21 = refl
+result22 : eqb (net1 1 5) 443 ≡ true
+result22 = refl
+result23 : eqb (net1 1 6) 437 ≡ true
+result23 = refl
+result24 : eqb (net1 1 7) 431 ≡ true
+result24 = refl
+result25 : eqb (net1 1 8) 425 ≡ true
+result25 = refl
+result26 : eqb (net1 1 9) 419 ≡ true
+result26 = refl
+result27 : eqb (net1 1 10) 413 ≡ true
+result27 = refl
+result28 : eqb (net1 1 11) 407 ≡ true
+result28 = refl
+result29 : eqb (net1 1 12) 401 ≡ true
+result29 = refl
+result30 : eqb (net1 1 13) 395 ≡ true
+result30 = refl
+result31 : eqb (net1 1 14) 389 ≡ true
+result31 = refl
+result32 : eqb (net1 1 15) 383 ≡ true
+result32 = refl
+result33 : eqb (net1 1 16) 377 ≡ true
+result33 = refl
+result34 : eqb (net1 2 0) 464 ≡ true
+result34 = refl
+result35 : eqb (net1 2 1) 464 ≡ true
+result35 = refl
+result36 : eqb (net1 2 2) 464 ≡ true
+result36 = refl
+result37 : eqb (net1 2 3) 461 ≡ true
+result37 = refl
+result38 : eqb (net1 2 4) 455 ≡ true
+result38 = refl
+result39 : eqb (net1 2 5) 449 ≡ true
+result39 = refl
+result40 : eqb (net1 2 6) 443 ≡ true
+result40 = refl
+result41 : eqb (net1 2 7) 437 ≡ true
+result41 = refl
+result42 : eqb (net1 2 8) 431 ≡ true
+result42 = refl
+result43 : eqb (net1 2 9) 425 ≡ true
+result43 = refl
+result44 : eqb (net1 2 10) 419 ≡ true
+result44 = refl
+result45 : eqb (net1 2 11) 413 ≡ true
+result45 = refl
+result46 : eqb (net1 2 12) 407 ≡ true
+result46 = refl
+result47 : eqb (net1 2 13) 401 ≡ true
+result47 = refl
+result48 : eqb (net1 2 14) 395 ≡ true
+result48 = refl
+result49 : eqb (net1 2 15) 389 ≡ true
+result49 = refl
+result50 : eqb (net1 2 16) 383 ≡ true
+result50 = refl
+result51 : eqb (net1 3 0) 464 ≡ true
+result51 = refl
+result52 : eqb (net1 3 1) 464 ≡ true
+result52 = refl
+result53 : eqb (net1 3 2) 464 ≡ true
+result53 = refl
+result54 : eqb (net1 3 3) 464 ≡ true
+result54 = refl
+result55 : eqb (net1 3 4) 461 ≡ true
+result55 = refl
+result56 : eqb (net1 3 5) 455 ≡ true
+result56 = refl
+result57 : eqb (net1 3 6) 449 ≡ true
+result57 = refl
+result58 : eqb (net1 3 7) 443 ≡ true
+result58 = refl
+result59 : eqb (net1 3 8) 437 ≡ true
+result59 = refl
+result60 : eqb (net1 3 9) 431 ≡ true
+result60 = refl
+result61 : eqb (net1 3 10) 425 ≡ true
+result61 = refl
+result62 : eqb (net1 3 11) 419 ≡ true
+result62 = refl
+result63 : eqb (net1 3 12) 413 ≡ true
+result63 = refl
+result64 : eqb (net1 3 13) 407 ≡ true
+result64 = refl
+result65 : eqb (net1 3 14) 401 ≡ true
+result65 = refl
+result66 : eqb (net1 3 15) 395 ≡ true
+result66 = refl
+result67 : eqb (net1 3 16) 389 ≡ true
+result67 = refl
+result68 : eqb (net1 4 0) 464 ≡ true
+result68 = refl
+result69 : eqb (net1 4 1) 464 ≡ true
+result69 = refl
+result70 : eqb (net1 4 2) 464 ≡ true
+result70 = refl
+result71 : eqb (net1 4 3) 464 ≡ true
+result71 = refl
+result72 : eqb (net1 4 4) 464 ≡ true
+result72 = refl
+result73 : eqb (net1 4 5) 461 ≡ true
+result73 = refl
+result74 : eqb (net1 4 6) 455 ≡ true
+result74 = refl
+result75 : eqb (net1 4 7) 449 ≡ true
+result75 = refl
+result76 : eqb (net1 4 8) 443 ≡ true
+result76 = refl
+result77 : eqb (net1 4 9) 437 ≡ true
+result77 = refl
+result78 : eqb (net1 4 10) 431 ≡ true
+result78 = refl
+result79 : eqb (net1 4 11) 425 ≡ true
+result79 = refl
+result80 : eqb (net1 4 12) 419 ≡ true
+result80 = refl
+result81 : eqb (net1 4 13) 413 ≡ true
+result81 = refl
+result82 : eqb (net1 4 14) 407 ≡ true
+result82 = refl
+result83 : eqb (net1 4 15) 401 ≡ true
+result83 = refl
+result84 : eqb (net1 4 16) 395 ≡ true
+result84 = refl
+result85 : eqb (net1 5 0) 464 ≡ true
+result85 = refl
+result86 : eqb (net1 5 1) 464 ≡ true
+result86 = refl
+result87 : eqb (net1 5 2) 464 ≡ true
+result87 = refl
+result88 : eqb (net1 5 3) 464 ≡ true
+result88 = refl
+result89 : eqb (net1 5 4) 464 ≡ true
+result89 = refl
+result90 : eqb (net1 5 5) 464 ≡ true
+result90 = refl
+result91 : eqb (net1 5 6) 461 ≡ true
+result91 = refl
+result92 : eqb (net1 5 7) 455 ≡ true
+result92 = refl
+result93 : eqb (net1 5 8) 449 ≡ true
+result93 = refl
+result94 : eqb (net1 5 9) 443 ≡ true
+result94 = refl
+result95 : eqb (net1 5 10) 437 ≡ true
+result95 = refl
+result96 : eqb (net1 5 11) 431 ≡ true
+result96 = refl
+result97 : eqb (net1 5 12) 425 ≡ true
+result97 = refl
+result98 : eqb (net1 5 13) 419 ≡ true
+result98 = refl
+result99 : eqb (net1 5 14) 413 ≡ true
+result99 = refl
+result100 : eqb (net1 5 15) 407 ≡ true
+result100 = refl
+result101 : eqb (net1 5 16) 401 ≡ true
+result101 = refl
+result102 : eqb (net1 6 0) 464 ≡ true
+result102 = refl
+result103 : eqb (net1 6 1) 464 ≡ true
+result103 = refl
+result104 : eqb (net1 6 2) 464 ≡ true
+result104 = refl
+result105 : eqb (net1 6 3) 464 ≡ true
+result105 = refl
+result106 : eqb (net1 6 4) 464 ≡ true
+result106 = refl
+result107 : eqb (net1 6 5) 464 ≡ true
+result107 = refl
+result108 : eqb (net1 6 6) 464 ≡ true
+result108 = refl
+result109 : eqb (net1 6 7) 461 ≡ true
+result109 = refl
+result110 : eqb (net1 6 8) 455 ≡ true
+result110 = refl
+result111 : eqb (net1 6 9) 449 ≡ true
+result111 = refl
+result112 : eqb (net1 6 10) 443 ≡ true
+result112 = refl
+result113 : eqb (net1 6 11) 437 ≡ true
+result113 = refl
+result114 : eqb (net1 6 12) 431 ≡ true
+result114 = refl
+result115 : eqb (net1 6 13) 425 ≡ true
+result115 = refl
+result116 : eqb (net1 6 14) 419 ≡ true
+result116 = refl
+result117 : eqb (net1 6 15) 413 ≡ true
+result117 = refl
+result118 : eqb (net1 6 16) 407 ≡ true
+result118 = refl
+result119 : eqb (net1 7 0) 464 ≡ true
+result119 = refl
+result120 : eqb (net1 7 1) 464 ≡ true
+result120 = refl
+result121 : eqb (net1 7 2) 464 ≡ true
+result121 = refl
+result122 : eqb (net1 7 3) 464 ≡ true
+result122 = refl
+result123 : eqb (net1 7 4) 464 ≡ true
+result123 = refl
+result124 : eqb (net1 7 5) 464 ≡ true
+result124 = refl
+result125 : eqb (net1 7 6) 464 ≡ true
+result125 = refl
+result126 : eqb (net1 7 7) 464 ≡ true
+result126 = refl
+result127 : eqb (net1 7 8) 461 ≡ true
+result127 = refl
+result128 : eqb (net1 7 9) 455 ≡ true
+result128 = refl
+result129 : eqb (net1 7 10) 449 ≡ true
+result129 = refl
+result130 : eqb (net1 7 11) 443 ≡ true
+result130 = refl
+result131 : eqb (net1 7 12) 437 ≡ true
+result131 = refl
+result132 : eqb (net1 7 13) 431 ≡ true
+result132 = refl
+result133 : eqb (net1 7 14) 425 ≡ true
+result133 = refl
+result134 : eqb (net1 7 15) 419 ≡ true
+result134 = refl
+result135 : eqb (net1 7 16) 413 ≡ true
+result135 = refl
+result136 : eqb (net1 8 0) 464 ≡ true
+result136 = refl
+result137 : eqb (net1 8 1) 464 ≡ true
+result137 = refl
+result138 : eqb (net1 8 2) 464 ≡ true
+result138 = refl
+result139 : eqb (net1 8 3) 464 ≡ true
+result139 = refl
+result140 : eqb (net1 8 4) 464 ≡ true
+result140 = refl
+result141 : eqb (net1 8 5) 464 ≡ true
+result141 = refl
+result142 : eqb (net1 8 6) 464 ≡ true
+result142 = refl
+result143 : eqb (net1 8 7) 464 ≡ true
+result143 = refl
+result144 : eqb (net1 8 8) 464 ≡ true
+result144 = refl
+result145 : eqb (net1 8 9) 461 ≡ true
+result145 = refl
+result146 : eqb (net1 8 10) 455 ≡ true
+result146 = refl
+result147 : eqb (net1 8 11) 449 ≡ true
+result147 = refl
+result148 : eqb (net1 8 12) 443 ≡ true
+result148 = refl
+result149 : eqb (net1 8 13) 437 ≡ true
+result149 = refl
+result150 : eqb (net1 8 14) 431 ≡ true
+result150 = refl
+result151 : eqb (net1 8 15) 425 ≡ true
+result151 = refl
+result152 : eqb (net1 8 16) 419 ≡ true
+result152 = refl
+result153 : eqb (net1 9 0) 464 ≡ true
+result153 = refl
+result154 : eqb (net1 9 1) 464 ≡ true
+result154 = refl
+result155 : eqb (net1 9 2) 464 ≡ true
+result155 = refl
+result156 : eqb (net1 9 3) 464 ≡ true
+result156 = refl
+result157 : eqb (net1 9 4) 464 ≡ true
+result157 = refl
+result158 : eqb (net1 9 5) 464 ≡ true
+result158 = refl
+result159 : eqb (net1 9 6) 464 ≡ true
+result159 = refl
+result160 : eqb (net1 9 7) 464 ≡ true
+result160 = refl
+result161 : eqb (net1 9 8) 464 ≡ true
+result161 = refl
+result162 : eqb (net1 9 9) 464 ≡ true
+result162 = refl
+result163 : eqb (net1 9 10) 461 ≡ true
+result163 = refl
+result164 : eqb (net1 9 11) 455 ≡ true
+result164 = refl
+result165 : eqb (net1 9 12) 449 ≡ true
+result165 = refl
+result166 : eqb (net1 9 13) 443 ≡ true
+result166 = refl
+result167 : eqb (net1 9 14) 437 ≡ true
+result167 = refl
+result168 : eqb (net1 9 15) 431 ≡ true
+result168 = refl
+result169 : eqb (net1 9 16) 425 ≡ true
+result169 = refl
+result170 : eqb (net1 10 0) 464 ≡ true
+result170 = refl
+result171 : eqb (net1 10 1) 464 ≡ true
+result171 = refl
+result172 : eqb (net1 10 2) 464 ≡ true
+result172 = refl
+result173 : eqb (net1 10 3) 464 ≡ true
+result173 = refl
+result174 : eqb (net1 10 4) 464 ≡ true
+result174 = refl
+result175 : eqb (net1 10 5) 464 ≡ true
+result175 = refl
+result176 : eqb (net1 10 6) 464 ≡ true
+result176 = refl
+result177 : eqb (net1 10 7) 464 ≡ true
+result177 = refl
+result178 : eqb (net1 10 8) 464 ≡ true
+result178 = refl
+result179 : eqb (net1 10 9) 464 ≡ true
+result179 = refl
+result180 : eqb (net1 10 10) 464 ≡ true
+result180 = refl
+result181 : eqb (net1 10 11) 461 ≡ true
+result181 = refl
+result182 : eqb (net1 10 12) 455 ≡ true
+result182 = refl
+result183 : eqb (net1 10 13) 449 ≡ true
+result183 = refl
+result184 : eqb (net1 10 14) 443 ≡ true
+result184 = refl
+result185 : eqb (net1 10 15) 437 ≡ true
+result185 = refl
+result186 : eqb (net1 10 16) 431 ≡ true
+result186 = refl
+result187 : eqb (net1 11 0) 464 ≡ true
+result187 = refl
+result188 : eqb (net1 11 1) 464 ≡ true
+result188 = refl
+result189 : eqb (net1 11 2) 464 ≡ true
+result189 = refl
+result190 : eqb (net1 11 3) 464 ≡ true
+result190 = refl
+result191 : eqb (net1 11 4) 464 ≡ true
+result191 = refl
+result192 : eqb (net1 11 5) 464 ≡ true
+result192 = refl
+result193 : eqb (net1 11 6) 464 ≡ true
+result193 = refl
+result194 : eqb (net1 11 7) 464 ≡ true
+result194 = refl
+result195 : eqb (net1 11 8) 464 ≡ true
+result195 = refl
+result196 : eqb (net1 11 9) 464 ≡ true
+result196 = refl
+result197 : eqb (net1 11 10) 464 ≡ true
+result197 = refl
+result198 : eqb (net1 11 11) 464 ≡ true
+result198 = refl
+result199 : eqb (net1 11 12) 461 ≡ true
+result199 = refl
+result200 : eqb (net1 11 13) 455 ≡ true
+result200 = refl
+result201 : eqb (net1 11 14) 449 ≡ true
+result201 = refl
+result202 : eqb (net1 11 15) 443 ≡ true
+result202 = refl
+result203 : eqb (net1 11 16) 437 ≡ true
+result203 = refl
+result204 : eqb (net1 12 0) 464 ≡ true
+result204 = refl
+result205 : eqb (net1 12 1) 464 ≡ true
+result205 = refl
+result206 : eqb (net1 12 2) 464 ≡ true
+result206 = refl
+result207 : eqb (net1 12 3) 464 ≡ true
+result207 = refl
+result208 : eqb (net1 12 4) 464 ≡ true
+result208 = refl
+result209 : eqb (net1 12 5) 464 ≡ true
+result209 = refl
+result210 : eqb (net1 12 6) 464 ≡ true
+result210 = refl
+result211 : eqb (net1 12 7) 464 ≡ true
+result211 = refl
+result212 : eqb (net1 12 8) 464 ≡ true
+result212 = refl
+result213 : eqb (net1 12 9) 464 ≡ true
+result213 = refl
+result214 : eqb (net1 12 10) 464 ≡ true
+result214 = refl
+result215 : eqb (net1 12 11) 464 ≡ true
+result215 = refl
+result216 : eqb (net1 12 12) 464 ≡ true
+result216 = refl
+result217 : eqb (net1 12 13) 461 ≡ true
+result217 = refl
+result218 : eqb (net1 12 14) 455 ≡ true
+result218 = refl
+result219 : eqb (net1 12 15) 449 ≡ true
+result219 = refl
+result220 : eqb (net1 12 16) 443 ≡ true
+result220 = refl
+result221 : eqb (net1 13 0) 464 ≡ true
+result221 = refl
+result222 : eqb (net1 13 1) 464 ≡ true
+result222 = refl
+result223 : eqb (net1 13 2) 464 ≡ true
+result223 = refl
+result224 : eqb (net1 13 3) 464 ≡ true
+result224 = refl
+result225 : eqb (net1 13 4) 464 ≡ true
+result225 = refl
+result226 : eqb (net1 13 5) 464 ≡ true
+result226 = refl
+result227 : eqb (net1 13 6) 464 ≡ true
+result227 = refl
+result228 : eqb (net1 13 7) 464 ≡ true
+result228 = refl
+result229 : eqb (net1 13 8) 464 ≡ true
+result229 = refl
+result230 : eqb (net1 13 9) 464 ≡ true
+result230 = refl
+result231 : eqb (net1 13 10) 464 ≡ true
+result231 = refl
+result232 : eqb (net1 13 11) 464 ≡ true
+result232 = refl
+result233 : eqb (net1 13 12) 464 ≡ true
+result233 = refl
+result234 : eqb (net1 13 13) 464 ≡ true
+result234 = refl
+result235 : eqb (net1 13 14) 461 ≡ true
+result235 = refl
+result236 : eqb (net1 13 15) 455 ≡ true
+result236 = refl
+result237 : eqb (net1 13 16) 449 ≡ true
+result237 = refl
+result238 : eqb (net1 14 0) 464 ≡ true
+result238 = refl
+result239 : eqb (net1 14 1) 464 ≡ true
+result239 = refl
+result240 : eqb (net1 14 2) 464 ≡ true
+result240 = refl
+result241 : eqb (net1 14 3) 464 ≡ true
+result241 = refl
+result242 : eqb (net1 14 4) 464 ≡ true
+result242 = refl
+result243 : eqb (net1 14 5) 464 ≡ true
+result243 = refl
+result244 : eqb (net1 14 6) 464 ≡ true
+result244 = refl
+result245 : eqb (net1 14 7) 464 ≡ true
+result245 = refl
+result246 : eqb (net1 14 8) 464 ≡ true
+result246 = refl
+result247 : eqb (net1 14 9) 464 ≡ true
+result247 = refl
+result248 : eqb (net1 14 10) 464 ≡ true
+result248 = refl
+result249 : eqb (net1 14 11) 464 ≡ true
+result249 = refl
+result250 : eqb (net1 14 12) 464 ≡ true
+result250 = refl
+result251 : eqb (net1 14 13) 464 ≡ true
+result251 = refl
+result252 : eqb (net1 14 14) 464 ≡ true
+result252 = refl
+result253 : eqb (net1 14 15) 461 ≡ true
+result253 = refl
+result254 : eqb (net1 14 16) 455 ≡ true
+result254 = refl
+result255 : eqb (net1 15 0) 464 ≡ true
+result255 = refl
+result256 : eqb (net1 15 1) 464 ≡ true
+result256 = refl
+result257 : eqb (net1 15 2) 464 ≡ true
+result257 = refl
+result258 : eqb (net1 15 3) 464 ≡ true
+result258 = refl
+result259 : eqb (net1 15 4) 464 ≡ true
+result259 = refl
+result260 : eqb (net1 15 5) 464 ≡ true
+result260 = refl
+result261 : eqb (net1 15 6) 464 ≡ true
+result261 = refl
+result262 : eqb (net1 15 7) 464 ≡ true
+result262 = refl
+result263 : eqb (net1 15 8) 464 ≡ true
+result263 = refl
+result264 : eqb (net1 15 9) 464 ≡ true
+result264 = refl
+result265 : eqb (net1 15 10) 464 ≡ true
+result265 = refl
+result266 : eqb (net1 15 11) 464 ≡ true
+result266 = refl
+result267 : eqb (net1 15 12) 464 ≡ true
+result267 = refl
+result268 : eqb (net1 15 13) 464 ≡ true
+result268 = refl
+result269 : eqb (net1 15 14) 464 ≡ true
+result269 = refl
+result270 : eqb (net1 15 15) 464 ≡ true
+result270 = refl
+result271 : eqb (net1 15 16) 461 ≡ true
+result271 = refl
+result272 : eqb (net1 16 0) 464 ≡ true
+result272 = refl
+result273 : eqb (net1 16 1) 464 ≡ true
+result273 = refl
+result274 : eqb (net1 16 2) 464 ≡ true
+result274 = refl
+result275 : eqb (net1 16 3) 464 ≡ true
+result275 = refl
+result276 : eqb (net1 16 4) 464 ≡ true
+result276 = refl
+result277 : eqb (net1 16 5) 464 ≡ true
+result277 = refl
+result278 : eqb (net1 16 6) 464 ≡ true
+result278 = refl
+result279 : eqb (net1 16 7) 464 ≡ true
+result279 = refl
+result280 : eqb (net1 16 8) 464 ≡ true
+result280 = refl
+result281 : eqb (net1 16 9) 464 ≡ true
+result281 = refl
+result282 : eqb (net1 16 10) 464 ≡ true
+result282 = refl
+result283 : eqb (net1 16 11) 464 ≡ true
+result283 = refl
+result284 : eqb (net1 16 12) 464 ≡ true
+result284 = refl
+result285 : eqb (net1 16 13) 464 ≡ true
+result285 = refl
+result286 : eqb (net1 16 14) 464 ≡ true
+result286 = refl
+result287 : eqb (net1 16 15) 464 ≡ true
+result287 = refl
+result288 : eqb (net1 16 16) 464 ≡ true
+result288 = refl

@@ -1,0 +1,6 @@
+{"counterexample": [-8, -7, 0, 3, "repair", 0, false], "counts": {"heldout": [0, 0], "preserve": [153, 153], "repair": [0, 136]}, "edits": [[2, -2]], "l1": 1, "valid": false, "vector": [-2, 2, -2, -3, 2]}
+{"counterexample": null, "counts": {"heldout": [0, 0], "preserve": [153, 153], "repair": [136, 136]}, "edits": [[2, -1]], "l1": 2, "valid": true, "vector": [-2, 2, -1, -3, 2]}
+{"counterexample": [-8, -7, 0, 3, "repair", 6, false], "counts": {"heldout": [0, 0], "preserve": [153, 153], "repair": [0, 136]}, "edits": [[2, 0]], "l1": 3, "valid": false, "vector": [-2, 2, 0, -3, 2]}
+{"counterexample": [-8, -8, 0, 0, "preserve", 3, false], "counts": {"heldout": [0, 0], "preserve": [136, 153], "repair": [0, 136]}, "edits": [[2, 1]], "l1": 4, "valid": false, "vector": [-2, 2, 1, -3, 2]}
+{"counterexample": [-8, -8, 0, 0, "preserve", 6, false], "counts": {"heldout": [0, 0], "preserve": [136, 153], "repair": [0, 136]}, "edits": [[2, 2]], "l1": 5, "valid": false, "vector": [-2, 2, 2, -3, 2]}
+{"counterexample": [-8, -8, 0, 0, "preserve", 9, false], "counts": {"heldout": [0, 0], "preserve": [120, 153], "repair": [0, 136]}, "edits": [[2, 3]], "l1": 6, "valid": false, "vector": [-2, 2, 3, -3, 2]}

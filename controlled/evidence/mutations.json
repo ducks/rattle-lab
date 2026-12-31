@@ -1,0 +1,90 @@
+{
+  "CP-001 false equality": [
+    "AnTT",
+    "TypeMismatch in result0"
+  ],
+  "CP-002 false equality": [
+    "AnTT",
+    "TypeMismatch in result0"
+  ],
+  "CP-003 false equality": [
+    "AnTT",
+    "TypeMismatch in result0"
+  ],
+  "CP-004 false equality": [
+    "AnTT",
+    "TypeMismatch in result0"
+  ],
+  "CP-005 false equality": [
+    "AnTT",
+    "TypeMismatch in result0"
+  ],
+  "CP-006 false equality": [
+    "AnTT",
+    "TypeMismatch in result0"
+  ],
+  "bogus UNSAT": [
+    "replay",
+    "false certificate"
+  ],
+  "changed architecture": [
+    "validation",
+    "architecture"
+  ],
+  "contradiction": [
+    "validation",
+    "contradictory labels"
+  ],
+  "duplicate edit": [
+    "validation",
+    "duplicate"
+  ],
+  "extra scalar": [
+    "validation",
+    "budget"
+  ],
+  "forbidden layer": [
+    "validation",
+    "location"
+  ],
+  "invalid type": [
+    "validation",
+    "scalar range or type"
+  ],
+  "missing ReLU": [
+    "oracle",
+    "reference mismatch"
+  ],
+  "missing witness": [
+    "replay",
+    "incomplete certificate"
+  ],
+  "no-op": [
+    "validation",
+    "no-op"
+  ],
+  "omitted row": [
+    "validation",
+    "incomplete or changed domain"
+  ],
+  "out of range": [
+    "validation",
+    "scalar range or type"
+  ],
+  "repair only": [
+    "oracle",
+    "preservation regression"
+  ],
+  "sign flip": [
+    "oracle",
+    "unresolved repair"
+  ],
+  "wrong bias": [
+    "oracle",
+    "unresolved repair"
+  ],
+  "wrong weight index": [
+    "oracle",
+    "unresolved repair"
+  ]
+}

@@ -9,10 +9,10 @@ setup: ## Check the development shell
 	test -d "$$RATTLE_ROOT/antt/lib"
 	rewrite-in-rattle validate
 format: ## Format lab-owned Python
-	ruff format --isolated scripts examples repair solver
+	ruff format --isolated scripts examples repair solver controlled
 lint: ## Check Python without editing
-	ruff format --isolated --check scripts examples repair solver
-	ruff check --isolated scripts examples repair solver
+	ruff format --isolated --check scripts examples repair solver controlled
+	ruff check --isolated scripts examples repair solver controlled
 test: ## Replay independent source observations
 	python3 scripts/lab.py test
 	python3 -m unittest discover -s scripts
@@ -21,7 +21,7 @@ proofs: ## Check model proofs and require failure of negative controls
 audit: ## Validate ledgers, input snapshots and CLI workspace creation
 	sha256sum -c evidence.sha256 --quiet
 	python3 scripts/audit.py
-check: setup lint test audit proofs feedback ambiguity-smoke queries-smoke sufficiency-smoke depth-smoke inverse-smoke completeness solver-proof adaptive-proof refusal-proof structure-test ## Offline verification in the pinned shell
+check: controlled-check setup lint test audit proofs feedback ambiguity-smoke queries-smoke sufficiency-smoke depth-smoke inverse-smoke completeness solver-proof adaptive-proof refusal-proof structure-test ## Offline verification in the pinned shell
 plan: ## Analyze Bazel configuration only
 	python3 scripts/lab.py plan
 compare: ## Require the separately bootstrapped compiler
@@ -373,3 +373,10 @@ blend: target/pair-layers target/plateau ## Let three-edit forecasts override a 
 .PHONY: forecast-summary
 forecast-summary: ## Recompute the research note's paired bootstrap intervals
 	python3 -m solver.forecast_summary
+
+.PHONY: controlled-check controlled-proofs
+controlled-check: ## Replay six finite searches and audit the archived evidence
+	python3 -m controlled.run check
+
+controlled-proofs: controlled-check ## Recheck all six models and their negative controls
+	python3 -c 'from controlled.run import ARCHIVE, locked, models; [models.verify((ARCHIVE / c["id"] / "model.antt").read_text()) for c in locked()]'
