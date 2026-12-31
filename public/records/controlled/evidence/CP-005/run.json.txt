@@ -1,0 +1,303 @@
+{
+  "certificate": {
+    "attempted": 6,
+    "best": null,
+    "feasible": 0,
+    "space": 6,
+    "status": "UNSAT"
+  },
+  "checks": [
+    {
+      "case": "positive",
+      "command": [
+        "antt",
+        "check",
+        "src"
+      ],
+      "exit": 0,
+      "seconds": 0.634,
+      "stderr": "c00a91b3c76fd6600fa1d2974a99ef98df22a3f6114cd8ea25a3173cf2a13638",
+      "stdout": "fbd80487120f154945c031b24b190c531d789425e3936eaa8b9bef9a5606bf97"
+    },
+    {
+      "case": "core",
+      "command": [
+        "antt-core",
+        "--allow-native-ext",
+        "nat",
+        "cache"
+      ],
+      "exit": 0,
+      "seconds": 0.129,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "cf152295bb8f1fde440d1a8f1f4b0056cb1e76a8b45c74a3d7476bcbfff7b8ec"
+    },
+    {
+      "case": "wrong",
+      "command": [
+        "antt",
+        "check",
+        "src"
+      ],
+      "exit": 1,
+      "seconds": 0.665,
+      "stderr": "d2a247f0e470d29962cf95f6750f993bfd72c383540913537640bcd3afb18e92",
+      "stdout": "fde67dd41a766854f36915414cc3b897afd28de05fc88ea31350bf66a37cdce3"
+    }
+  ],
+  "claim_count": 6,
+  "compiled": "NOT_RUN",
+  "contract": {
+    "allowed": [
+      4
+    ],
+    "base": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "budget": 1,
+    "control": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "hypothesis": "No output bias alone meets the shifted contract.",
+    "id": "CP-005",
+    "layout": "unit",
+    "oracle": "shift",
+    "radius": 2,
+    "title": "Impossible Repairs"
+  },
+  "control": {
+    "counterexample": [
+      -2,
+      -2,
+      0,
+      0,
+      "preserve",
+      1,
+      false
+    ],
+    "counts": {
+      "heldout": [
+        0,
+        0
+      ],
+      "preserve": [
+        0,
+        10
+      ],
+      "repair": [
+        15,
+        15
+      ]
+    },
+    "edits": [
+      [
+        4,
+        1
+      ]
+    ],
+    "l1": 1,
+    "valid": false,
+    "vector": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "control_failures": [
+    [
+      -2,
+      -2,
+      0,
+      0,
+      "preserve",
+      1,
+      false
+    ],
+    [
+      -2,
+      -1,
+      0,
+      0,
+      "preserve",
+      1,
+      false
+    ],
+    [
+      -2,
+      0,
+      0,
+      0,
+      "preserve",
+      1,
+      false
+    ],
+    [
+      -2,
+      1,
+      0,
+      0,
+      "preserve",
+      1,
+      false
+    ],
+    [
+      -2,
+      2,
+      0,
+      0,
+      "preserve",
+      1,
+      false
+    ],
+    [
+      -1,
+      -2,
+      0,
+      0,
+      "preserve",
+      1,
+      false
+    ],
+    [
+      -1,
+      -1,
+      0,
+      0,
+      "preserve",
+      1,
+      false
+    ],
+    [
+      -1,
+      0,
+      0,
+      0,
+      "preserve",
+      1,
+      false
+    ],
+    [
+      -1,
+      1,
+      0,
+      0,
+      "preserve",
+      1,
+      false
+    ],
+    [
+      -1,
+      2,
+      0,
+      0,
+      "preserve",
+      1,
+      false
+    ]
+  ],
+  "displayed": {
+    "counterexample": [
+      -2,
+      -2,
+      0,
+      0,
+      "preserve",
+      1,
+      false
+    ],
+    "counts": {
+      "heldout": [
+        0,
+        0
+      ],
+      "preserve": [
+        0,
+        10
+      ],
+      "repair": [
+        15,
+        15
+      ]
+    },
+    "edits": [
+      [
+        4,
+        1
+      ]
+    ],
+    "l1": 1,
+    "valid": false,
+    "vector": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "invalid": {
+    "reason": "contradictory labels",
+    "status": "INVALID"
+  },
+  "limited": {
+    "attempted": 1,
+    "best": null,
+    "feasible": 0,
+    "space": 6,
+    "status": "UNKNOWN"
+  },
+  "model_sha256": "4c2c4e68eb020edde50a1eb1429a8a71c28c9b37a3cb2ffab7aae8fd4aa544ae",
+  "relaxed": {
+    "attempted": 12,
+    "best": {
+      "counterexample": null,
+      "counts": {
+        "heldout": [
+          0,
+          0
+        ],
+        "preserve": [
+          10,
+          10
+        ],
+        "repair": [
+          15,
+          15
+        ]
+      },
+      "edits": [
+        [
+          2,
+          1
+        ]
+      ],
+      "l1": 1,
+      "valid": true,
+      "vector": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "feasible": 1,
+    "space": 12,
+    "status": "SAT"
+  },
+  "search_and_replay_seconds": [
+    0.001492,
+    0.001366,
+    0.001349
+  ]
+}

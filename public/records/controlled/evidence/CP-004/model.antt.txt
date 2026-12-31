@@ -1,0 +1,60 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌
+from native.Bool use eqb, all_below
+from std.Bool use true, false, cond
+from std.Path use refl, ◌≡◌
+
+abbrev delta : ℕ → ℕ → ℕ
+delta a b = cond (eqb a b) 0 1
+
+abbrev net1 : ℕ → ℕ → ℕ
+net1 u v = 462 + 1 * (0 + 1 * u + 0 * v - (7)) - (0)
+result0 : eqb (net1 6 6) 462 ≡ true
+result0 = refl
+result1 : eqb (net1 6 7) 462 ≡ true
+result1 = refl
+result2 : eqb (net1 6 8) 462 ≡ true
+result2 = refl
+result3 : eqb (net1 6 9) 462 ≡ true
+result3 = refl
+result4 : eqb (net1 6 10) 462 ≡ true
+result4 = refl
+result5 : eqb (net1 7 6) 462 ≡ true
+result5 = refl
+result6 : eqb (net1 7 7) 462 ≡ true
+result6 = refl
+result7 : eqb (net1 7 8) 462 ≡ true
+result7 = refl
+result8 : eqb (net1 7 9) 462 ≡ true
+result8 = refl
+result9 : eqb (net1 7 10) 462 ≡ true
+result9 = refl
+result10 : eqb (net1 8 6) 463 ≡ true
+result10 = refl
+result11 : eqb (net1 8 7) 463 ≡ true
+result11 = refl
+result12 : eqb (net1 8 8) 463 ≡ true
+result12 = refl
+result13 : eqb (net1 8 9) 463 ≡ true
+result13 = refl
+result14 : eqb (net1 8 10) 463 ≡ true
+result14 = refl
+result15 : eqb (net1 9 6) 464 ≡ true
+result15 = refl
+result16 : eqb (net1 9 7) 464 ≡ true
+result16 = refl
+result17 : eqb (net1 9 8) 464 ≡ true
+result17 = refl
+result18 : eqb (net1 9 9) 464 ≡ true
+result18 = refl
+result19 : eqb (net1 9 10) 464 ≡ true
+result19 = refl
+result20 : eqb (net1 10 6) 465 ≡ true
+result20 = refl
+result21 : eqb (net1 10 7) 465 ≡ true
+result21 = refl
+result22 : eqb (net1 10 8) 465 ≡ true
+result22 = refl
+result23 : eqb (net1 10 9) 465 ≡ true
+result23 = refl
+result24 : eqb (net1 10 10) 465 ≡ true
+result24 = refl

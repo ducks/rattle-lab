@@ -1,0 +1,81 @@
+{
+  "checks": {
+    "compare": {
+      "binary": "55f588a572dc3b2f45d8125e66733c3ef75c95e89a20f65365c01612e8d4ad77",
+      "command": [
+        "python3",
+        "scripts/lab.py",
+        "compare",
+        "patch"
+      ],
+      "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+      "exit": 0,
+      "log_sha256": "7b78de3c216dfb55c03c47b2e95b1292026e0aefd5e7bf7442eaf5d6a5c087a8",
+      "seconds": 528.216,
+      "status": "PASS",
+      "timeout_s": 1800
+    },
+    "prove": {
+      "command": [
+        "python3",
+        "scripts/lab.py",
+        "prove",
+        "patch"
+      ],
+      "exit": 0,
+      "log_sha256": "8906b0887ce5ab72aa7a890857256336b7c9ed30c8b36dedb774193c92c8a734",
+      "rejected": [
+        "wrong",
+        "afterExact"
+      ],
+      "seconds": 3.126,
+      "status": "PASS",
+      "timeout_s": 180
+    },
+    "test": {
+      "command": [
+        "python3",
+        "scripts/lab.py",
+        "test",
+        "patch"
+      ],
+      "exit": 0,
+      "log_sha256": "5395fd6bfbbe40dde74087443811805ecd84059ccd18e15be59af5f8350df0a8",
+      "seconds": 0.065,
+      "status": "PASS",
+      "timeout_s": 30
+    }
+  },
+  "inputs": {
+    "controlled/baseline.py": "51ed7b97f980ac4055f781a2ca22dcc549bfb7d3ce8e825bd62cc2c52901efd6",
+    "examples/patch/BUILD.bazel": "543caeb6e7a60e2a38e09ed97dc614d9fde72f89ed92920a059faf937bf4d114",
+    "examples/patch/Property.antt": "af2e7f477658bafcb62a4fbc576392c5d2d513f75f4abdcfba8d63359c7f69f6",
+    "examples/patch/Reject.antt": "abbc455a8d079e23c9a7e1c6f5044918e6d7f006c3fe79871dc35d986904a131",
+    "examples/patch/artifacts/binary.log": "75abf01bf7f32daabbd7621b0a5230b426defd250f221a08c91f18749a575bb4",
+    "examples/patch/artifacts/checker.log": "efe6992873b18f8c8acc16e36f5df65186f61d4fbe6c220d59ebd8556d762391",
+    "examples/patch/artifacts/contracts.md": "f24b49191c29ad5ece306f07ed26ad62863d2dba00f61661b20da9bb58ace575",
+    "examples/patch/artifacts/proof-manifest.json": "134d849a094c95918ed2245568409d9b555e2460732417528c3d6a5087809c0d",
+    "examples/patch/artifacts/provability.md": "7396cc5eb0a8f9976a5a0185bdd6b98a8b58659d5338039c2ce96b29d3c7bdb5",
+    "examples/patch/artifacts/rejection.log": "f73dae65c07e3b1e7083888f617f5c1d5ec0d97143c1ac981ac493d08db1ee01",
+    "examples/patch/artifacts/trusted-base.md": "169cf1b87cfaf743211bdf56bb3f5b77492224fa6a3253396d64225d0f19aba0",
+    "examples/patch/artifacts/verification.md": "2ec3930b1b670a427fd39c2aa679006e0e9235402f5b0c22edffc6a16cd41d94",
+    "examples/patch/check.py": "b5c9ad86b2eb409247285d8d6f2b5d706711464603b5cfe4093436af65a23e50",
+    "examples/patch/original.py": "d111b868020cf8f56eb1f3804f49443ebc16cb3a219c104d0fee667e79e6a85a",
+    "examples/patch/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "examples/patch/specs/Lib.antt": "78c7ea03a536fe387d0a5529210512238d3a9b56a4f3a8d16d03fcf4e9164dc2",
+    "examples/patch/src/main.rt": "59e50b0467c97a4620c3c52da3bf73400e0835d8ddbf4269799a496cb1253295",
+    "flake.lock": "ce33f591cba92e306e75a8c90be7a3cf6bb5d38477dc45529acd52c19aae9351",
+    "ollo/forward.py": "eb08c4192085924faec237bcdc88cbc92a5e8749cda912fe350382b698713d9e",
+    "ollo/practice.json": "25584d28e24c90ff5b8f7c4daf79bf1f6961cb451b5cffa6324b38481db64ec9",
+    "repair/revision": "a46ce909b268eed4a19dc81205fc1759f08a30d4966e0dc1970d1a29964e3490",
+    "scripts/binaries.py": "7112e48fa959ca50ce2df84585359ce31af24c0f85f6b2e9dd884b4f3df3c6c5",
+    "scripts/claims.py": "29cc906dc344259b9b75de78575a142342bab9a819374b2de33509f8dc411356",
+    "scripts/lab.py": "3f715c7acb68703584fe382cfb3c659ed422563b05c4bfcc73ac709fcec13115"
+  },
+  "revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "tools": {
+    "antt": "efd664755ca28f06fe0c8db70ef901cc2e0d96ebed7777134509e947565a9860",
+    "antt-core": "40efcbfd00ab1e1d5bd0424171dda55bc4f4ba9e275d49dff1804898798ff12d",
+    "python3": "4b2d8a9f7fc956e7afacf31235bbc99f81a59f77932d8511dd6fb18e8b734a3d"
+  }
+}

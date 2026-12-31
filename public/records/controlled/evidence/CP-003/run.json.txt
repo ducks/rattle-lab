@@ -1,0 +1,353 @@
+{
+  "certificate": {
+    "attempted": 48,
+    "best": {
+      "counterexample": null,
+      "counts": {
+        "heldout": [
+          0,
+          0
+        ],
+        "preserve": [
+          15,
+          15
+        ],
+        "repair": [
+          10,
+          10
+        ]
+      },
+      "edits": [
+        [
+          0,
+          1
+        ],
+        [
+          12,
+          1
+        ]
+      ],
+      "l1": 2,
+      "valid": true,
+      "vector": [
+        1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "feasible": 1,
+    "space": 48,
+    "status": "SAT"
+  },
+  "checks": [
+    {
+      "case": "positive",
+      "command": [
+        "antt",
+        "check",
+        "src"
+      ],
+      "exit": 0,
+      "seconds": 1.971,
+      "stderr": "3ea5eda7103fef8fabe6b4b8f1ff121aebd24546ed8c5571244c3fcb53fb14bf",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "core",
+      "command": [
+        "antt-core",
+        "--allow-native-ext",
+        "nat",
+        "cache"
+      ],
+      "exit": 0,
+      "seconds": 0.332,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "1562ee6ac544678389fb6ae1bee58891fb1ca2d9d78a23ac86c4b403b9694347"
+    },
+    {
+      "case": "wrong",
+      "command": [
+        "antt",
+        "check",
+        "src"
+      ],
+      "exit": 1,
+      "seconds": 2.006,
+      "stderr": "e63fb97a955f5747aab698a401f4f57d80a3d6bb5a70489e524feaf71aeabfe4",
+      "stdout": "0ac543cb1d226cd9ae97e8feaf29a44187a78a1bb73ac1d817f4afa5dcc31ce7"
+    }
+  ],
+  "claim_count": 25,
+  "compiled": "NOT_RUN",
+  "contract": {
+    "allowed": [
+      0,
+      12
+    ],
+    "base": [
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "budget": 2,
+    "control": [
+      1,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "hypothesis": "Restoring the first hidden unit alone restores the output.",
+    "id": "CP-003",
+    "layout": "deep",
+    "oracle": "absolute",
+    "radius": 2,
+    "title": "Deep Cuts",
+    "witness": [
+      1,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "control": {
+    "counterexample": [
+      1,
+      -2,
+      0,
+      1,
+      "repair",
+      0,
+      false
+    ],
+    "counts": {
+      "heldout": [
+        0,
+        0
+      ],
+      "preserve": [
+        15,
+        15
+      ],
+      "repair": [
+        0,
+        10
+      ]
+    },
+    "edits": [
+      [
+        0,
+        1
+      ]
+    ],
+    "l1": 1,
+    "valid": false,
+    "vector": [
+      1,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "control_failures": [
+    [
+      1,
+      -2,
+      0,
+      1,
+      "repair",
+      0,
+      false
+    ],
+    [
+      1,
+      -1,
+      0,
+      1,
+      "repair",
+      0,
+      false
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      "repair",
+      0,
+      false
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      "repair",
+      0,
+      false
+    ],
+    [
+      1,
+      2,
+      0,
+      1,
+      "repair",
+      0,
+      false
+    ],
+    [
+      2,
+      -2,
+      0,
+      2,
+      "repair",
+      0,
+      false
+    ],
+    [
+      2,
+      -1,
+      0,
+      2,
+      "repair",
+      0,
+      false
+    ],
+    [
+      2,
+      0,
+      0,
+      2,
+      "repair",
+      0,
+      false
+    ],
+    [
+      2,
+      1,
+      0,
+      2,
+      "repair",
+      0,
+      false
+    ],
+    [
+      2,
+      2,
+      0,
+      2,
+      "repair",
+      0,
+      false
+    ]
+  ],
+  "displayed": {
+    "counterexample": null,
+    "counts": {
+      "heldout": [
+        0,
+        0
+      ],
+      "preserve": [
+        15,
+        15
+      ],
+      "repair": [
+        10,
+        10
+      ]
+    },
+    "edits": [
+      [
+        0,
+        1
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    "l1": 2,
+    "valid": true,
+    "vector": [
+      1,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "model_sha256": "ea234ea848595ee521a78b66e7b7d6cf5609d8e0cf90b92a00d784bf68e2cbc3",
+  "search_and_replay_seconds": [
+    0.005021,
+    0.00492,
+    0.004979
+  ]
+}

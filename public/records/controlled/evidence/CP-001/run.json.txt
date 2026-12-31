@@ -1,0 +1,145 @@
+{
+  "certificate": {
+    "attempted": 6,
+    "best": {
+      "counterexample": null,
+      "counts": {
+        "heldout": [
+          0,
+          0
+        ],
+        "preserve": [
+          153,
+          153
+        ],
+        "repair": [
+          136,
+          136
+        ]
+      },
+      "edits": [
+        [
+          2,
+          -1
+        ]
+      ],
+      "l1": 2,
+      "valid": true,
+      "vector": [
+        -2,
+        2,
+        -1,
+        -3,
+        2
+      ]
+    },
+    "feasible": 1,
+    "space": 6,
+    "status": "SAT"
+  },
+  "checks": [
+    {
+      "case": "positive",
+      "command": [
+        "antt",
+        "check",
+        "src"
+      ],
+      "exit": 0,
+      "seconds": 0.833,
+      "stderr": "537088c87cc7636374a1e99c7fdab4fd896389ad13833117d0ba9d43f519fe7f",
+      "stdout": "d8d38030f96b060e1b5b5876d8c878e9ab5e52fc48a99efefd8d5ba91d9e8f91"
+    },
+    {
+      "case": "core",
+      "command": [
+        "antt-core",
+        "--allow-native-ext",
+        "nat",
+        "cache"
+      ],
+      "exit": 0,
+      "seconds": 0.16,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "d97c43b10fec829170c250b1cb48aa1c26181d212eac593f4ea4f67f3abe2b63"
+    },
+    {
+      "case": "wrong",
+      "command": [
+        "antt",
+        "check",
+        "src"
+      ],
+      "exit": 1,
+      "seconds": 0.875,
+      "stderr": "3ac533fdbd2e49829be8556fffa1c626b14af5ff87e5674cf32c0435d827b4c5",
+      "stdout": "22ccf7a7bfc568ebabe353a4f8880f626d2504d05fe589360037b2087b20b1a4"
+    }
+  ],
+  "claim_count": 289,
+  "compiled": "PASS",
+  "contract": {
+    "allowed": [
+      2
+    ],
+    "base": [
+      -2,
+      2,
+      -3,
+      -3,
+      2
+    ],
+    "budget": 1,
+    "hypothesis": "One hidden bias restores the published cost on every point.",
+    "id": "CP-001",
+    "layout": "unit",
+    "oracle": "gap",
+    "radius": 8,
+    "title": "Single Edit",
+    "witness": [
+      -2,
+      2,
+      -1,
+      -3,
+      2
+    ]
+  },
+  "displayed": {
+    "counterexample": null,
+    "counts": {
+      "heldout": [
+        0,
+        0
+      ],
+      "preserve": [
+        153,
+        153
+      ],
+      "repair": [
+        136,
+        136
+      ]
+    },
+    "edits": [
+      [
+        2,
+        -1
+      ]
+    ],
+    "l1": 2,
+    "valid": true,
+    "vector": [
+      -2,
+      2,
+      -1,
+      -3,
+      2
+    ]
+  },
+  "model_sha256": "7d4f6ccca735ac80cb91fc21ceed92914c23794238a5247f4a7eee9efd617798",
+  "search_and_replay_seconds": [
+    0.007246,
+    0.007327,
+    0.007268
+  ]
+}
